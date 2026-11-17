@@ -1,7 +1,7 @@
 {
   "name": "PowerToys",
   "category": "Windows tools",
-  "description": "Keyboard shortcuts and quick actions for PowerToys.",
+  "description": "Controls and shortcuts for PowerToys. Requires NitroDeck pack v2.",
   "color": "#0F6CBD",
   "icon": "settings",
   "platforms": [

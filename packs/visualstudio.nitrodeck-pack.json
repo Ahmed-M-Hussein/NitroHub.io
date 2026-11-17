@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Visual Studio",
   "items": [
     {
       "type": "app",
       "label": "Visual Studio",
-      "appName": "Visual Studio"
+      "appName": "Visual Studio",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "b"
-      }
+      },
+      "icon": "build"
     },
     {
       "type": "shortcut",
@@ -27,7 +29,8 @@
           "primary"
         ],
         "key": "t"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "primary"
         ],
         "key": "period"
-      }
+      },
+      "icon": "command-palette"
     },
     {
       "type": "shortcut",
@@ -45,7 +49,8 @@
       "keys": {
         "mods": [],
         "key": "f12"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -55,7 +60,8 @@
           "shift"
         ],
         "key": "f12"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -66,7 +72,8 @@
           "alt"
         ],
         "key": "l"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "group",
@@ -78,7 +85,8 @@
           "keys": {
             "mods": [],
             "key": "f5"
-          }
+          },
+          "icon": "star"
         },
         {
           "type": "shortcut",
@@ -88,7 +96,8 @@
               "primary"
             ],
             "key": "f5"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -98,7 +107,8 @@
               "shift"
             ],
             "key": "f5"
-          }
+          },
+          "icon": "stop"
         },
         {
           "type": "shortcut",
@@ -106,7 +116,8 @@
           "keys": {
             "mods": [],
             "key": "f10"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -114,7 +125,8 @@
           "keys": {
             "mods": [],
             "key": "f11"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -124,7 +136,8 @@
               "shift"
             ],
             "key": "f11"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -132,29 +145,43 @@
           "keys": {
             "mods": [],
             "key": "f9"
+          },
+          "icon": "debug"
+        }
+      ],
+      "icon": "debug"
+    },
+    {
+      "type": "control",
+      "label": "Editor navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
           }
         }
-      ]
-    },
-    {
-      "type": "shortcut",
-      "label": "Previous editor tab",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "tab"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next editor tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "tab"
       }
     }
   ]

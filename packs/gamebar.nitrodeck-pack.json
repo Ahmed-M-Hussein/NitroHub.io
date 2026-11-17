@@ -1,12 +1,25 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Xbox Game Bar",
   "items": [
     {
       "type": "app",
       "label": "Xbox",
-      "appName": "Xbox"
+      "appName": "Xbox",
+      "icon": "launch"
+    },
+    {
+      "type": "control",
+      "label": "Host CPU",
+      "icon": "cpu",
+      "controlKind": "meter",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "meterSource": "cpu"
+      }
     }
   ]
 }

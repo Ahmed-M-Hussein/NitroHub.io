@@ -1,7 +1,7 @@
 {
   "name": "Todoist",
   "category": "Notes and documents",
-  "description": "Keyboard shortcuts and quick actions for Todoist.",
+  "description": "Controls and shortcuts for Todoist. Requires NitroDeck pack v2.",
   "color": "#E44332",
   "icon": "notes",
   "platforms": [

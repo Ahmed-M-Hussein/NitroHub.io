@@ -1,7 +1,7 @@
 {
   "name": "FL Studio",
   "category": "Creative",
-  "description": "Keyboard shortcuts and quick actions for FL Studio.",
+  "description": "Controls and shortcuts for FL Studio. Requires NitroDeck pack v2.",
   "color": "#F08A24",
   "icon": "palette",
   "platforms": [

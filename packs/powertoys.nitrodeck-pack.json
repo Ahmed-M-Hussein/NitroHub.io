@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "PowerToys",
   "items": [
     {
       "type": "app",
       "label": "PowerToys",
-      "appName": "PowerToys"
+      "appName": "PowerToys",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,6 +17,35 @@
           "alt"
         ],
         "key": "space"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "control",
+      "label": "Launcher results (while open)",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "key": "up",
+              "mods": []
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "key": "down",
+              "mods": []
+            },
+            "icon": "next"
+          }
+        }
       }
     }
   ]

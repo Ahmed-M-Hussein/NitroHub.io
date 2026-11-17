@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Notion",
   "items": [
     {
       "type": "app",
       "label": "Notion",
-      "appName": "Notion"
+      "appName": "Notion",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "p"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "primary"
         ],
         "key": "n"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "shift"
         ],
         "key": "n"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -47,7 +51,8 @@
           "primary"
         ],
         "key": "backslash"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -58,7 +63,8 @@
           "shift"
         ],
         "key": "l"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -68,7 +74,8 @@
           "primary"
         ],
         "key": "b"
-      }
+      },
+      "icon": "bold"
     },
     {
       "type": "shortcut",
@@ -78,7 +85,8 @@
           "primary"
         ],
         "key": "k"
-      }
+      },
+      "icon": "link"
     },
     {
       "type": "shortcut",
@@ -89,7 +97,8 @@
           "shift"
         ],
         "key": "m"
-      }
+      },
+      "icon": "comment"
     },
     {
       "type": "shortcut",
@@ -99,7 +108,8 @@
           "primary"
         ],
         "key": "enter"
-      }
+      },
+      "icon": "check"
     },
     {
       "type": "shortcut",
@@ -109,26 +119,52 @@
           "primary"
         ],
         "key": "d"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "control",
+      "label": "Page history",
+      "icon": "pages",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "bracketleft"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "bracketright"
+            },
+            "icon": "next"
+          }
+        }
       }
     },
     {
-      "type": "shortcut",
-      "label": "Back",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "bracketleft"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Forward",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "bracketright"
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

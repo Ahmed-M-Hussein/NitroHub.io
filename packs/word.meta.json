@@ -1,12 +1,11 @@
 {
   "name": "Microsoft Word",
   "category": "Microsoft Office",
-  "description": "Keyboard shortcuts and quick actions for Microsoft Word.",
+  "description": "Controls and shortcuts for Microsoft Word. Requires NitroDeck pack v2.",
   "color": "#2B579A",
   "icon": "document",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Word",

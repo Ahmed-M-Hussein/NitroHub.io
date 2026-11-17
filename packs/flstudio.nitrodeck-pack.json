@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "FL Studio",
   "items": [
     {
       "type": "app",
       "label": "FL Studio",
-      "appName": "FL Studio"
+      "appName": "FL Studio",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -14,17 +15,17 @@
       "keys": {
         "mods": [],
         "key": "space"
-      }
+      },
+      "icon": "play-pause"
     },
     {
       "type": "shortcut",
       "label": "Record",
       "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "r"
-      }
+        "key": "r",
+        "mods": []
+      },
+      "icon": "record"
     },
     {
       "type": "shortcut",
@@ -32,7 +33,8 @@
       "keys": {
         "mods": [],
         "key": "l"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -42,7 +44,8 @@
           "primary"
         ],
         "key": "m"
-      }
+      },
+      "icon": "volume"
     },
     {
       "type": "group",
@@ -54,7 +57,8 @@
           "keys": {
             "mods": [],
             "key": "f5"
-          }
+          },
+          "icon": "play"
         },
         {
           "type": "shortcut",
@@ -62,7 +66,8 @@
           "keys": {
             "mods": [],
             "key": "f6"
-          }
+          },
+          "icon": "volume"
         },
         {
           "type": "shortcut",
@@ -70,7 +75,8 @@
           "keys": {
             "mods": [],
             "key": "f7"
-          }
+          },
+          "icon": "palette"
         },
         {
           "type": "shortcut",
@@ -78,7 +84,8 @@
           "keys": {
             "mods": [],
             "key": "f9"
-          }
+          },
+          "icon": "volume"
         },
         {
           "type": "shortcut",
@@ -88,9 +95,11 @@
               "alt"
             ],
             "key": "f8"
-          }
+          },
+          "icon": "table"
         }
-      ]
+      ],
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -100,7 +109,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -110,6 +120,20 @@
           "primary"
         ],
         "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

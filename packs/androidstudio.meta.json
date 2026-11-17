@@ -1,12 +1,11 @@
 {
   "name": "Android Studio",
   "category": "Development",
-  "description": "Keyboard shortcuts and quick actions for Android Studio.",
+  "description": "Controls and shortcuts for Android Studio. Requires NitroDeck pack v2.",
   "color": "#3DDC84",
   "icon": "code",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Android Studio",

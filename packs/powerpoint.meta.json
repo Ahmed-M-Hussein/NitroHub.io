@@ -1,12 +1,11 @@
 {
   "name": "Microsoft PowerPoint",
   "category": "Microsoft Office",
-  "description": "Keyboard shortcuts and quick actions for Microsoft PowerPoint.",
+  "description": "Controls and shortcuts for Microsoft PowerPoint. Requires NitroDeck pack v2.",
   "color": "#C43E1C",
   "icon": "document",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "PowerPoint",

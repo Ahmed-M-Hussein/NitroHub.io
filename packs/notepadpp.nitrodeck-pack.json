@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Notepad++",
   "items": [
     {
       "type": "app",
       "label": "Notepad++",
-      "appName": "Notepad++"
+      "appName": "Notepad++",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "n"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "primary"
         ],
         "key": "o"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "shortcut",
@@ -36,7 +39,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -47,7 +51,8 @@
           "shift"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save-all"
     },
     {
       "type": "shortcut",
@@ -57,7 +62,8 @@
           "primary"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -67,7 +73,8 @@
           "primary"
         ],
         "key": "h"
-      }
+      },
+      "icon": "replace"
     },
     {
       "type": "shortcut",
@@ -78,7 +85,8 @@
           "shift"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -88,7 +96,8 @@
           "primary"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -98,7 +107,8 @@
           "primary"
         ],
         "key": "d"
-      }
+      },
+      "icon": "duplicate"
     },
     {
       "type": "shortcut",
@@ -108,7 +118,8 @@
           "primary"
         ],
         "key": "l"
-      }
+      },
+      "icon": "delete"
     },
     {
       "type": "shortcut",
@@ -118,7 +129,8 @@
           "primary"
         ],
         "key": "q"
-      }
+      },
+      "icon": "comment"
     },
     {
       "type": "shortcut",
@@ -129,7 +141,8 @@
           "shift"
         ],
         "key": "u"
-      }
+      },
+      "icon": "format"
     },
     {
       "type": "shortcut",
@@ -139,27 +152,40 @@
           "primary"
         ],
         "key": "u"
-      }
+      },
+      "icon": "format"
     },
     {
-      "type": "shortcut",
-      "label": "Previous tab",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "tab"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "tab"
+      "type": "control",
+      "label": "Tab navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
+          }
+        }
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "name": "Unity",
   "category": "Game development",
-  "description": "Keyboard shortcuts and quick actions for Unity.",
+  "description": "Controls and shortcuts for Unity. Requires NitroDeck pack v2.",
   "color": "#222222",
   "icon": "cube",
   "platforms": [

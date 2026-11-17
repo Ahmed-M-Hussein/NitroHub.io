@@ -24,8 +24,8 @@
   const REPO = "https://github.com/Ahmed-M-Hussein/NitroDeck.io";
 
   const state = { items: [], recording: null };
-  const newShortcut = () => ({ type: "shortcut", label: "", keys: { mods: ["primary"], key: "" } });
-  const newGroup = () => ({ type: "group", label: "", items: [newShortcut()] });
+  const newShortcut = () => ({ type: "shortcut", icon: "code", label: "", keys: { mods: ["primary"], key: "" } });
+  const newGroup = () => ({ type: "group", icon: "group", label: "", items: [newShortcut()] });
 
   const f = { name: $("#name"), id: $("#id"), desc: $("#desc"), cat: $("#cat"), color: $("#color"), author: $("#author"), appName: $("#appName"), mac: $("#pMac"), win: $("#pWin") };
   for (const c of CATEGORIES) f.cat.append(new Option(c, c));
@@ -73,8 +73,35 @@
     for (const k of KEYS) key.append(new Option(k, k));
     key.value = item.keys.key;
     key.addEventListener("change", () => { item.keys.key = key.value; refresh(); });
-    row.append(label, mods, key, tools(list, index, onChange));
+    const icon=iconPicker(item);
+    row.append(label, icon, mods, key, tools(list, index, onChange));
     return row;
+  }
+
+  function iconPicker(item){const select=el('select');select.setAttribute('aria-label','Control icon');for(const[id,glyph]of Object.entries(window.NitroDeckPack.icons))select.append(new Option(glyph+' '+id,id));select.value=item.icon??'code';select.addEventListener('change',()=>{item.icon=select.value;refresh();});return select;}
+  function controlRow(item,list,index,onChange){
+    const row=el('div','gen-row group'),head=el('div','gen-group-head');
+    const label=el('input');label.value=item.label;label.setAttribute('aria-label','Control label');label.addEventListener('input',()=>{item.label=label.value;refresh();});
+    head.append(el('span','mp-sub',item.controlKind??item.type),label,iconPicker(item),tools(list,index,onChange));
+    const settings=el('textarea','gen-control-json');settings.setAttribute('aria-label','Typed control configuration');settings.value=JSON.stringify(item,null,2);
+    const apply=el('button','gen-small','Apply configuration');apply.type='button';apply.addEventListener('click',()=>{try{const changed=JSON.parse(settings.value);window.NitroDeckPack.validate({format:'nitrodeck-pack',version:2,title:'Preview',items:[changed]},{official:true});list[index]=changed;onChange();}catch(error){flash(error.message);}});
+    row.append(head,settings,apply);return row;
+  }
+  function installControlLibrary(){
+    const host=el('div','gen-library'),select=el('select');select.setAttribute('aria-label','New control type');
+    const templates={
+      'Volume rocker':{type:'control',label:'System volume',icon:'volume',controlKind:'rocker',controlSettings:{orientation:'vertical',halfColumn:true,rows:2,repeat:true,bindings:{forward:{systemAction:'volume-up',icon:'volume-up'},backward:{systemAction:'volume-down',icon:'volume-down'}}}},
+      'Vertical fader':{type:'slider',label:'System output volume',icon:'volume',systemAction:'volume',controlSettings:{orientation:'vertical',halfColumn:true,rows:2,defaultValue:50}},
+      'Zoom rocker':{type:'control',label:'View zoom',icon:'zoom',controlKind:'rocker',controlSettings:{orientation:'vertical',halfColumn:true,rows:2,bindings:{forward:{keys:{mods:['primary'],key:'equal'},icon:'zoom-in'},backward:{keys:{mods:['primary'],key:'minus'},icon:'zoom-out'}}}},
+      'Scroll strip':{type:'control',label:'Scroll focused view',icon:'scroll',controlKind:'scroll',controlSettings:{orientation:'vertical',halfColumn:true,rows:2}},
+      'Previous / next pair':{type:'control',label:'Page navigation',icon:'pages',controlKind:'rocker',controlSettings:{orientation:'vertical',halfColumn:true,rows:2,bindings:{forward:{keys:{mods:[],key:'pagedown'},icon:'page-next'},backward:{keys:{mods:[],key:'pageup'},icon:'page-previous'}}}},
+      'State selector':{type:'control',label:'Canvas tool',icon:'state',controlKind:'state',choices:[{label:'Move',value:'move'},{label:'Brush',value:'brush'},{label:'Eraser',value:'eraser'}],controlSettings:{orientation:'vertical',halfColumn:true,rows:2,bindings:{move:{keys:{mods:[],key:'v'},icon:'move'},brush:{keys:{mods:[],key:'b'},icon:'brush'},eraser:{keys:{mods:[],key:'e'},icon:'delete'}}}},
+      'Vertical meter':{type:'control',label:'Host CPU',icon:'cpu',controlKind:'meter',controlSettings:{orientation:'vertical',halfColumn:true,rows:2,meterSource:'cpu'}},
+      'Momentary key':{type:'control',label:'Hold Space (configure target)',icon:'microphone',controlKind:'momentary',controlSettings:{bindings:{press:{keys:{mods:[],key:'space'},icon:'microphone'}}}},
+      'Scrub strip':{type:'control',label:'Relative frame jog',icon:'scrub',controlKind:'scrub',controlSettings:{bindings:{forward:{keys:{mods:[],key:'right'},icon:'next'},backward:{keys:{mods:[],key:'left'},icon:'previous'}}}},
+      'Joystick':{type:'control',label:'Directional keys (configure target)',icon:'joystick',controlKind:'joystick',controlSettings:{deadZone:.15,bindings:{xForward:{keys:{mods:[],key:'right'},icon:'forward'},xBackward:{keys:{mods:[],key:'left'},icon:'back'},yForward:{keys:{mods:[],key:'up'},icon:'page-previous'},yBackward:{keys:{mods:[],key:'down'},icon:'page-next'}}}}
+    };
+    for(const name of Object.keys(templates))select.append(new Option(name,name));const add=el('button','gen-small','Add control');add.type='button';add.addEventListener('click',()=>{state.items.push(structuredClone(templates[select.value]));renderItems();refresh();});host.append(select,add);$('#items').before(host);
   }
 
   function tools(list, index, onChange) {
@@ -90,13 +117,14 @@
     const again = () => { renderItems(); refresh(); };
     host.replaceChildren(...state.items.map((item, i) => {
       if (item.type === "shortcut") return shortcutRow(item, state.items, i, again);
+      if(item.type !== "group")return controlRow(item,state.items,i,again);
       const row = el("div", "gen-row group");
       const head = el("div", "gen-group-head");
       const label = el("input"); label.placeholder = "Group name, e.g. Format"; label.maxLength = 120; label.value = item.label; label.setAttribute("aria-label", "Group name");
       label.addEventListener("input", () => { item.label = label.value; refresh(); });
-      head.append(el("span", "mp-sub", "Group"), label, tools(state.items, i, again));
+      head.append(el("span", "mp-sub", "Group"), label, iconPicker(item), tools(state.items, i, again));
       const sub = el("div", "gen-sub");
-      item.items.forEach((child, ci) => sub.append(shortcutRow(child, item.items, ci, again)));
+      item.items.forEach((child, ci) => sub.append(child.type === "shortcut" ? shortcutRow(child, item.items, ci, again) : controlRow(child, item.items, ci, again)));
       const add = el("button", "gen-small", "+ Shortcut in this group"); add.type = "button";
       add.addEventListener("click", () => { item.items.push(newShortcut()); again(); });
       sub.append(add);
@@ -118,21 +146,22 @@
     if (!f.author.value.trim()) problems.push("Add your GitHub name as the author.");
     if (!f.mac.checked && !f.win.checked) problems.push("Choose at least one platform.");
     const items = [];
-    if (app) items.push({ type: "app", label: app.slice(0, 120), appName: app });
+    if (app) items.push({ type: "app", icon: "launch", label: app.slice(0, 120), appName: app });
     const convert = (item, where) => {
       const label = item.label.trim();
       if (!label) problems.push(`${where} needs a label.`);
       if (item.type === "group") {
         if (!item.items.length) problems.push(`${where} is empty. Add a shortcut or remove it.`);
-        return { type: "group", label, items: item.items.map((c, n) => convert(c, `${label || "Group"}, shortcut ${n + 1}`)) };
+        return { type: "group", icon: item.icon, label, items: item.items.map((c, n) => convert(c, `${label || "Group"}, shortcut ${n + 1}`)) };
       }
       if (!item.keys.key) problems.push(`${where} needs a key.`);
-      return { type: "shortcut", label, keys: { mods: [...item.keys.mods], key: item.keys.key } };
+      return { ...item, type: "shortcut", icon: item.icon, label, keys: { mods: [...item.keys.mods], key: item.keys.key } };
     };
     state.items.forEach((item, n) => items.push(convert(item, item.type === "group" ? `Group ${n + 1}` : `Shortcut ${n + 1}`)));
     if (!items.length) problems.push("Add at least one control.");
     if (primaryCount(items) > 200) problems.push("Packs are limited to 200 controls.");
-    const pack = { format: "nitrodeck-pack", version: 1, title: name, items };
+    const pack = { format: "nitrodeck-pack", version: 2, title: name, items };
+    try { window.NitroDeckPack.validate(pack,{official:true}); } catch(error){problems.push(error.message);}
     const platforms = [f.mac.checked && "mac", f.win.checked && "windows"].filter(Boolean);
     const meta = { name, category: f.cat.value, description: f.desc.value.trim(), color: f.color.value, icon: ICONS[f.cat.value] ?? "app", platforms, match: [app || name].filter(Boolean), author: f.author.value.trim() };
     const json = JSON.stringify(pack, null, 2) + "\n";
@@ -150,7 +179,7 @@
     out.pack.items.forEach((item, i) => {
       const t = el("div", "mp-tile" + (item.type === "group" ? " group" : ""));
       t.style.background = tint(f.color.value, i);
-      t.append(el("span", "", item.label || "Untitled"), el("b", "", item.type === "shortcut" ? shown(item.keys) : item.type === "app" ? "launch" : `${item.items.length} inside`));
+      t.append(el("span", "", item.label || "Untitled"), el("b", "", item.type === "shortcut" ? shown(item.keys) : item.type === "app" ? "launch" : item.type==="group" ? `${item.items.length} inside` : item.controlKind ?? item.type));
       host.append(t);
     });
     if (!out.pack.items.length) host.append(el("span", "mp-sub", "Your tiles appear here."));
@@ -198,14 +227,10 @@
     if (!file || file.size > 1_048_576) return flash("Choose a pack file under 1 MB.");
     try {
       const data = JSON.parse(await file.text());
-      if (data.format !== "nitrodeck-pack" || data.version !== 1 || !Array.isArray(data.items)) throw new Error();
-      const shortcut = (i) => ({ type: "shortcut", label: String(i.label ?? "").slice(0, 120), keys: { mods: MODS.map((m) => m[0]).filter((m) => (i.keys?.mods ?? []).includes(m)), key: KEYS.includes(i.keys?.key) ? i.keys.key : "" } });
-      state.items = []; let app = "";
-      for (const i of data.items) {
-        if (i.type === "app" && !app) app = String(i.appName ?? i.label ?? "");
-        else if (i.type === "shortcut") state.items.push(shortcut(i));
-        else if (i.type === "group") state.items.push({ type: "group", label: String(i.label ?? "").slice(0, 120), items: (i.items ?? []).filter((c) => c.type === "shortcut").map(shortcut) });
-      }
+      window.NitroDeckPack.validate(data);
+      let app="";state.items=[];
+      const withIcons=i=>({...structuredClone(i),icon:i.icon??(i.type==='group'?'group':'code'),...(i.items?{items:i.items.map(withIcons)}:{})});
+      for(const item of data.items){if(item.type==='app'&&!app)app=item.appName??item.label;else state.items.push(withIcons(item));}
       f.name.value = String(data.title ?? "").slice(0, 60); f.appName.value = app.slice(0, 120);
       if (!f.id.value) f.id.value = slug(f.name.value);
       renderItems(); refresh();
@@ -216,6 +241,7 @@
   f.id.addEventListener("input", () => { idTouched = true; f.id.value = f.id.value.toLowerCase().replace(/[^a-z0-9-]/g, ""); refresh(); });
   for (const k of ["desc", "cat", "color", "author", "appName", "mac", "win"]) f[k].addEventListener("input", refresh);
 
+  installControlLibrary();
   state.items.push(newShortcut());
   renderItems(); refresh();
 })();

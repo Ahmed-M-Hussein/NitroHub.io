@@ -1,6 +1,6 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Microsoft Edge",
   "items": [
     {
@@ -11,7 +11,8 @@
           "primary"
         ],
         "key": "t"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -21,7 +22,8 @@
           "primary"
         ],
         "key": "w"
-      }
+      },
+      "icon": "close"
     },
     {
       "type": "shortcut",
@@ -32,7 +34,8 @@
           "shift"
         ],
         "key": "t"
-      }
+      },
+      "icon": "navigation"
     },
     {
       "type": "shortcut",
@@ -43,7 +46,8 @@
           "shift"
         ],
         "key": "n"
-      }
+      },
+      "icon": "lock"
     },
     {
       "type": "shortcut",
@@ -51,7 +55,8 @@
       "keys": {
         "mods": [],
         "key": "f5"
-      }
+      },
+      "icon": "refresh"
     },
     {
       "type": "shortcut",
@@ -61,7 +66,8 @@
           "primary"
         ],
         "key": "f5"
-      }
+      },
+      "icon": "refresh"
     },
     {
       "type": "shortcut",
@@ -71,7 +77,8 @@
           "primary"
         ],
         "key": "l"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -81,7 +88,8 @@
           "primary"
         ],
         "key": "d"
-      }
+      },
+      "icon": "bookmark"
     },
     {
       "type": "shortcut",
@@ -89,7 +97,8 @@
       "keys": {
         "mods": [],
         "key": "f12"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "group",
@@ -103,7 +112,8 @@
               "primary"
             ],
             "key": "h"
-          }
+          },
+          "icon": "history"
         },
         {
           "type": "shortcut",
@@ -113,7 +123,8 @@
               "primary"
             ],
             "key": "j"
-          }
+          },
+          "icon": "download"
         },
         {
           "type": "shortcut",
@@ -123,7 +134,8 @@
               "primary"
             ],
             "key": "f"
-          }
+          },
+          "icon": "search"
         },
         {
           "type": "shortcut",
@@ -133,7 +145,8 @@
               "primary"
             ],
             "key": "0"
-          }
+          },
+          "icon": "zoom"
         },
         {
           "type": "shortcut",
@@ -141,30 +154,11 @@
           "keys": {
             "mods": [],
             "key": "f11"
-          }
+          },
+          "icon": "fullscreen"
         }
-      ]
-    },
-    {
-      "type": "shortcut",
-      "label": "Previous tab",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "tab"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "tab"
-      }
+      ],
+      "icon": "pages"
     },
     {
       "type": "shortcut",
@@ -175,7 +169,8 @@
           "shift"
         ],
         "key": "y"
-      }
+      },
+      "icon": "bookmark"
     },
     {
       "type": "shortcut",
@@ -183,7 +178,8 @@
       "keys": {
         "mods": [],
         "key": "f9"
-      }
+      },
+      "icon": "text"
     },
     {
       "type": "shortcut",
@@ -194,6 +190,72 @@
           "shift"
         ],
         "key": "u"
+      },
+      "icon": "text"
+    },
+    {
+      "type": "control",
+      "label": "Tab navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "View zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "key": "minus",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "key": "equal",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-in"
+          }
+        }
       }
     }
   ]

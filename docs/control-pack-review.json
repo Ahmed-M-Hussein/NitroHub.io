@@ -1,0 +1,852 @@
+[
+  {
+    "id": "ableton",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://www.ableton.com/en/manual/live-keyboard-shortcuts/",
+    "notes": "Live default keymap; single-key shortcuts require the appropriate MIDI-keyboard mode.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 16,
+    "after": 17,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "acrobat",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://helpx.adobe.com/acrobat/desktop/get-started/preferences-and-settings/keyboard-shortcuts.html",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Replaced Previous page / Next page with Page navigation"
+    ],
+    "before": 14,
+    "after": 13,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "androidstudio",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://developer.android.com/studio/intro/keyboard-shortcuts",
+    "notes": "Windows default keymap. macOS shortcuts differ substantially; this pack no longer advertises automatic Mac parity.",
+    "changes": [
+      "Replaced Shrink selection / Expand selection with Selection size"
+    ],
+    "before": 23,
+    "after": 22,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "audacity",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://manual.audacityteam.org/man/keyboard_shortcut_reference.html",
+    "notes": "Audacity 3.x standard shortcuts; Audacity 4 uses different transport defaults. Custom keymaps need local review.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 14,
+    "after": 15,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "blender",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://docs.blender.org/manual/en/latest/interface/keymap/introduction.html",
+    "notes": "Default Blender keymap; context-sensitive shortcuts. No invented absolute camera or parameter bindings.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 18,
+    "after": 19,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "canva",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://www.canva.com/help/canva-keyboard-shortcuts/",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 15,
+    "after": 16,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "chatgpt",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "notes": "Desktop/web chat UI; quick-launch shortcuts differ by OS and are not presented as portable.",
+    "changes": [
+      "Removed nonportable global launcher shortcut",
+      "Added Scroll focused view"
+    ],
+    "before": 10,
+    "after": 10,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "chrome",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://support.google.com/chrome/answer/157179",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Replaced Previous tab / Next tab with Tab navigation",
+      "Added View zoom"
+    ],
+    "before": 18,
+    "after": 18,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "claude",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://support.claude.com/en/articles/10065433-installing-claude-desktop",
+    "notes": "Conversation scrolling uses native desktop scrolling. Global quick-entry bindings require local configuration.",
+    "changes": [
+      "Removed nonportable global launcher shortcut",
+      "Added Scroll focused view"
+    ],
+    "before": 5,
+    "after": 5,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "cursor",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://docs.cursor.com/advanced/keyboard-shortcuts",
+    "notes": "Windows VS Code-compatible keymap; AI sidepanel labels corrected. macOS terminal and navigation bindings need a separate keymap.",
+    "changes": [
+      "Corrected sidepanel action labels",
+      "Replaced Previous editor tab / Next editor tab with Editor navigation"
+    ],
+    "before": 14,
+    "after": 13,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "discord",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Corrected Windows server navigation and explicit Mac overrides",
+      "Replaced Previous channel / Next channel with Channel navigation"
+    ],
+    "before": 15,
+    "after": 14,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "docker",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://docs.docker.com/desktop/use-desktop/",
+    "notes": "Host CPU meter is explicitly host telemetry, not Docker container CPU usage. Docker command execution remains local configuration.",
+    "changes": [
+      "Added Host CPU"
+    ],
+    "before": 1,
+    "after": 2,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "edge",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge",
+    "notes": "Windows default bindings. Collections and other optional features depend on Edge version.",
+    "changes": [
+      "Replaced Previous tab / Next tab with Tab navigation",
+      "Added View zoom"
+    ],
+    "before": 20,
+    "after": 20,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "excel",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel",
+    "notes": "Windows Excel desktop keymap; AutoSum, filter, row and sheet shortcuts differ on Mac.",
+    "changes": [
+      "Replaced Previous sheet / Next sheet with Sheet navigation"
+    ],
+    "before": 22,
+    "after": 21,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "explorer",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-gb/accessibility/windows/keyboard-shortcuts-in-windows",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Replaced Back / Forward with Folder history"
+    ],
+    "before": 14,
+    "after": 13,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "figma",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://help.figma.com/hc/en-us/articles/360040328653-Use-Figma-products-with-a-keyboard",
+    "notes": "Canvas pan arrow bindings require nothing selected; with a selection they move objects. Relative zoom does not claim a readable zoom percentage.",
+    "changes": [
+      "Added Canvas zoom",
+      "Added Pan canvas (nothing selected)"
+    ],
+    "before": 22,
+    "after": 24,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "firefox",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.mozilla.org/en-US/kb/keyboard-shortcuts-perform-firefox-tasks-quickly",
+    "notes": "Windows desktop keymap. macOS uses different function-key and browser-tool bindings.",
+    "changes": [
+      "Replaced Previous tab / Next tab with Tab navigation",
+      "Added View zoom"
+    ],
+    "before": 20,
+    "after": 20,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "flstudio",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm",
+    "notes": "Default keymap; typing-keyboard-to-piano mode changes single-key behavior. Record is R; Ctrl+R exports audio and F9 opens the mixer.",
+    "changes": [
+      "Added Scroll focused view",
+      "Corrected record binding to R"
+    ],
+    "before": 13,
+    "after": 14,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "gamebar",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.xbox.com/en-US/help/games-apps/game-setup-and-play/get-to-know-game-bar-on-windows-10",
+    "notes": "Host CPU meter complements the Xbox launcher. Global Windows-key Game Bar commands are not fabricated as portable shortcuts.",
+    "changes": [
+      "Added Host CPU"
+    ],
+    "before": 1,
+    "after": 2,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "githubdesktop",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://docs.github.com/en/desktop/overview/github-desktop-keyboard-shortcuts",
+    "notes": "Windows desktop keymap; Mac commit/fetch/window actions have distinct bindings.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 13,
+    "after": 14,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "illustrator",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://helpx.adobe.com/illustrator/using/default-keyboard-shortcuts.html",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Added View zoom"
+    ],
+    "before": 25,
+    "after": 26,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "jetbrains",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://www.jetbrains.com/help/idea/mastering-keyboard-shortcuts.html",
+    "notes": "Default Windows IntelliJ keymap; not the default macOS keymap.",
+    "changes": [
+      "Replaced Shrink selection / Expand selection with Selection size"
+    ],
+    "before": 23,
+    "after": 22,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "notepadpp",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://npp-user-manual.org/docs/shortcuts/",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Replaced Previous tab / Next tab with Tab navigation"
+    ],
+    "before": 16,
+    "after": 15,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "notion",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://www.notion.com/help/keyboard-shortcuts",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Replaced Back / Forward with Page history",
+      "Added Scroll focused view"
+    ],
+    "before": 13,
+    "after": 13,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "obs",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md",
+    "notes": "Existing OBS panels retain real integration-backed scene/audio state. New host CPU meter does not pretend to be an OBS audio meter.",
+    "changes": [
+      "Added Host CPU"
+    ],
+    "before": 6,
+    "after": 7,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "obsidian",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://help.obsidian.md/hotkeys",
+    "notes": "Default hotkeys can be customized in Obsidian; local review remains necessary.",
+    "changes": [
+      "Replaced Previous tab / Next tab with Tab navigation",
+      "Added Scroll focused view"
+    ],
+    "before": 16,
+    "after": 16,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "outlook",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook",
+    "notes": "Classic Outlook for Windows keymap; new Outlook and macOS differ.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 16,
+    "after": 17,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "photoshop",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://helpx.adobe.com/photoshop/using/default-keyboard-shortcuts.html",
+    "notes": "Current default Photoshop undo semantics; legacy Step Backward label corrected. Tools require canvas focus.",
+    "changes": [
+      "Identified legacy undo binding explicitly",
+      "Added Canvas tool selector",
+      "Added Brush size"
+    ],
+    "before": 26,
+    "after": 28,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "postman",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://learning.postman.com/docs/getting-started/installation/settings/shortcut-settings",
+    "notes": "Desktop default shortcuts are customizable; platform overrides must be checked in Postman Settings.",
+    "changes": [
+      "Replaced Previous tab / Next tab with Request tab navigation",
+      "Added Scroll focused view"
+    ],
+    "before": 13,
+    "after": 13,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "powerpoint",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations",
+    "notes": "Windows presentation keymap. Navigation requires slideshow focus.",
+    "changes": [
+      "Replaced Previous slide / Next slide with Slide navigation"
+    ],
+    "before": 14,
+    "after": 13,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "powertoys",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://learn.microsoft.com/windows/powertoys/run",
+    "notes": "PowerToys Run must be enabled. Result arrows apply while the launcher is open.",
+    "changes": [
+      "Added Launcher results (while open)"
+    ],
+    "before": 2,
+    "after": 3,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "premiere",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html",
+    "notes": "Relative single-frame jogging uses Left/Right with timeline focus; no absolute timecode is invented.",
+    "changes": [
+      "Added Jog timeline (relative frames)"
+    ],
+    "before": 24,
+    "after": 25,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "resolve",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://documents.blackmagicdesign.com/UserManuals/DaVinciResolveReferenceManual.pdf",
+    "notes": "Default DaVinci Resolve keyboard preset; timeline must have focus. Other keyboard presets differ.",
+    "changes": [
+      "Added Jog timeline (relative frames)"
+    ],
+    "before": 26,
+    "after": 27,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "slack",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Replaced Previous channel / Next channel with Channel navigation",
+      "Added Scroll focused view"
+    ],
+    "before": 13,
+    "after": 13,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "spotify",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://support.spotify.com/article/keyboard-shortcuts/",
+    "notes": "Application volume rocker uses Spotify keys. Global playback and system mute remain explicitly labeled as system actions.",
+    "changes": [
+      "Replaced Spotify volume down / Spotify volume up with Spotify volume",
+      "Added System track navigation",
+      "Added documented Mac overrides for shuffle, repeat, and search"
+    ],
+    "before": 11,
+    "after": 11,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "steam",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://help.steampowered.com/en/faqs/view/3978-072C-18DF-FBF9",
+    "notes": "Overlay and screenshot bindings require Steam overlay enabled and a supported focused game.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 3,
+    "after": 4,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "sublime",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://www.sublimetext.com/docs/key_bindings.html",
+    "notes": "Windows default key bindings; Mac navigation and build bindings differ.",
+    "changes": [
+      "Replaced Previous tab / Next tab with Editor navigation"
+    ],
+    "before": 18,
+    "after": 17,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "taskmanager",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows",
+    "notes": "Real host memory meter. End task remains an explicit single action and is never repeated.",
+    "changes": [
+      "Added Host memory"
+    ],
+    "before": 4,
+    "after": 5,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "teams",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams",
+    "notes": "Windows desktop Teams keymap. No push-to-talk binding is invented from the mute toggle.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 16,
+    "after": 17,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "terminal",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://learn.microsoft.com/en-us/windows/terminal/customize-settings/key-bindings",
+    "notes": "Windows Terminal default keymap, not macOS Terminal. Commands are never represented as shell scripts inside portable packs.",
+    "changes": [
+      "Replaced Smaller text / Larger text with Terminal text size",
+      "Added Scroll focused view"
+    ],
+    "before": 22,
+    "after": 22,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "todoist",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://www.todoist.com/help/todoist/features/use-keyboard-shortcuts-in-todoist-Wyovn2",
+    "notes": "Default desktop keymap; focused application required.",
+    "changes": [
+      "Added Scroll focused view"
+    ],
+    "before": 5,
+    "after": 6,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "unity",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://docs.unity3d.com/Manual/UnityHotkeys.html",
+    "notes": "Host CPU monitoring during editor work; no gamepad emulation or fabricated transform API.",
+    "changes": [
+      "Added Host CPU"
+    ],
+    "before": 23,
+    "after": 24,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "unreal",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://dev.epicgames.com/documentation/unreal-engine/viewport-controls-in-unreal-engine",
+    "notes": "Host CPU monitoring. Viewport movement shortcuts depend on focus and mouse state, so no misleading joystick is installed.",
+    "changes": [
+      "Added Host CPU"
+    ],
+    "before": 17,
+    "after": 18,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "visualstudio",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://learn.microsoft.com/en-us/visualstudio/ide/default-keyboard-shortcuts-in-visual-studio",
+    "notes": "Visual Studio for Windows default keymap.",
+    "changes": [
+      "Replaced Previous editor tab / Next editor tab with Editor navigation"
+    ],
+    "before": 17,
+    "after": 16,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "vlc",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/hotkeys.html",
+    "notes": "VLC 3 desktop Windows defaults. Mac VLC bindings differ; volume is application volume, not system volume.",
+    "changes": [
+      "Replaced VLC volume down / VLC volume up with VLC volume",
+      "Added Jog VLC (relative seek)"
+    ],
+    "before": 21,
+    "after": 21,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "vscode",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://code.visualstudio.com/docs/reference/default-keybindings",
+    "notes": "Windows default bindings. macOS terminal/comment/debug combinations need a separate verified keymap.",
+    "changes": [
+      "Replaced Previous editor tab / Next editor tab with Editor navigation",
+      "Added View zoom"
+    ],
+    "before": 30,
+    "after": 30,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "whatsapp",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://faq.whatsapp.com/6204576529560565/?cms_platform=windows-desktop",
+    "notes": "Windows desktop keymap; web and Mac bindings differ.",
+    "changes": [
+      "Replaced Previous chat / Next chat with Chat navigation",
+      "Added Scroll focused view"
+    ],
+    "before": 11,
+    "after": 11,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "windowssettings",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-us/windows/change-screen-brightness-and-color-in-windows",
+    "notes": "Built-in output volume and brightness APIs. Unsupported displays report a readable hardware limitation.",
+    "changes": [
+      "Added System output volume",
+      "Added Display brightness",
+      "Added System volume steps"
+    ],
+    "before": 0,
+    "after": 3,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "word",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word",
+    "notes": "Windows Word desktop keymap. Mac font-size and review shortcuts differ.",
+    "changes": [
+      "Replaced Smaller text / Larger text with Font size",
+      "Added Scroll focused view"
+    ],
+    "before": 24,
+    "after": 24,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "zoom",
+    "platforms": [
+      "windows"
+    ],
+    "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050",
+    "notes": "Windows Zoom desktop keymap. Hold Space temporarily unmutes only when already muted and that Zoom option is enabled.",
+    "changes": [
+      "Added Hold to talk (start muted)"
+    ],
+    "before": 11,
+    "after": 12,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
+    "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  }
+]

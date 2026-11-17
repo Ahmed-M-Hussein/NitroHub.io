@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Unity",
   "items": [
     {
       "type": "app",
       "label": "Unity",
-      "appName": "Unity"
+      "appName": "Unity",
+      "icon": "launch"
     },
     {
       "type": "group",
@@ -18,7 +19,8 @@
           "keys": {
             "mods": [],
             "key": "q"
-          }
+          },
+          "icon": "hand"
         },
         {
           "type": "shortcut",
@@ -26,7 +28,8 @@
           "keys": {
             "mods": [],
             "key": "w"
-          }
+          },
+          "icon": "move"
         },
         {
           "type": "shortcut",
@@ -34,7 +37,8 @@
           "keys": {
             "mods": [],
             "key": "e"
-          }
+          },
+          "icon": "rotate"
         },
         {
           "type": "shortcut",
@@ -42,7 +46,8 @@
           "keys": {
             "mods": [],
             "key": "r"
-          }
+          },
+          "icon": "transform"
         },
         {
           "type": "shortcut",
@@ -50,7 +55,8 @@
           "keys": {
             "mods": [],
             "key": "t"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -58,9 +64,11 @@
           "keys": {
             "mods": [],
             "key": "y"
-          }
+          },
+          "icon": "transform"
         }
-      ]
+      ],
+      "icon": "brush"
     },
     {
       "type": "group",
@@ -74,7 +82,8 @@
               "primary"
             ],
             "key": "p"
-          }
+          },
+          "icon": "play"
         },
         {
           "type": "shortcut",
@@ -85,7 +94,8 @@
               "shift"
             ],
             "key": "p"
-          }
+          },
+          "icon": "pause"
         },
         {
           "type": "shortcut",
@@ -96,9 +106,11 @@
               "alt"
             ],
             "key": "p"
-          }
+          },
+          "icon": "step"
         }
-      ]
+      ],
+      "icon": "play"
     },
     {
       "type": "group",
@@ -112,7 +124,8 @@
               "primary"
             ],
             "key": "1"
-          }
+          },
+          "icon": "group"
         },
         {
           "type": "shortcut",
@@ -122,7 +135,8 @@
               "primary"
             ],
             "key": "2"
-          }
+          },
+          "icon": "camera"
         },
         {
           "type": "shortcut",
@@ -132,7 +146,8 @@
               "primary"
             ],
             "key": "3"
-          }
+          },
+          "icon": "settings"
         },
         {
           "type": "shortcut",
@@ -142,7 +157,8 @@
               "primary"
             ],
             "key": "4"
-          }
+          },
+          "icon": "layers"
         },
         {
           "type": "shortcut",
@@ -152,7 +168,8 @@
               "primary"
             ],
             "key": "5"
-          }
+          },
+          "icon": "open"
         },
         {
           "type": "shortcut",
@@ -163,9 +180,11 @@
               "shift"
             ],
             "key": "c"
-          }
+          },
+          "icon": "terminal"
         }
-      ]
+      ],
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -175,7 +194,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -183,7 +203,8 @@
       "keys": {
         "mods": [],
         "key": "f"
-      }
+      },
+      "icon": "fit"
     },
     {
       "type": "shortcut",
@@ -193,7 +214,8 @@
           "primary"
         ],
         "key": "d"
-      }
+      },
+      "icon": "duplicate"
     },
     {
       "type": "shortcut",
@@ -203,6 +225,19 @@
           "primary"
         ],
         "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "control",
+      "label": "Host CPU",
+      "icon": "cpu",
+      "controlKind": "meter",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "meterSource": "cpu"
       }
     }
   ]

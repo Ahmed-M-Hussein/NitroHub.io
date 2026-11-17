@@ -1,7 +1,7 @@
 {
   "name": "Notepad++",
   "category": "Development",
-  "description": "Keyboard shortcuts and quick actions for Notepad++.",
+  "description": "Controls and shortcuts for Notepad++. Requires NitroDeck pack v2.",
   "color": "#3C8D2F",
   "icon": "code",
   "platforms": [

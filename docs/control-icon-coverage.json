@@ -1,0 +1,5973 @@
+[
+  {
+    "pack": "ableton",
+    "path": "items[0]",
+    "label": "Ableton Live",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[1]",
+    "label": "Play / Stop",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[2]",
+    "label": "Record",
+    "icon": "record",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[3]",
+    "label": "Session / Arrangement",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[4]",
+    "label": "Detail view",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[5]",
+    "label": "Draw mode",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[6]",
+    "label": "Automation",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[7]",
+    "label": "Loop",
+    "icon": "repeat",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[8]",
+    "label": "Split",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[9]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[10]",
+    "label": "Consolidate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[11]",
+    "label": "Group",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[12]",
+    "label": "Quantize",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[13]",
+    "label": "Add audio track",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[14]",
+    "label": "Add MIDI track",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[15]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "ableton",
+    "path": "items[16]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[0]",
+    "label": "Acrobat",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[1]",
+    "label": "Open",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[2]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[3]",
+    "label": "Print",
+    "icon": "print",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[4]",
+    "label": "Find",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[5]",
+    "label": "Go to page",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[6]",
+    "label": "Fit page",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[7]",
+    "label": "Actual size",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[8]",
+    "label": "Fit width",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[9]",
+    "label": "Rotate right",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[10]",
+    "label": "Rotate left",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[11]",
+    "label": "Full screen",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[12]",
+    "label": "Page navigation",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "acrobat",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[0]",
+    "label": "Android Studio",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[1]",
+    "label": "Find action",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[2]",
+    "label": "Go to class",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[3]",
+    "label": "Go to file",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[4]",
+    "label": "Recent files",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[5]",
+    "label": "Go to declaration",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[6]",
+    "label": "Usages",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[7]",
+    "label": "Rename",
+    "icon": "code",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[8]",
+    "label": "Reformat",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[9]",
+    "label": "Comment line",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[10]",
+    "label": "Sync Gradle",
+    "icon": "build",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[11]",
+    "label": "Logcat",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[12]",
+    "label": "Terminal",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[13]",
+    "label": "Run and debug",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[13].items[0]",
+    "label": "Run app",
+    "icon": "run",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[13].items[1]",
+    "label": "Debug app",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[13].items[2]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[13].items[3]",
+    "label": "Step over",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[13].items[4]",
+    "label": "Step into",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[13].items[5]",
+    "label": "Resume",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[13].items[6]",
+    "label": "Breakpoint",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[14]",
+    "label": "Selection size",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "androidstudio",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[0]",
+    "label": "Audacity",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[1]",
+    "label": "Play / Stop",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[2]",
+    "label": "Record",
+    "icon": "record",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[3]",
+    "label": "Pause",
+    "icon": "pause",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[4]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[5]",
+    "label": "Skip to start",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[6]",
+    "label": "Skip to end",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[7]",
+    "label": "Select all",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[8]",
+    "label": "Trim",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[9]",
+    "label": "Silence",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[10]",
+    "label": "Split",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[11]",
+    "label": "Fit project",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[12]",
+    "label": "Export",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[13]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "audacity",
+    "path": "items[14]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[0]",
+    "label": "Blender",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[1]",
+    "label": "Transform",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[1].items[0]",
+    "label": "Grab",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[1].items[1]",
+    "label": "Rotate",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[1].items[2]",
+    "label": "Scale",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[1].items[3]",
+    "label": "Extrude",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[1].items[4]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[1].items[5]",
+    "label": "Join",
+    "icon": "merge",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[1].items[6]",
+    "label": "Loop cut",
+    "icon": "repeat",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[2]",
+    "label": "Add object",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[3]",
+    "label": "Edit mode",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[4]",
+    "label": "Select all",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[5]",
+    "label": "Delete",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[6]",
+    "label": "Shading pie",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[7]",
+    "label": "Render",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[8]",
+    "label": "Play animation",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[9]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[10]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "blender",
+    "path": "items[11]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[0]",
+    "label": "Canva",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[1]",
+    "label": "Add",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[1].items[0]",
+    "label": "Text",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[1].items[1]",
+    "label": "Rectangle",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[1].items[2]",
+    "label": "Circle",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[1].items[3]",
+    "label": "Line",
+    "icon": "ruler",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[1].items[4]",
+    "label": "Search elements",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[2]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[3]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[4]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[5]",
+    "label": "Group",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[6]",
+    "label": "Ungroup",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[7]",
+    "label": "Bring forward",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[8]",
+    "label": "Send backward",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[9]",
+    "label": "Add page",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "canva",
+    "path": "items[10]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[0]",
+    "label": "ChatGPT",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[1]",
+    "label": "New chat",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[2]",
+    "label": "Focus input",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[3]",
+    "label": "Search chats",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[4]",
+    "label": "Copy last reply",
+    "icon": "copy",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[5]",
+    "label": "Copy last code",
+    "icon": "copy",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[6]",
+    "label": "Sidebar",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[7]",
+    "label": "Custom instructions",
+    "icon": "settings",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[8]",
+    "label": "Shortcut list",
+    "icon": "list",
+    "result": "registered"
+  },
+  {
+    "pack": "chatgpt",
+    "path": "items[9]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[0]",
+    "label": "Chrome",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[1]",
+    "label": "New tab",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[2]",
+    "label": "Close tab",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[3]",
+    "label": "Reopen tab",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[4]",
+    "label": "Incognito",
+    "icon": "lock",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[5]",
+    "label": "Refresh",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[6]",
+    "label": "Hard refresh",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[7]",
+    "label": "Address bar",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[8]",
+    "label": "Bookmark",
+    "icon": "bookmark",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[9]",
+    "label": "DevTools",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[10]",
+    "label": "Pages",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[10].items[0]",
+    "label": "History",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[10].items[1]",
+    "label": "Downloads",
+    "icon": "download",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[10].items[2]",
+    "label": "Find on page",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[10].items[3]",
+    "label": "Reset zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[10].items[4]",
+    "label": "Full screen",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[11]",
+    "label": "Tab navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[11].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[11].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[12]",
+    "label": "View zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "chrome",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "claude",
+    "path": "items[0]",
+    "label": "Claude",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "claude",
+    "path": "items[1]",
+    "label": "New chat",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "claude",
+    "path": "items[2]",
+    "label": "Search chats",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "claude",
+    "path": "items[3]",
+    "label": "Sidebar",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "claude",
+    "path": "items[4]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[0]",
+    "label": "Cursor",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[1]",
+    "label": "Toggle sidepanel (Ctrl+L)",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[2]",
+    "label": "Edit inline",
+    "icon": "code",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[3]",
+    "label": "Toggle sidepanel (Ctrl+I)",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[4]",
+    "label": "Accept suggestion",
+    "icon": "check",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[5]",
+    "label": "Reject",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[6]",
+    "label": "Command palette",
+    "icon": "command-palette",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[7]",
+    "label": "Quick open",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[8]",
+    "label": "Search files",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[9]",
+    "label": "Terminal",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[10]",
+    "label": "Sidebar",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[11]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[12]",
+    "label": "Editor navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "cursor",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[0]",
+    "label": "Discord",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[1]",
+    "label": "Mute",
+    "icon": "mic-mute",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[2]",
+    "label": "Deafen",
+    "icon": "mic-mute",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[3]",
+    "label": "Quick switcher",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[4]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[5]",
+    "label": "Mark as read",
+    "icon": "mail",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[6]",
+    "label": "Emoji picker",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[7]",
+    "label": "Upload file",
+    "icon": "import",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[8]",
+    "label": "Inbox",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[9]",
+    "label": "Pinned",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[10]",
+    "label": "Members",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[11]",
+    "label": "Previous server",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[12]",
+    "label": "Next server",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[13]",
+    "label": "Channel navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[13].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "discord",
+    "path": "items[13].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "docker",
+    "path": "items[0]",
+    "label": "Docker Desktop",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "docker",
+    "path": "items[1]",
+    "label": "Host CPU",
+    "icon": "cpu",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[0]",
+    "label": "New tab",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[1]",
+    "label": "Close tab",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[2]",
+    "label": "Reopen tab",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[3]",
+    "label": "Incognito",
+    "icon": "lock",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[4]",
+    "label": "Refresh",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[5]",
+    "label": "Hard refresh",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[6]",
+    "label": "Address bar",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[7]",
+    "label": "Bookmark",
+    "icon": "bookmark",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[8]",
+    "label": "DevTools",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[9]",
+    "label": "Pages",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[9].items[0]",
+    "label": "History",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[9].items[1]",
+    "label": "Downloads",
+    "icon": "download",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[9].items[2]",
+    "label": "Find on page",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[9].items[3]",
+    "label": "Reset zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[9].items[4]",
+    "label": "Full screen",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[10]",
+    "label": "Collections",
+    "icon": "bookmark",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[11]",
+    "label": "Immersive Reader",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[12]",
+    "label": "Read aloud",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[13]",
+    "label": "Tab navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[13].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[13].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[14]",
+    "label": "View zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "edge",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[0]",
+    "label": "Excel",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[1]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[2]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[3]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[4]",
+    "label": "AutoSum",
+    "icon": "formula",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[5]",
+    "label": "Filter",
+    "icon": "filter",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[6]",
+    "label": "Edit cell",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[7]",
+    "label": "Absolute ref",
+    "icon": "link",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[8]",
+    "label": "Fill down",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[9]",
+    "label": "Format",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[9].items[0]",
+    "label": "Format cells",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[9].items[1]",
+    "label": "Currency",
+    "icon": "formula",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[9].items[2]",
+    "label": "Percent",
+    "icon": "formula",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[9].items[3]",
+    "label": "Bold",
+    "icon": "bold",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[10]",
+    "label": "Rows and sheets",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[10].items[0]",
+    "label": "Insert cells",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[10].items[1]",
+    "label": "Delete cells",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[10].items[2]",
+    "label": "Select column",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[10].items[3]",
+    "label": "Select row",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[10].items[4]",
+    "label": "New sheet",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[11]",
+    "label": "Sheet navigation",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[11].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "excel",
+    "path": "items[11].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[0]",
+    "label": "File Explorer",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[1]",
+    "label": "New window",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[2]",
+    "label": "New folder",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[3]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[4]",
+    "label": "Address bar",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[5]",
+    "label": "Rename",
+    "icon": "code",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[6]",
+    "label": "Properties",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[7]",
+    "label": "Refresh",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[8]",
+    "label": "Preview pane",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[9]",
+    "label": "Details pane",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[10]",
+    "label": "Select all",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[11]",
+    "label": "Up one level",
+    "icon": "page-previous",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[12]",
+    "label": "Folder history",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "explorer",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[0]",
+    "label": "Figma",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[0]",
+    "label": "Move",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[1]",
+    "label": "Frame",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[2]",
+    "label": "Rectangle",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[3]",
+    "label": "Ellipse",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[4]",
+    "label": "Line",
+    "icon": "ruler",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[5]",
+    "label": "Pen",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[6]",
+    "label": "Text",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[7]",
+    "label": "Hand",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[1].items[8]",
+    "label": "Comment",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[2]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[3]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[4]",
+    "label": "Group",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[5]",
+    "label": "Ungroup",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[6]",
+    "label": "Create component",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[7]",
+    "label": "Auto layout",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[8]",
+    "label": "Quick actions",
+    "icon": "command-palette",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[9]",
+    "label": "Zoom to fit",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[10]",
+    "label": "Zoom to 100%",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[11]",
+    "label": "Rulers",
+    "icon": "ruler",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[12]",
+    "label": "Present",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[13]",
+    "label": "Canvas zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[13].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[13].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[14]",
+    "label": "Pan canvas (nothing selected)",
+    "icon": "joystick",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[14].bindings.xForward",
+    "label": "xForward",
+    "icon": "forward",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[14].bindings.xBackward",
+    "label": "xBackward",
+    "icon": "back",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[14].bindings.yForward",
+    "label": "yForward",
+    "icon": "page-previous",
+    "result": "registered"
+  },
+  {
+    "pack": "figma",
+    "path": "items[14].bindings.yBackward",
+    "label": "yBackward",
+    "icon": "page-next",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[0]",
+    "label": "Firefox",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[1]",
+    "label": "New tab",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[2]",
+    "label": "Close tab",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[3]",
+    "label": "Reopen tab",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[4]",
+    "label": "Private window",
+    "icon": "lock",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[5]",
+    "label": "Refresh",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[6]",
+    "label": "Hard refresh",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[7]",
+    "label": "Address bar",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[8]",
+    "label": "Bookmark",
+    "icon": "bookmark",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[9]",
+    "label": "DevTools",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[10]",
+    "label": "Reader view",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[11]",
+    "label": "Pages",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[11].items[0]",
+    "label": "History",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[11].items[1]",
+    "label": "Downloads",
+    "icon": "download",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[11].items[2]",
+    "label": "Library",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[11].items[3]",
+    "label": "Find on page",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[11].items[4]",
+    "label": "Reset zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[11].items[5]",
+    "label": "Full screen",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[12]",
+    "label": "Tab navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[13]",
+    "label": "View zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[13].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "firefox",
+    "path": "items[13].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[0]",
+    "label": "FL Studio",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[1]",
+    "label": "Play / Pause",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[2]",
+    "label": "Record",
+    "icon": "record",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[3]",
+    "label": "Pattern / song mode",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[4]",
+    "label": "Metronome",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[5]",
+    "label": "Windows",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[5].items[0]",
+    "label": "Playlist",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[5].items[1]",
+    "label": "Channel rack",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[5].items[2]",
+    "label": "Piano roll",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[5].items[3]",
+    "label": "Mixer",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[5].items[4]",
+    "label": "Browser",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[6]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[7]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "flstudio",
+    "path": "items[8]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "gamebar",
+    "path": "items[0]",
+    "label": "Xbox",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "gamebar",
+    "path": "items[1]",
+    "label": "Host CPU",
+    "icon": "cpu",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[0]",
+    "label": "GitHub Desktop",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[1]",
+    "label": "Commit",
+    "icon": "commit",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[2]",
+    "label": "Push",
+    "icon": "upload",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[3]",
+    "label": "Pull",
+    "icon": "download",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[4]",
+    "label": "Fetch",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[5]",
+    "label": "Branches",
+    "icon": "branch",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[6]",
+    "label": "New branch",
+    "icon": "branch",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[7]",
+    "label": "Repositories",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[8]",
+    "label": "Changes",
+    "icon": "code",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[9]",
+    "label": "History",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[10]",
+    "label": "Open in editor",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[11]",
+    "label": "Terminal",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[12]",
+    "label": "Show in Explorer",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "githubdesktop",
+    "path": "items[13]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[0]",
+    "label": "Illustrator",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[0]",
+    "label": "Selection",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[1]",
+    "label": "Direct selection",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[2]",
+    "label": "Pen",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[3]",
+    "label": "Type",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[4]",
+    "label": "Rectangle",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[5]",
+    "label": "Ellipse",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[6]",
+    "label": "Pencil",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[7]",
+    "label": "Brush",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[8]",
+    "label": "Eyedropper",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[9]",
+    "label": "Scale",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[10]",
+    "label": "Rotate",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[1].items[11]",
+    "label": "Hand",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[2]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[3]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[4]",
+    "label": "Group",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[5]",
+    "label": "Ungroup",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[6]",
+    "label": "Bring to front",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[7]",
+    "label": "Send to back",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[8]",
+    "label": "Create outlines",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[9]",
+    "label": "Compound path",
+    "icon": "link",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[10]",
+    "label": "Outline view",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[11]",
+    "label": "Hide guides",
+    "icon": "ruler",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[12]",
+    "label": "Fit artboard",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[13]",
+    "label": "View zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[13].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "illustrator",
+    "path": "items[13].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[0]",
+    "label": "JetBrains IDE",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[1]",
+    "label": "Find action",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[2]",
+    "label": "Go to class",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[3]",
+    "label": "Go to file",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[4]",
+    "label": "Recent files",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[5]",
+    "label": "Go to declaration",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[6]",
+    "label": "Usages",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[7]",
+    "label": "Rename",
+    "icon": "code",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[8]",
+    "label": "Reformat",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[9]",
+    "label": "Comment line",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[10]",
+    "label": "Duplicate line",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[11]",
+    "label": "Delete line",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[12]",
+    "label": "Terminal",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[13]",
+    "label": "Run and debug",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[13].items[0]",
+    "label": "Run",
+    "icon": "run",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[13].items[1]",
+    "label": "Debug",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[13].items[2]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[13].items[3]",
+    "label": "Step over",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[13].items[4]",
+    "label": "Step into",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[13].items[5]",
+    "label": "Resume",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[13].items[6]",
+    "label": "Breakpoint",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[14]",
+    "label": "Selection size",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "jetbrains",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[0]",
+    "label": "Notepad++",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[1]",
+    "label": "New",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[2]",
+    "label": "Open",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[3]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[4]",
+    "label": "Save all",
+    "icon": "save-all",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[5]",
+    "label": "Find",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[6]",
+    "label": "Replace",
+    "icon": "replace",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[7]",
+    "label": "Find in files",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[8]",
+    "label": "Go to line",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[9]",
+    "label": "Duplicate line",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[10]",
+    "label": "Delete line",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[11]",
+    "label": "Toggle comment",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[12]",
+    "label": "Upper case",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[13]",
+    "label": "Lower case",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[14]",
+    "label": "Tab navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "notepadpp",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[0]",
+    "label": "Notion",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[1]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[2]",
+    "label": "New page",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[3]",
+    "label": "New window",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[4]",
+    "label": "Sidebar",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[5]",
+    "label": "Dark mode",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[6]",
+    "label": "Bold",
+    "icon": "bold",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[7]",
+    "label": "Insert link",
+    "icon": "link",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[8]",
+    "label": "Comment",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[9]",
+    "label": "Toggle to-do",
+    "icon": "check",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[10]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[11]",
+    "label": "Page history",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[11].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[11].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "notion",
+    "path": "items[12]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "obs",
+    "path": "items[0]",
+    "label": "OBS",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "obs",
+    "path": "items[1]",
+    "label": "Stream and record",
+    "icon": "record",
+    "result": "registered"
+  },
+  {
+    "pack": "obs",
+    "path": "items[2]",
+    "label": "Scenes",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "obs",
+    "path": "items[3]",
+    "label": "Audio mixer",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "obs",
+    "path": "items[4]",
+    "label": "Sources",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "obs",
+    "path": "items[5]",
+    "label": "Health",
+    "icon": "cpu",
+    "result": "registered"
+  },
+  {
+    "pack": "obs",
+    "path": "items[6]",
+    "label": "Host CPU",
+    "icon": "cpu",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[0]",
+    "label": "Obsidian",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[1]",
+    "label": "Quick switcher",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[2]",
+    "label": "Command palette",
+    "icon": "command-palette",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[3]",
+    "label": "New note",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[4]",
+    "label": "Search vault",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[5]",
+    "label": "Edit / read mode",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[6]",
+    "label": "Bold",
+    "icon": "bold",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[7]",
+    "label": "Italic",
+    "icon": "italic",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[8]",
+    "label": "Insert link",
+    "icon": "link",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[9]",
+    "label": "Toggle checkbox",
+    "icon": "check",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[10]",
+    "label": "Follow link",
+    "icon": "link",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[11]",
+    "label": "Settings",
+    "icon": "settings",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[12]",
+    "label": "Back",
+    "icon": "back",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[13]",
+    "label": "Forward",
+    "icon": "forward",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[14]",
+    "label": "Tab navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "obsidian",
+    "path": "items[15]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[0]",
+    "label": "Outlook",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[1]",
+    "label": "New email",
+    "icon": "mail",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[2]",
+    "label": "Send",
+    "icon": "send",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[3]",
+    "label": "Reply",
+    "icon": "reply",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[4]",
+    "label": "Reply all",
+    "icon": "reply",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[5]",
+    "label": "Forward",
+    "icon": "forward",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[6]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[7]",
+    "label": "Send / receive",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[8]",
+    "label": "Mark read",
+    "icon": "mail",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[9]",
+    "label": "Mark unread",
+    "icon": "mail",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[10]",
+    "label": "New meeting",
+    "icon": "meeting",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[11]",
+    "label": "Go to",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[11].items[0]",
+    "label": "Mail",
+    "icon": "mail",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[11].items[1]",
+    "label": "Calendar",
+    "icon": "meeting",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[11].items[2]",
+    "label": "People",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[11].items[3]",
+    "label": "Tasks",
+    "icon": "check",
+    "result": "registered"
+  },
+  {
+    "pack": "outlook",
+    "path": "items[12]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[0]",
+    "label": "Photoshop",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1].items[0]",
+    "label": "Move",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1].items[1]",
+    "label": "Brush",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1].items[2]",
+    "label": "Eraser",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1].items[3]",
+    "label": "Lasso",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1].items[4]",
+    "label": "Crop",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1].items[5]",
+    "label": "Eyedropper",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1].items[6]",
+    "label": "Swap colors",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[1].items[7]",
+    "label": "Default colors",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[2]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[3]",
+    "label": "Legacy undo mode",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[4]",
+    "label": "Step forward",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[5]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[6]",
+    "label": "Export for web",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[7]",
+    "label": "New layer",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[8]",
+    "label": "Duplicate layer",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[9]",
+    "label": "Merge down",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[10]",
+    "label": "Group layers",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[11]",
+    "label": "Free transform",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[12]",
+    "label": "Selection",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[12].items[0]",
+    "label": "Select all",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[12].items[1]",
+    "label": "Deselect",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[12].items[2]",
+    "label": "Invert selection",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[12].items[3]",
+    "label": "Fit on screen",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[12].items[4]",
+    "label": "Actual pixels",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[13]",
+    "label": "Canvas tool selector",
+    "icon": "state",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[13].bindings.move",
+    "label": "move",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[13].bindings.brush",
+    "label": "brush",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[13].bindings.eraser",
+    "label": "eraser",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[14]",
+    "label": "Brush size",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "photoshop",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[0]",
+    "label": "Postman",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[1]",
+    "label": "Send request",
+    "icon": "send",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[2]",
+    "label": "New request",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[3]",
+    "label": "New tab",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[4]",
+    "label": "Close tab",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[5]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[6]",
+    "label": "Import",
+    "icon": "import",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[7]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[8]",
+    "label": "Console",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[9]",
+    "label": "Sidebar",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[10]",
+    "label": "Settings",
+    "icon": "settings",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[11]",
+    "label": "Request tab navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[11].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[11].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "postman",
+    "path": "items[12]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[0]",
+    "label": "PowerPoint",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[1]",
+    "label": "Start show",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[2]",
+    "label": "From this slide",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[3]",
+    "label": "Presenter view",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[4]",
+    "label": "End show",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[5]",
+    "label": "Black screen",
+    "icon": "visibility",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[6]",
+    "label": "White screen",
+    "icon": "visibility",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[7]",
+    "label": "New slide",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[8]",
+    "label": "Duplicate slide",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[9]",
+    "label": "Group objects",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[10]",
+    "label": "Ungroup",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[11]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[12]",
+    "label": "Slide navigation",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "powerpoint",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "powertoys",
+    "path": "items[0]",
+    "label": "PowerToys",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "powertoys",
+    "path": "items[1]",
+    "label": "PowerToys Run",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "powertoys",
+    "path": "items[2]",
+    "label": "Launcher results (while open)",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "powertoys",
+    "path": "items[2].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "powertoys",
+    "path": "items[2].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[0]",
+    "label": "Premiere Pro",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[1]",
+    "label": "Play / Pause",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[2]",
+    "label": "Playback",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[2].items[0]",
+    "label": "Play backward",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[2].items[1]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[2].items[2]",
+    "label": "Play forward",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[2].items[3]",
+    "label": "Next edit",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[2].items[4]",
+    "label": "Previous edit",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[3]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[3].items[0]",
+    "label": "Selection",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[3].items[1]",
+    "label": "Razor",
+    "icon": "cut",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[3].items[2]",
+    "label": "Ripple edit",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[3].items[3]",
+    "label": "Rate stretch",
+    "icon": "speed",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[3].items[4]",
+    "label": "Slip",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[4]",
+    "label": "Add edit",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[5]",
+    "label": "Mark in",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[6]",
+    "label": "Mark out",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[7]",
+    "label": "Ripple delete",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[8]",
+    "label": "Snap",
+    "icon": "magnet",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[9]",
+    "label": "Add marker",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[10]",
+    "label": "Import",
+    "icon": "import",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[11]",
+    "label": "Export",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[12]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[13]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[14]",
+    "label": "Jog timeline (relative frames)",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "premiere",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[0]",
+    "label": "DaVinci Resolve",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[1]",
+    "label": "Play / Pause",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[2]",
+    "label": "Playback",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[2].items[0]",
+    "label": "Play backward",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[2].items[1]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[2].items[2]",
+    "label": "Play forward",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[3]",
+    "label": "Pages",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[3].items[0]",
+    "label": "Media",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[3].items[1]",
+    "label": "Cut",
+    "icon": "cut",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[3].items[2]",
+    "label": "Edit",
+    "icon": "cut",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[3].items[3]",
+    "label": "Fusion",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[3].items[4]",
+    "label": "Color",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[3].items[5]",
+    "label": "Fairlight",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[3].items[6]",
+    "label": "Deliver",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[4]",
+    "label": "Blade tool",
+    "icon": "cut",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[5]",
+    "label": "Selection tool",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[6]",
+    "label": "Trim tool",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[7]",
+    "label": "Split clip",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[8]",
+    "label": "Snap",
+    "icon": "magnet",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[9]",
+    "label": "Mark in",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[10]",
+    "label": "Mark out",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[11]",
+    "label": "Add marker",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[12]",
+    "label": "Fit timeline",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[13]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[14]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[15]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[16]",
+    "label": "Jog timeline (relative frames)",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[16].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "resolve",
+    "path": "items[16].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[0]",
+    "label": "Slack",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[1]",
+    "label": "Quick switcher",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[2]",
+    "label": "New message",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[3]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[4]",
+    "label": "Threads",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[5]",
+    "label": "DMs",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[6]",
+    "label": "Mentions",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[7]",
+    "label": "Saved items",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[8]",
+    "label": "Upload file",
+    "icon": "import",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[9]",
+    "label": "Huddle",
+    "icon": "meeting",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[10]",
+    "label": "Mark all read",
+    "icon": "mail",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[11]",
+    "label": "Channel navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[11].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[11].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "slack",
+    "path": "items[12]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[0]",
+    "label": "Spotify",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[1]",
+    "label": "System Play / Pause",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[2]",
+    "label": "System Next",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[3]",
+    "label": "System Previous",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[4]",
+    "label": "Shuffle",
+    "icon": "shuffle",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[5]",
+    "label": "Repeat",
+    "icon": "repeat",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[6]",
+    "label": "Like song",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[7]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[8]",
+    "label": "System Mute",
+    "icon": "mute",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[9]",
+    "label": "Spotify volume",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[9].bindings.backward",
+    "label": "backward",
+    "icon": "volume-down",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[9].bindings.forward",
+    "label": "forward",
+    "icon": "volume-up",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[10]",
+    "label": "System track navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[10].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "spotify",
+    "path": "items[10].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "steam",
+    "path": "items[0]",
+    "label": "Steam",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "steam",
+    "path": "items[1]",
+    "label": "In-game overlay",
+    "icon": "game",
+    "result": "registered"
+  },
+  {
+    "pack": "steam",
+    "path": "items[2]",
+    "label": "Screenshot",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "steam",
+    "path": "items[3]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[0]",
+    "label": "Sublime Text",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[1]",
+    "label": "Command palette",
+    "icon": "command-palette",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[2]",
+    "label": "Go to anything",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[3]",
+    "label": "Go to symbol",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[4]",
+    "label": "Go to line",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[5]",
+    "label": "Find",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[6]",
+    "label": "Find in files",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[7]",
+    "label": "Multi-select next",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[8]",
+    "label": "Select line",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[9]",
+    "label": "Duplicate line",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[10]",
+    "label": "Delete line",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[11]",
+    "label": "Comment line",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[12]",
+    "label": "Move line up",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[13]",
+    "label": "Move line down",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[14]",
+    "label": "Build",
+    "icon": "build",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[15]",
+    "label": "Save all",
+    "icon": "save-all",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[16]",
+    "label": "Editor navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[16].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "sublime",
+    "path": "items[16].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "taskmanager",
+    "path": "items[0]",
+    "label": "System stats",
+    "icon": "cpu",
+    "result": "registered"
+  },
+  {
+    "pack": "taskmanager",
+    "path": "items[1]",
+    "label": "Open Task Manager",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "taskmanager",
+    "path": "items[2]",
+    "label": "End task",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "taskmanager",
+    "path": "items[3]",
+    "label": "Refresh",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "taskmanager",
+    "path": "items[4]",
+    "label": "Host memory",
+    "icon": "memory",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[0]",
+    "label": "Teams",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[1]",
+    "label": "Mute / unmute",
+    "icon": "mic-mute",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[2]",
+    "label": "Camera",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[3]",
+    "label": "Share screen",
+    "icon": "meeting",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[4]",
+    "label": "Raise hand",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[5]",
+    "label": "End call",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[6]",
+    "label": "Accept video",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[7]",
+    "label": "Accept audio",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[8]",
+    "label": "Decline",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[9]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[10]",
+    "label": "Go to",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[10].items[0]",
+    "label": "Activity",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[10].items[1]",
+    "label": "Chat",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[10].items[2]",
+    "label": "Teams",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[10].items[3]",
+    "label": "Calendar",
+    "icon": "meeting",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[10].items[4]",
+    "label": "Calls",
+    "icon": "meeting",
+    "result": "registered"
+  },
+  {
+    "pack": "teams",
+    "path": "items[11]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[0]",
+    "label": "Terminal",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[1]",
+    "label": "New tab",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[2]",
+    "label": "Close tab",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[3]",
+    "label": "Split right",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[4]",
+    "label": "Split down",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[5]",
+    "label": "Copy",
+    "icon": "copy",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[6]",
+    "label": "Paste",
+    "icon": "paste",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[7]",
+    "label": "Find",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[8]",
+    "label": "Command palette",
+    "icon": "command-palette",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[9]",
+    "label": "Settings",
+    "icon": "settings",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[10]",
+    "label": "Full screen",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[11]",
+    "label": "Panes",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[11].items[0]",
+    "label": "Pane left",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[11].items[1]",
+    "label": "Pane right",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[11].items[2]",
+    "label": "Pane up",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[11].items[3]",
+    "label": "Pane down",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[12]",
+    "label": "Previous tab",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[13]",
+    "label": "Next tab",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[14]",
+    "label": "Scroll up",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[15]",
+    "label": "Scroll down",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[16]",
+    "label": "Terminal text size",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[16].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[16].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "terminal",
+    "path": "items[17]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "todoist",
+    "path": "items[0]",
+    "label": "Todoist",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "todoist",
+    "path": "items[1]",
+    "label": "Quick add",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "todoist",
+    "path": "items[2]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "todoist",
+    "path": "items[3]",
+    "label": "Sidebar",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "todoist",
+    "path": "items[4]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "todoist",
+    "path": "items[5]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[0]",
+    "label": "Unity",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[1]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[1].items[0]",
+    "label": "Hand",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[1].items[1]",
+    "label": "Move",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[1].items[2]",
+    "label": "Rotate",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[1].items[3]",
+    "label": "Scale",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[1].items[4]",
+    "label": "Rect tool",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[1].items[5]",
+    "label": "Transform",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[2]",
+    "label": "Play mode",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[2].items[0]",
+    "label": "Play",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[2].items[1]",
+    "label": "Pause",
+    "icon": "pause",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[2].items[2]",
+    "label": "Step",
+    "icon": "step",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[3]",
+    "label": "Windows",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[3].items[0]",
+    "label": "Scene view",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[3].items[1]",
+    "label": "Game view",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[3].items[2]",
+    "label": "Inspector",
+    "icon": "settings",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[3].items[3]",
+    "label": "Hierarchy",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[3].items[4]",
+    "label": "Project",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[3].items[5]",
+    "label": "Console",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[4]",
+    "label": "Save scene",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[5]",
+    "label": "Focus selected",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[6]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[7]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "unity",
+    "path": "items[8]",
+    "label": "Host CPU",
+    "icon": "cpu",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[0]",
+    "label": "Unreal Engine",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[1]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[1].items[0]",
+    "label": "Select",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[1].items[1]",
+    "label": "Move",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[1].items[2]",
+    "label": "Rotate",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[1].items[3]",
+    "label": "Scale",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[2]",
+    "label": "Play",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[3]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[4]",
+    "label": "Eject",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[5]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[6]",
+    "label": "Save all",
+    "icon": "save-all",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[7]",
+    "label": "Content browser",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[8]",
+    "label": "Focus selected",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[9]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[10]",
+    "label": "Game view",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[11]",
+    "label": "Console",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[12]",
+    "label": "Compile Blueprint",
+    "icon": "print",
+    "result": "registered"
+  },
+  {
+    "pack": "unreal",
+    "path": "items[13]",
+    "label": "Host CPU",
+    "icon": "cpu",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[0]",
+    "label": "Visual Studio",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[1]",
+    "label": "Build",
+    "icon": "build",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[2]",
+    "label": "Go to all",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[3]",
+    "label": "Quick actions",
+    "icon": "command-palette",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[4]",
+    "label": "Go to definition",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[5]",
+    "label": "Find references",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[6]",
+    "label": "Solution Explorer",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[7]",
+    "label": "Debug",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[7].items[0]",
+    "label": "Start",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[7].items[1]",
+    "label": "Start without debug",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[7].items[2]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[7].items[3]",
+    "label": "Step over",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[7].items[4]",
+    "label": "Step into",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[7].items[5]",
+    "label": "Step out",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[7].items[6]",
+    "label": "Breakpoint",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[8]",
+    "label": "Editor navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[8].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "visualstudio",
+    "path": "items[8].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[0]",
+    "label": "VLC",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[1]",
+    "label": "Play / Pause",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[2]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[3]",
+    "label": "Next",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[4]",
+    "label": "Previous",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[5]",
+    "label": "Full screen",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[6]",
+    "label": "Mute",
+    "icon": "mic-mute",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[7]",
+    "label": "Snapshot",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[8]",
+    "label": "Subtitle track",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[9]",
+    "label": "Audio track",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[10]",
+    "label": "Aspect ratio",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[11]",
+    "label": "Loop",
+    "icon": "repeat",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[12]",
+    "label": "Frame by frame",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[13]",
+    "label": "Playlist",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[14]",
+    "label": "Open file",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[15]",
+    "label": "Seek backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[16]",
+    "label": "Seek forward",
+    "icon": "forward",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[17]",
+    "label": "Slower",
+    "icon": "speed",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[18]",
+    "label": "Faster",
+    "icon": "speed",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[19]",
+    "label": "VLC volume",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[19].bindings.backward",
+    "label": "backward",
+    "icon": "volume-down",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[19].bindings.forward",
+    "label": "forward",
+    "icon": "volume-up",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[20]",
+    "label": "Jog VLC (relative seek)",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[20].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "vlc",
+    "path": "items[20].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[0]",
+    "label": "VS Code",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[1]",
+    "label": "Command palette",
+    "icon": "command-palette",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[2]",
+    "label": "Quick open",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[3]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[4]",
+    "label": "Search files",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[5]",
+    "label": "Terminal",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[6]",
+    "label": "Sidebar",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[7]",
+    "label": "Comment line",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[8]",
+    "label": "Format",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[9]",
+    "label": "Code",
+    "icon": "code",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[9].items[0]",
+    "label": "Go to definition",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[9].items[1]",
+    "label": "Rename symbol",
+    "icon": "code",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[9].items[2]",
+    "label": "Multi-cursor",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[9].items[3]",
+    "label": "Move line up",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[9].items[4]",
+    "label": "Move line down",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[9].items[5]",
+    "label": "Copy line down",
+    "icon": "copy",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[9].items[6]",
+    "label": "Split editor",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[10]",
+    "label": "Debug",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[10].items[0]",
+    "label": "Start",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[10].items[1]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[10].items[2]",
+    "label": "Restart",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[10].items[3]",
+    "label": "Step over",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[10].items[4]",
+    "label": "Step into",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[10].items[5]",
+    "label": "Step out",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[10].items[6]",
+    "label": "Breakpoint",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[11]",
+    "label": "Copilot",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[11].items[0]",
+    "label": "Open chat",
+    "icon": "open",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[11].items[1]",
+    "label": "Inline chat",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[12]",
+    "label": "Editor navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[13]",
+    "label": "View zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[13].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "vscode",
+    "path": "items[13].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[0]",
+    "label": "WhatsApp",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[1]",
+    "label": "New chat",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[2]",
+    "label": "New group",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[3]",
+    "label": "Search",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[4]",
+    "label": "Archive chat",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[5]",
+    "label": "Mute chat",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[6]",
+    "label": "Mark unread",
+    "icon": "mail",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[7]",
+    "label": "Delete chat",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[8]",
+    "label": "Profile",
+    "icon": "settings",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[9]",
+    "label": "Chat navigation",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[9].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[9].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "whatsapp",
+    "path": "items[10]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "windowssettings",
+    "path": "items[0]",
+    "label": "System output volume",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "windowssettings",
+    "path": "items[1]",
+    "label": "Display brightness",
+    "icon": "brightness",
+    "result": "registered"
+  },
+  {
+    "pack": "windowssettings",
+    "path": "items[2]",
+    "label": "System volume steps",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "windowssettings",
+    "path": "items[2].bindings.backward",
+    "label": "backward",
+    "icon": "volume-down",
+    "result": "registered"
+  },
+  {
+    "pack": "windowssettings",
+    "path": "items[2].bindings.forward",
+    "label": "forward",
+    "icon": "volume-up",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[0]",
+    "label": "Word",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[1]",
+    "label": "Bold",
+    "icon": "bold",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[2]",
+    "label": "Italic",
+    "icon": "italic",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[3]",
+    "label": "Underline",
+    "icon": "underline",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[4]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[5]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[6]",
+    "label": "Find",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[7]",
+    "label": "Replace",
+    "icon": "replace",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[8]",
+    "label": "Print",
+    "icon": "print",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[9]",
+    "label": "Format",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[9].items[0]",
+    "label": "Align left",
+    "icon": "align",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[9].items[1]",
+    "label": "Center",
+    "icon": "align",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[9].items[2]",
+    "label": "Align right",
+    "icon": "align",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[9].items[3]",
+    "label": "Bullets",
+    "icon": "list",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[9].items[4]",
+    "label": "Heading 1",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[9].items[5]",
+    "label": "Heading 2",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[9].items[6]",
+    "label": "Normal text",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[10]",
+    "label": "Review",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[10].items[0]",
+    "label": "Spelling",
+    "icon": "check",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[10].items[1]",
+    "label": "Track changes",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[10].items[2]",
+    "label": "New comment",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[10].items[3]",
+    "label": "Word count",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[11]",
+    "label": "Font size",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[11].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[11].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "word",
+    "path": "items[12]",
+    "label": "Scroll focused view",
+    "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[0]",
+    "label": "Zoom",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[1]",
+    "label": "Mute / unmute",
+    "icon": "mic-mute",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[2]",
+    "label": "Video",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[3]",
+    "label": "Share screen",
+    "icon": "meeting",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[4]",
+    "label": "Pause share",
+    "icon": "pause",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[5]",
+    "label": "Record",
+    "icon": "record",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[6]",
+    "label": "Raise hand",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[7]",
+    "label": "Participants",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[8]",
+    "label": "Chat",
+    "icon": "chat",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[9]",
+    "label": "Invite",
+    "icon": "send",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[10]",
+    "label": "Full screen",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[11]",
+    "label": "Hold to talk (start muted)",
+    "icon": "microphone",
+    "result": "registered"
+  },
+  {
+    "pack": "zoom",
+    "path": "items[11].bindings.press",
+    "label": "press",
+    "icon": "microphone",
+    "result": "registered"
+  }
+]

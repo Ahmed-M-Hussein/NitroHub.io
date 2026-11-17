@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Zoom",
   "items": [
     {
       "type": "app",
       "label": "Zoom",
-      "appName": "Zoom"
+      "appName": "Zoom",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "alt"
         ],
         "key": "a"
-      }
+      },
+      "icon": "mic-mute"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "alt"
         ],
         "key": "v"
-      }
+      },
+      "icon": "camera"
     },
     {
       "type": "shortcut",
@@ -36,7 +39,8 @@
           "alt"
         ],
         "key": "s"
-      }
+      },
+      "icon": "meeting"
     },
     {
       "type": "shortcut",
@@ -46,7 +50,8 @@
           "alt"
         ],
         "key": "t"
-      }
+      },
+      "icon": "pause"
     },
     {
       "type": "shortcut",
@@ -56,7 +61,8 @@
           "alt"
         ],
         "key": "r"
-      }
+      },
+      "icon": "record"
     },
     {
       "type": "shortcut",
@@ -66,7 +72,8 @@
           "alt"
         ],
         "key": "y"
-      }
+      },
+      "icon": "hand"
     },
     {
       "type": "shortcut",
@@ -76,7 +83,8 @@
           "alt"
         ],
         "key": "u"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -86,7 +94,8 @@
           "alt"
         ],
         "key": "h"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -96,7 +105,8 @@
           "alt"
         ],
         "key": "i"
-      }
+      },
+      "icon": "send"
     },
     {
       "type": "shortcut",
@@ -106,6 +116,24 @@
           "alt"
         ],
         "key": "f"
+      },
+      "icon": "fullscreen"
+    },
+    {
+      "type": "control",
+      "label": "Hold to talk (start muted)",
+      "icon": "microphone",
+      "controlKind": "momentary",
+      "controlSettings": {
+        "bindings": {
+          "press": {
+            "keys": {
+              "key": "space",
+              "mods": []
+            },
+            "icon": "microphone"
+          }
+        }
       }
     }
   ]

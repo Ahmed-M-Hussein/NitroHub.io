@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Claude",
   "items": [
     {
       "type": "app",
       "label": "Claude",
-      "appName": "Claude"
+      "appName": "Claude",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "o"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -27,18 +29,8 @@
           "primary"
         ],
         "key": "k"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Quick entry",
-      "keys": {
-        "mods": [
-          "primary",
-          "alt"
-        ],
-        "key": "space"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -48,6 +40,20 @@
           "primary"
         ],
         "key": "period"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

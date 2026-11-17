@@ -1,12 +1,11 @@
 {
   "name": "Cursor",
   "category": "AI",
-  "description": "Keyboard shortcuts and quick actions for Cursor.",
+  "description": "Controls and shortcuts for Cursor. Requires NitroDeck pack v2.",
   "color": "#3B3B3B",
   "icon": "sparkle",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Cursor"

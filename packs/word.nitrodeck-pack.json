@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Microsoft Word",
   "items": [
     {
       "type": "app",
       "label": "Word",
-      "appName": "Word"
+      "appName": "Word",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "b"
-      }
+      },
+      "icon": "bold"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "primary"
         ],
         "key": "i"
-      }
+      },
+      "icon": "italic"
     },
     {
       "type": "shortcut",
@@ -36,7 +39,8 @@
           "primary"
         ],
         "key": "u"
-      }
+      },
+      "icon": "underline"
     },
     {
       "type": "shortcut",
@@ -46,7 +50,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -56,7 +61,8 @@
           "primary"
         ],
         "key": "z"
-      }
+      },
+      "icon": "undo"
     },
     {
       "type": "shortcut",
@@ -66,7 +72,8 @@
           "primary"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -76,7 +83,8 @@
           "primary"
         ],
         "key": "h"
-      }
+      },
+      "icon": "replace"
     },
     {
       "type": "shortcut",
@@ -86,7 +94,8 @@
           "primary"
         ],
         "key": "p"
-      }
+      },
+      "icon": "print"
     },
     {
       "type": "group",
@@ -100,7 +109,8 @@
               "primary"
             ],
             "key": "l"
-          }
+          },
+          "icon": "align"
         },
         {
           "type": "shortcut",
@@ -110,7 +120,8 @@
               "primary"
             ],
             "key": "e"
-          }
+          },
+          "icon": "align"
         },
         {
           "type": "shortcut",
@@ -120,7 +131,8 @@
               "primary"
             ],
             "key": "r"
-          }
+          },
+          "icon": "align"
         },
         {
           "type": "shortcut",
@@ -131,7 +143,8 @@
               "shift"
             ],
             "key": "l"
-          }
+          },
+          "icon": "list"
         },
         {
           "type": "shortcut",
@@ -142,7 +155,8 @@
               "alt"
             ],
             "key": "1"
-          }
+          },
+          "icon": "format"
         },
         {
           "type": "shortcut",
@@ -153,7 +167,8 @@
               "alt"
             ],
             "key": "2"
-          }
+          },
+          "icon": "format"
         },
         {
           "type": "shortcut",
@@ -164,9 +179,11 @@
               "shift"
             ],
             "key": "n"
-          }
+          },
+          "icon": "text"
         }
-      ]
+      ],
+      "icon": "format"
     },
     {
       "type": "group",
@@ -178,7 +195,8 @@
           "keys": {
             "mods": [],
             "key": "f7"
-          }
+          },
+          "icon": "check"
         },
         {
           "type": "shortcut",
@@ -189,7 +207,8 @@
               "shift"
             ],
             "key": "e"
-          }
+          },
+          "icon": "volume"
         },
         {
           "type": "shortcut",
@@ -200,7 +219,8 @@
               "alt"
             ],
             "key": "m"
-          }
+          },
+          "icon": "comment"
         },
         {
           "type": "shortcut",
@@ -211,30 +231,57 @@
               "shift"
             ],
             "key": "g"
-          }
+          },
+          "icon": "text"
         }
-      ]
+      ],
+      "icon": "comment"
     },
     {
-      "type": "shortcut",
-      "label": "Smaller text",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "comma"
+      "type": "control",
+      "label": "Font size",
+      "icon": "text",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "comma"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "period"
+            },
+            "icon": "zoom-in"
+          }
+        }
       }
     },
     {
-      "type": "shortcut",
-      "label": "Larger text",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "period"
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

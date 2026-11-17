@@ -1,7 +1,7 @@
 {
   "name": "Blender",
   "category": "Creative",
-  "description": "Keyboard shortcuts and quick actions for Blender.",
+  "description": "Controls and shortcuts for Blender. Requires NitroDeck pack v2.",
   "color": "#3A3A3A",
   "icon": "palette",
   "platforms": [

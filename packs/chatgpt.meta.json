@@ -1,7 +1,7 @@
 {
   "name": "ChatGPT",
   "category": "AI",
-  "description": "Keyboard shortcuts and quick actions for ChatGPT.",
+  "description": "Controls and shortcuts for ChatGPT. Requires NitroDeck pack v2.",
   "color": "#10A37F",
   "icon": "sparkle",
   "platforms": [

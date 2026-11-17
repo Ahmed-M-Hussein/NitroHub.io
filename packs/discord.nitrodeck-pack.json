@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Discord",
   "items": [
     {
       "type": "app",
       "label": "Discord",
-      "appName": "Discord"
+      "appName": "Discord",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "m"
-      }
+      },
+      "icon": "mic-mute"
     },
     {
       "type": "shortcut",
@@ -28,7 +30,8 @@
           "shift"
         ],
         "key": "d"
-      }
+      },
+      "icon": "mic-mute"
     },
     {
       "type": "shortcut",
@@ -38,7 +41,8 @@
           "primary"
         ],
         "key": "k"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -48,7 +52,8 @@
           "primary"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -56,7 +61,8 @@
       "keys": {
         "mods": [],
         "key": "escape"
-      }
+      },
+      "icon": "mail"
     },
     {
       "type": "shortcut",
@@ -66,7 +72,8 @@
           "primary"
         ],
         "key": "e"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -77,7 +84,8 @@
           "shift"
         ],
         "key": "u"
-      }
+      },
+      "icon": "import"
     },
     {
       "type": "shortcut",
@@ -87,7 +95,8 @@
           "primary"
         ],
         "key": "i"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -97,7 +106,8 @@
           "primary"
         ],
         "key": "p"
-      }
+      },
+      "icon": "pin"
     },
     {
       "type": "shortcut",
@@ -107,48 +117,77 @@
           "primary"
         ],
         "key": "u"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Previous channel",
-      "keys": {
-        "mods": [
-          "alt"
-        ],
-        "key": "up"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next channel",
-      "keys": {
-        "mods": [
-          "alt"
-        ],
-        "key": "down"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
       "label": "Previous server",
       "keys": {
+        "key": "left",
         "mods": [
           "primary",
           "alt"
-        ],
-        "key": "up"
+        ]
+      },
+      "icon": "previous",
+      "macKeys": {
+        "key": "up",
+        "mods": [
+          "primary",
+          "alt"
+        ]
       }
     },
     {
       "type": "shortcut",
       "label": "Next server",
       "keys": {
+        "key": "right",
         "mods": [
           "primary",
           "alt"
-        ],
-        "key": "down"
+        ]
+      },
+      "icon": "next",
+      "macKeys": {
+        "key": "down",
+        "mods": [
+          "primary",
+          "alt"
+        ]
+      }
+    },
+    {
+      "type": "control",
+      "label": "Channel navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "alt"
+              ],
+              "key": "up"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "alt"
+              ],
+              "key": "down"
+            },
+            "icon": "next"
+          }
+        }
       }
     }
   ]

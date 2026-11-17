@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "GitHub Desktop",
   "items": [
     {
       "type": "app",
       "label": "GitHub Desktop",
-      "appName": "GitHub Desktop"
+      "appName": "GitHub Desktop",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "enter"
-      }
+      },
+      "icon": "commit"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "primary"
         ],
         "key": "p"
-      }
+      },
+      "icon": "upload"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "shift"
         ],
         "key": "p"
-      }
+      },
+      "icon": "download"
     },
     {
       "type": "shortcut",
@@ -48,7 +52,8 @@
           "shift"
         ],
         "key": "t"
-      }
+      },
+      "icon": "refresh"
     },
     {
       "type": "shortcut",
@@ -58,7 +63,8 @@
           "primary"
         ],
         "key": "b"
-      }
+      },
+      "icon": "branch"
     },
     {
       "type": "shortcut",
@@ -69,7 +75,8 @@
           "shift"
         ],
         "key": "n"
-      }
+      },
+      "icon": "branch"
     },
     {
       "type": "shortcut",
@@ -79,7 +86,8 @@
           "primary"
         ],
         "key": "t"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "shortcut",
@@ -89,7 +97,8 @@
           "primary"
         ],
         "key": "1"
-      }
+      },
+      "icon": "code"
     },
     {
       "type": "shortcut",
@@ -99,7 +108,8 @@
           "primary"
         ],
         "key": "2"
-      }
+      },
+      "icon": "history"
     },
     {
       "type": "shortcut",
@@ -110,7 +120,8 @@
           "shift"
         ],
         "key": "a"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "shortcut",
@@ -120,7 +131,8 @@
           "primary"
         ],
         "key": "grave"
-      }
+      },
+      "icon": "terminal"
     },
     {
       "type": "shortcut",
@@ -131,6 +143,20 @@
           "shift"
         ],
         "key": "f"
+      },
+      "icon": "open"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

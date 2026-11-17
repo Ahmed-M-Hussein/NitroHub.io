@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "ChatGPT",
   "items": [
     {
       "type": "app",
       "label": "ChatGPT",
-      "appName": "ChatGPT"
+      "appName": "ChatGPT",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "o"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -27,7 +29,8 @@
           "shift"
         ],
         "key": "escape"
-      }
+      },
+      "icon": "text"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "primary"
         ],
         "key": "k"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -48,7 +52,8 @@
           "shift"
         ],
         "key": "c"
-      }
+      },
+      "icon": "copy"
     },
     {
       "type": "shortcut",
@@ -59,7 +64,8 @@
           "shift"
         ],
         "key": "semicolon"
-      }
+      },
+      "icon": "copy"
     },
     {
       "type": "shortcut",
@@ -70,7 +76,8 @@
           "shift"
         ],
         "key": "s"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -81,7 +88,8 @@
           "shift"
         ],
         "key": "i"
-      }
+      },
+      "icon": "settings"
     },
     {
       "type": "shortcut",
@@ -91,16 +99,20 @@
           "primary"
         ],
         "key": "slash"
-      }
+      },
+      "icon": "list"
     },
     {
-      "type": "shortcut",
-      "label": "Quick launcher",
-      "keys": {
-        "mods": [
-          "alt"
-        ],
-        "key": "space"
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

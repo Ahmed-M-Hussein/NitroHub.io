@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Microsoft Teams",
   "items": [
     {
       "type": "app",
       "label": "Teams",
-      "appName": "Teams"
+      "appName": "Teams",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "m"
-      }
+      },
+      "icon": "mic-mute"
     },
     {
       "type": "shortcut",
@@ -28,7 +30,8 @@
           "shift"
         ],
         "key": "o"
-      }
+      },
+      "icon": "camera"
     },
     {
       "type": "shortcut",
@@ -39,7 +42,8 @@
           "shift"
         ],
         "key": "e"
-      }
+      },
+      "icon": "meeting"
     },
     {
       "type": "shortcut",
@@ -50,7 +54,8 @@
           "shift"
         ],
         "key": "k"
-      }
+      },
+      "icon": "hand"
     },
     {
       "type": "shortcut",
@@ -61,7 +66,8 @@
           "shift"
         ],
         "key": "h"
-      }
+      },
+      "icon": "stop"
     },
     {
       "type": "shortcut",
@@ -72,7 +78,8 @@
           "shift"
         ],
         "key": "a"
-      }
+      },
+      "icon": "camera"
     },
     {
       "type": "shortcut",
@@ -83,7 +90,8 @@
           "shift"
         ],
         "key": "s"
-      }
+      },
+      "icon": "volume"
     },
     {
       "type": "shortcut",
@@ -94,7 +102,8 @@
           "shift"
         ],
         "key": "d"
-      }
+      },
+      "icon": "close"
     },
     {
       "type": "shortcut",
@@ -104,7 +113,8 @@
           "primary"
         ],
         "key": "e"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "group",
@@ -118,7 +128,8 @@
               "primary"
             ],
             "key": "1"
-          }
+          },
+          "icon": "history"
         },
         {
           "type": "shortcut",
@@ -128,7 +139,8 @@
               "primary"
             ],
             "key": "2"
-          }
+          },
+          "icon": "chat"
         },
         {
           "type": "shortcut",
@@ -138,7 +150,8 @@
               "primary"
             ],
             "key": "3"
-          }
+          },
+          "icon": "chat"
         },
         {
           "type": "shortcut",
@@ -148,7 +161,8 @@
               "primary"
             ],
             "key": "4"
-          }
+          },
+          "icon": "meeting"
         },
         {
           "type": "shortcut",
@@ -158,9 +172,24 @@
               "primary"
             ],
             "key": "5"
-          }
+          },
+          "icon": "meeting"
         }
-      ]
+      ],
+      "icon": "navigation"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
     }
   ]
 }

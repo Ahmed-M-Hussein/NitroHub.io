@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Obsidian",
   "items": [
     {
       "type": "app",
       "label": "Obsidian",
-      "appName": "Obsidian"
+      "appName": "Obsidian",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "o"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "primary"
         ],
         "key": "p"
-      }
+      },
+      "icon": "command-palette"
     },
     {
       "type": "shortcut",
@@ -36,7 +39,8 @@
           "primary"
         ],
         "key": "n"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -47,7 +51,8 @@
           "shift"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -57,7 +62,8 @@
           "primary"
         ],
         "key": "e"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -67,7 +73,8 @@
           "primary"
         ],
         "key": "b"
-      }
+      },
+      "icon": "bold"
     },
     {
       "type": "shortcut",
@@ -77,7 +84,8 @@
           "primary"
         ],
         "key": "i"
-      }
+      },
+      "icon": "italic"
     },
     {
       "type": "shortcut",
@@ -87,7 +95,8 @@
           "primary"
         ],
         "key": "k"
-      }
+      },
+      "icon": "link"
     },
     {
       "type": "shortcut",
@@ -97,7 +106,8 @@
           "primary"
         ],
         "key": "enter"
-      }
+      },
+      "icon": "check"
     },
     {
       "type": "shortcut",
@@ -107,7 +117,8 @@
           "alt"
         ],
         "key": "enter"
-      }
+      },
+      "icon": "link"
     },
     {
       "type": "shortcut",
@@ -117,7 +128,8 @@
           "primary"
         ],
         "key": "comma"
-      }
+      },
+      "icon": "settings"
     },
     {
       "type": "shortcut",
@@ -128,7 +140,8 @@
           "alt"
         ],
         "key": "left"
-      }
+      },
+      "icon": "back"
     },
     {
       "type": "shortcut",
@@ -139,27 +152,53 @@
           "alt"
         ],
         "key": "right"
+      },
+      "icon": "forward"
+    },
+    {
+      "type": "control",
+      "label": "Tab navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
+          }
+        }
       }
     },
     {
-      "type": "shortcut",
-      "label": "Previous tab",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "tab"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "tab"
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

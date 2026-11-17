@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Microsoft PowerPoint",
   "items": [
     {
       "type": "app",
       "label": "PowerPoint",
-      "appName": "PowerPoint"
+      "appName": "PowerPoint",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -14,7 +15,8 @@
       "keys": {
         "mods": [],
         "key": "f5"
-      }
+      },
+      "icon": "play"
     },
     {
       "type": "shortcut",
@@ -24,7 +26,8 @@
           "shift"
         ],
         "key": "f5"
-      }
+      },
+      "icon": "play"
     },
     {
       "type": "shortcut",
@@ -34,7 +37,8 @@
           "alt"
         ],
         "key": "f5"
-      }
+      },
+      "icon": "fullscreen"
     },
     {
       "type": "shortcut",
@@ -42,7 +46,8 @@
       "keys": {
         "mods": [],
         "key": "escape"
-      }
+      },
+      "icon": "stop"
     },
     {
       "type": "shortcut",
@@ -50,7 +55,8 @@
       "keys": {
         "mods": [],
         "key": "b"
-      }
+      },
+      "icon": "visibility"
     },
     {
       "type": "shortcut",
@@ -58,7 +64,8 @@
       "keys": {
         "mods": [],
         "key": "w"
-      }
+      },
+      "icon": "visibility"
     },
     {
       "type": "shortcut",
@@ -68,7 +75,8 @@
           "primary"
         ],
         "key": "m"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -79,7 +87,8 @@
           "shift"
         ],
         "key": "d"
-      }
+      },
+      "icon": "duplicate"
     },
     {
       "type": "shortcut",
@@ -89,7 +98,8 @@
           "primary"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -100,7 +110,8 @@
           "shift"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -110,22 +121,35 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
-      "type": "shortcut",
-      "label": "Previous slide",
-      "keys": {
-        "mods": [],
-        "key": "pageup"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next slide",
-      "keys": {
-        "mods": [],
-        "key": "pagedown"
+      "type": "control",
+      "label": "Slide navigation",
+      "icon": "pages",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "pagedown"
+            },
+            "icon": "next"
+          }
+        }
       }
     }
   ]

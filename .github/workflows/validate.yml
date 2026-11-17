@@ -2,7 +2,7 @@ name: Validate packs
 
 on:
   pull_request:
-    paths: ['packs/**', 'tools/**']
+    paths: ['packs/**', 'tools/**', 'pack-schema.js']
 
 permissions:
   contents: read

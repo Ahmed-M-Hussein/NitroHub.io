@@ -1,7 +1,7 @@
 {
   "name": "Audacity",
   "category": "Creative",
-  "description": "Keyboard shortcuts and quick actions for Audacity.",
+  "description": "Controls and shortcuts for Audacity. Requires NitroDeck pack v2.",
   "color": "#1E2A78",
   "icon": "palette",
   "platforms": [

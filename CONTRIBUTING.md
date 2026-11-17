@@ -1,3 +1,22 @@
+# Portable packs v2
+
+New packs may use version 2. Version 1 remains importable. Updated official packs use version 2 and require an updated NitroDeck agent and mobile app.
+
+Every version 2 control needs a semantic `icon` identifier from `NitroDeckPack.icons` in `pack-schema.js`. Every independently actionable binding also needs an icon. Use an action-specific icon rather than a generic default. Launch items use the application's local icon after the user binds the app.
+
+Version 2 adds built-in `slider` targets (`volume` and `brightness`) and typed `control` interactions: `rocker`, `scroll`, `scrub`, `joystick`, `momentary`, `state`, and `meter`. Orientation, half-column/two-row sizing, sensitivity, defaults, presets, and bindings live in `controlSettings`. Meters expose real host CPU or memory. Relative bindings do not imply readable absolute values. Absolute XY and range commands stay in trusted local layouts rather than portable packs.
+
+Bindings use exactly one of `keys` or `systemAction`; `macKeys` can override Windows keys. Keys and modifiers retain the closed portable vocabulary. Restrict platform metadata when an application's keymap has not been verified on both platforms.
+
+Momentary controls require a `press` key binding. Rockers and scrub strips require `forward` and `backward`. Joysticks require four axis directions. State selectors require a binding for every choice. Native scroll strips need no key bindings. Held keys release on disconnect, revocation, or a device-side timeout.
+
+The generator imports, edits, and exports version 2 controls and preserves nested items. Advanced typed configuration remains explicit. Scripts, paths, credentials, local IDs, and arbitrary URLs remain forbidden. Unknown fields fail validation.
+
+Run `node tools/build-catalog.mjs --validate`. Generate catalog hashes and counts with `node tools/build-catalog.mjs`. Marketplace source packs are authoritative; NitroDeck's `tools/sync-control-packs.mjs` refreshes both agents' bundled copies. Review evidence and icon coverage are recorded in `docs/control-pack-review.md` and `docs/control-icon-coverage.json`.
+
+
+## Original version 1 submission reference
+
 # Submitting a pack
 
 Packs live in `packs/`. Each pack is two files:

@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "WhatsApp",
   "items": [
     {
       "type": "app",
       "label": "WhatsApp",
-      "appName": "WhatsApp"
+      "appName": "WhatsApp",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "n"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -27,7 +29,8 @@
           "shift"
         ],
         "key": "n"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "primary"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -47,7 +51,8 @@
           "primary"
         ],
         "key": "e"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -58,7 +63,8 @@
           "shift"
         ],
         "key": "m"
-      }
+      },
+      "icon": "chat"
     },
     {
       "type": "shortcut",
@@ -69,7 +75,8 @@
           "shift"
         ],
         "key": "u"
-      }
+      },
+      "icon": "mail"
     },
     {
       "type": "shortcut",
@@ -79,7 +86,8 @@
           "primary"
         ],
         "key": "backspace"
-      }
+      },
+      "icon": "delete"
     },
     {
       "type": "shortcut",
@@ -89,27 +97,53 @@
           "primary"
         ],
         "key": "p"
+      },
+      "icon": "settings"
+    },
+    {
+      "type": "control",
+      "label": "Chat navigation",
+      "icon": "chat",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
+          }
+        }
       }
     },
     {
-      "type": "shortcut",
-      "label": "Previous chat",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "tab"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next chat",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "tab"
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

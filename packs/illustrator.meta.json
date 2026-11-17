@@ -1,7 +1,7 @@
 {
   "name": "Adobe Illustrator",
   "category": "Creative",
-  "description": "Keyboard shortcuts and quick actions for Adobe Illustrator.",
+  "description": "Controls and shortcuts for Adobe Illustrator. Requires NitroDeck pack v2.",
   "color": "#330000",
   "icon": "palette",
   "platforms": [

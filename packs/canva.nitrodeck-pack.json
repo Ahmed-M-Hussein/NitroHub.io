@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Canva",
   "items": [
     {
       "type": "app",
       "label": "Canva",
-      "appName": "Canva"
+      "appName": "Canva",
+      "icon": "launch"
     },
     {
       "type": "group",
@@ -18,7 +19,8 @@
           "keys": {
             "mods": [],
             "key": "t"
-          }
+          },
+          "icon": "text"
         },
         {
           "type": "shortcut",
@@ -26,7 +28,8 @@
           "keys": {
             "mods": [],
             "key": "r"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -34,7 +37,8 @@
           "keys": {
             "mods": [],
             "key": "c"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -42,7 +46,8 @@
           "keys": {
             "mods": [],
             "key": "l"
-          }
+          },
+          "icon": "ruler"
         },
         {
           "type": "shortcut",
@@ -50,9 +55,11 @@
           "keys": {
             "mods": [],
             "key": "slash"
-          }
+          },
+          "icon": "search"
         }
-      ]
+      ],
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -62,7 +69,8 @@
           "primary"
         ],
         "key": "z"
-      }
+      },
+      "icon": "undo"
     },
     {
       "type": "shortcut",
@@ -73,7 +81,8 @@
           "shift"
         ],
         "key": "z"
-      }
+      },
+      "icon": "redo"
     },
     {
       "type": "shortcut",
@@ -83,7 +92,8 @@
           "primary"
         ],
         "key": "d"
-      }
+      },
+      "icon": "duplicate"
     },
     {
       "type": "shortcut",
@@ -93,7 +103,8 @@
           "primary"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -104,7 +115,8 @@
           "shift"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -114,7 +126,8 @@
           "primary"
         ],
         "key": "bracketright"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -124,7 +137,8 @@
           "primary"
         ],
         "key": "bracketleft"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -134,6 +148,20 @@
           "primary"
         ],
         "key": "enter"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

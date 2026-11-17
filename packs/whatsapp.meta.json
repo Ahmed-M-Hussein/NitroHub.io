@@ -1,12 +1,11 @@
 {
   "name": "WhatsApp",
   "category": "Gaming and chat",
-  "description": "Keyboard shortcuts and quick actions for WhatsApp.",
+  "description": "Controls and shortcuts for WhatsApp. Requires NitroDeck pack v2.",
   "color": "#25D366",
   "icon": "gamepad",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "WhatsApp"

@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Postman",
   "items": [
     {
       "type": "app",
       "label": "Postman",
-      "appName": "Postman"
+      "appName": "Postman",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "enter"
-      }
+      },
+      "icon": "send"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "primary"
         ],
         "key": "n"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -36,7 +39,8 @@
           "primary"
         ],
         "key": "t"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -46,7 +50,8 @@
           "primary"
         ],
         "key": "w"
-      }
+      },
+      "icon": "close"
     },
     {
       "type": "shortcut",
@@ -56,7 +61,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -66,7 +72,8 @@
           "primary"
         ],
         "key": "o"
-      }
+      },
+      "icon": "import"
     },
     {
       "type": "shortcut",
@@ -76,7 +83,8 @@
           "primary"
         ],
         "key": "k"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -87,7 +95,8 @@
           "alt"
         ],
         "key": "c"
-      }
+      },
+      "icon": "terminal"
     },
     {
       "type": "shortcut",
@@ -97,7 +106,8 @@
           "primary"
         ],
         "key": "backslash"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -107,27 +117,53 @@
           "primary"
         ],
         "key": "comma"
+      },
+      "icon": "settings"
+    },
+    {
+      "type": "control",
+      "label": "Request tab navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
+          }
+        }
       }
     },
     {
-      "type": "shortcut",
-      "label": "Previous tab",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "tab"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "tab"
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

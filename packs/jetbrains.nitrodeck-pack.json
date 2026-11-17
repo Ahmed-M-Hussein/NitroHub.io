@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "JetBrains IDEs",
   "items": [
     {
       "type": "app",
       "label": "JetBrains IDE",
-      "appName": "IntelliJ IDEA"
+      "appName": "IntelliJ IDEA",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "a"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -27,7 +29,8 @@
           "primary"
         ],
         "key": "n"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "shortcut",
@@ -38,7 +41,8 @@
           "shift"
         ],
         "key": "n"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "shortcut",
@@ -48,7 +52,8 @@
           "primary"
         ],
         "key": "e"
-      }
+      },
+      "icon": "history"
     },
     {
       "type": "shortcut",
@@ -58,7 +63,8 @@
           "primary"
         ],
         "key": "b"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -68,7 +74,8 @@
           "alt"
         ],
         "key": "f7"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -78,7 +85,8 @@
           "shift"
         ],
         "key": "f6"
-      }
+      },
+      "icon": "code"
     },
     {
       "type": "shortcut",
@@ -89,7 +97,8 @@
           "alt"
         ],
         "key": "l"
-      }
+      },
+      "icon": "format"
     },
     {
       "type": "shortcut",
@@ -99,7 +108,8 @@
           "primary"
         ],
         "key": "slash"
-      }
+      },
+      "icon": "comment"
     },
     {
       "type": "shortcut",
@@ -109,7 +119,8 @@
           "primary"
         ],
         "key": "d"
-      }
+      },
+      "icon": "duplicate"
     },
     {
       "type": "shortcut",
@@ -119,7 +130,8 @@
           "primary"
         ],
         "key": "y"
-      }
+      },
+      "icon": "delete"
     },
     {
       "type": "shortcut",
@@ -129,7 +141,8 @@
           "alt"
         ],
         "key": "f12"
-      }
+      },
+      "icon": "terminal"
     },
     {
       "type": "group",
@@ -143,7 +156,8 @@
               "shift"
             ],
             "key": "f10"
-          }
+          },
+          "icon": "run"
         },
         {
           "type": "shortcut",
@@ -153,7 +167,8 @@
               "shift"
             ],
             "key": "f9"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -163,7 +178,8 @@
               "primary"
             ],
             "key": "f2"
-          }
+          },
+          "icon": "stop"
         },
         {
           "type": "shortcut",
@@ -171,7 +187,8 @@
           "keys": {
             "mods": [],
             "key": "f8"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -179,7 +196,8 @@
           "keys": {
             "mods": [],
             "key": "f7"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -187,7 +205,8 @@
           "keys": {
             "mods": [],
             "key": "f9"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -197,29 +216,43 @@
               "primary"
             ],
             "key": "f8"
+          },
+          "icon": "debug"
+        }
+      ],
+      "icon": "debug"
+    },
+    {
+      "type": "control",
+      "label": "Selection size",
+      "icon": "selection",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "w"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "w"
+            },
+            "icon": "next"
           }
         }
-      ]
-    },
-    {
-      "type": "shortcut",
-      "label": "Shrink selection",
-      "keys": {
-        "mods": [
-          "primary",
-          "shift"
-        ],
-        "key": "w"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Expand selection",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "w"
       }
     }
   ]

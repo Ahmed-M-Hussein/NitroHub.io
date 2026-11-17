@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Sublime Text",
   "items": [
     {
       "type": "app",
       "label": "Sublime Text",
-      "appName": "Sublime Text"
+      "appName": "Sublime Text",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "p"
-      }
+      },
+      "icon": "command-palette"
     },
     {
       "type": "shortcut",
@@ -27,7 +29,8 @@
           "primary"
         ],
         "key": "p"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "primary"
         ],
         "key": "r"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -47,7 +51,8 @@
           "primary"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -57,7 +62,8 @@
           "primary"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -68,7 +74,8 @@
           "shift"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -78,7 +85,8 @@
           "primary"
         ],
         "key": "d"
-      }
+      },
+      "icon": "selection"
     },
     {
       "type": "shortcut",
@@ -88,7 +96,8 @@
           "primary"
         ],
         "key": "l"
-      }
+      },
+      "icon": "selection"
     },
     {
       "type": "shortcut",
@@ -99,7 +108,8 @@
           "shift"
         ],
         "key": "d"
-      }
+      },
+      "icon": "duplicate"
     },
     {
       "type": "shortcut",
@@ -110,7 +120,8 @@
           "shift"
         ],
         "key": "k"
-      }
+      },
+      "icon": "delete"
     },
     {
       "type": "shortcut",
@@ -120,7 +131,8 @@
           "primary"
         ],
         "key": "slash"
-      }
+      },
+      "icon": "comment"
     },
     {
       "type": "shortcut",
@@ -131,7 +143,8 @@
           "shift"
         ],
         "key": "up"
-      }
+      },
+      "icon": "move"
     },
     {
       "type": "shortcut",
@@ -142,7 +155,8 @@
           "shift"
         ],
         "key": "down"
-      }
+      },
+      "icon": "move"
     },
     {
       "type": "shortcut",
@@ -152,7 +166,8 @@
           "primary"
         ],
         "key": "b"
-      }
+      },
+      "icon": "build"
     },
     {
       "type": "shortcut",
@@ -163,26 +178,39 @@
           "alt"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save-all"
     },
     {
-      "type": "shortcut",
-      "label": "Previous tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "pageup"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "pagedown"
+      "type": "control",
+      "label": "Editor navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "pagedown"
+            },
+            "icon": "next"
+          }
+        }
       }
     }
   ]

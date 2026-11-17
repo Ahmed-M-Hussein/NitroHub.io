@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Windows Terminal",
   "items": [
     {
       "type": "app",
       "label": "Terminal",
-      "appName": "Terminal"
+      "appName": "Terminal",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "t"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -28,7 +30,8 @@
           "shift"
         ],
         "key": "w"
-      }
+      },
+      "icon": "close"
     },
     {
       "type": "shortcut",
@@ -39,7 +42,8 @@
           "shift"
         ],
         "key": "equal"
-      }
+      },
+      "icon": "split"
     },
     {
       "type": "shortcut",
@@ -50,7 +54,8 @@
           "shift"
         ],
         "key": "minus"
-      }
+      },
+      "icon": "split"
     },
     {
       "type": "shortcut",
@@ -61,7 +66,8 @@
           "shift"
         ],
         "key": "c"
-      }
+      },
+      "icon": "copy"
     },
     {
       "type": "shortcut",
@@ -72,7 +78,8 @@
           "shift"
         ],
         "key": "v"
-      }
+      },
+      "icon": "paste"
     },
     {
       "type": "shortcut",
@@ -83,7 +90,8 @@
           "shift"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -94,7 +102,8 @@
           "shift"
         ],
         "key": "p"
-      }
+      },
+      "icon": "command-palette"
     },
     {
       "type": "shortcut",
@@ -104,7 +113,8 @@
           "primary"
         ],
         "key": "comma"
-      }
+      },
+      "icon": "settings"
     },
     {
       "type": "shortcut",
@@ -112,7 +122,8 @@
       "keys": {
         "mods": [],
         "key": "f11"
-      }
+      },
+      "icon": "fullscreen"
     },
     {
       "type": "group",
@@ -126,7 +137,8 @@
               "alt"
             ],
             "key": "left"
-          }
+          },
+          "icon": "hand"
         },
         {
           "type": "shortcut",
@@ -136,7 +148,8 @@
               "alt"
             ],
             "key": "right"
-          }
+          },
+          "icon": "hand"
         },
         {
           "type": "shortcut",
@@ -146,7 +159,8 @@
               "alt"
             ],
             "key": "up"
-          }
+          },
+          "icon": "hand"
         },
         {
           "type": "shortcut",
@@ -156,9 +170,11 @@
               "alt"
             ],
             "key": "down"
-          }
+          },
+          "icon": "hand"
         }
-      ]
+      ],
+      "icon": "split"
     },
     {
       "type": "shortcut",
@@ -169,7 +185,8 @@
           "shift"
         ],
         "key": "tab"
-      }
+      },
+      "icon": "previous"
     },
     {
       "type": "shortcut",
@@ -179,27 +196,8 @@
           "primary"
         ],
         "key": "tab"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Smaller text",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "minus"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Larger text",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "equal"
-      }
+      },
+      "icon": "next"
     },
     {
       "type": "shortcut",
@@ -210,7 +208,8 @@
           "shift"
         ],
         "key": "up"
-      }
+      },
+      "icon": "scroll"
     },
     {
       "type": "shortcut",
@@ -221,6 +220,52 @@
           "shift"
         ],
         "key": "down"
+      },
+      "icon": "scroll"
+    },
+    {
+      "type": "control",
+      "label": "Terminal text size",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "minus"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "equal"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

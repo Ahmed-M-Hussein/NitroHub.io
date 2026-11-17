@@ -1,7 +1,7 @@
 {
   "name": "Spotify",
   "category": "Streaming and media",
-  "description": "Keyboard shortcuts and quick actions for Spotify.",
+  "description": "Controls and shortcuts for Spotify. Requires NitroDeck pack v2.",
   "color": "#1DB954",
   "icon": "broadcast",
   "platforms": [

@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Unreal Engine",
   "items": [
     {
       "type": "app",
       "label": "Unreal Engine",
-      "appName": "Unreal Editor"
+      "appName": "Unreal Editor",
+      "icon": "launch"
     },
     {
       "type": "group",
@@ -18,7 +19,8 @@
           "keys": {
             "mods": [],
             "key": "q"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -26,7 +28,8 @@
           "keys": {
             "mods": [],
             "key": "w"
-          }
+          },
+          "icon": "move"
         },
         {
           "type": "shortcut",
@@ -34,7 +37,8 @@
           "keys": {
             "mods": [],
             "key": "e"
-          }
+          },
+          "icon": "rotate"
         },
         {
           "type": "shortcut",
@@ -42,9 +46,11 @@
           "keys": {
             "mods": [],
             "key": "r"
-          }
+          },
+          "icon": "transform"
         }
-      ]
+      ],
+      "icon": "brush"
     },
     {
       "type": "shortcut",
@@ -54,7 +60,8 @@
           "alt"
         ],
         "key": "p"
-      }
+      },
+      "icon": "play"
     },
     {
       "type": "shortcut",
@@ -62,7 +69,8 @@
       "keys": {
         "mods": [],
         "key": "escape"
-      }
+      },
+      "icon": "stop"
     },
     {
       "type": "shortcut",
@@ -70,7 +78,8 @@
       "keys": {
         "mods": [],
         "key": "f8"
-      }
+      },
+      "icon": "export"
     },
     {
       "type": "shortcut",
@@ -80,7 +89,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -91,7 +101,8 @@
           "shift"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save-all"
     },
     {
       "type": "shortcut",
@@ -101,7 +112,8 @@
           "primary"
         ],
         "key": "space"
-      }
+      },
+      "icon": "table"
     },
     {
       "type": "shortcut",
@@ -109,7 +121,8 @@
       "keys": {
         "mods": [],
         "key": "f"
-      }
+      },
+      "icon": "fit"
     },
     {
       "type": "shortcut",
@@ -119,7 +132,8 @@
           "primary"
         ],
         "key": "w"
-      }
+      },
+      "icon": "duplicate"
     },
     {
       "type": "shortcut",
@@ -127,7 +141,8 @@
       "keys": {
         "mods": [],
         "key": "g"
-      }
+      },
+      "icon": "camera"
     },
     {
       "type": "shortcut",
@@ -135,7 +150,8 @@
       "keys": {
         "mods": [],
         "key": "grave"
-      }
+      },
+      "icon": "terminal"
     },
     {
       "type": "shortcut",
@@ -143,6 +159,19 @@
       "keys": {
         "mods": [],
         "key": "f7"
+      },
+      "icon": "print"
+    },
+    {
+      "type": "control",
+      "label": "Host CPU",
+      "icon": "cpu",
+      "controlKind": "meter",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "meterSource": "cpu"
       }
     }
   ]

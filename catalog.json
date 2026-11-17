@@ -5,7 +5,7 @@
       "id": "ableton",
       "name": "Ableton Live",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for Ableton Live.",
+      "description": "Controls and shortcuts for Ableton Live. Requires NitroDeck pack v2.",
       "color": "#1F1F1F",
       "icon": "palette",
       "platforms": [
@@ -20,15 +20,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 16,
+      "items": 17,
+      "formatVersion": 2,
       "file": "packs/ableton.nitrodeck-pack.json",
-      "sha256": "925d9aa0455d404ba6b53fa64aca9b143420e5bbd09b798d4731b6649287f67c"
+      "sha256": "abebfab6f9292376070c7047f5189896a44c0b20aa60fba87717aaa6add84024"
     },
     {
       "id": "acrobat",
       "name": "Adobe Acrobat",
       "category": "Notes and documents",
-      "description": "Keyboard shortcuts and quick actions for Adobe Acrobat.",
+      "description": "Controls and shortcuts for Adobe Acrobat. Requires NitroDeck pack v2.",
       "color": "#B30B00",
       "icon": "notes",
       "platforms": [
@@ -45,20 +46,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 14,
+      "items": 13,
+      "formatVersion": 2,
       "file": "packs/acrobat.nitrodeck-pack.json",
-      "sha256": "2ad8c35301e46ecc2888775e3bf70f254bc5206c7671183dd1199bc96bcc320e"
+      "sha256": "4347d92e40ef19dbd8cfcdfe334708ac043ffb1cb78a5dc83b81b0ec8348bc38"
     },
     {
       "id": "androidstudio",
       "name": "Android Studio",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for Android Studio.",
+      "description": "Controls and shortcuts for Android Studio. Requires NitroDeck pack v2.",
       "color": "#3DDC84",
       "icon": "code",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Android Studio",
@@ -66,15 +67,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 23,
+      "items": 22,
+      "formatVersion": 2,
       "file": "packs/androidstudio.nitrodeck-pack.json",
-      "sha256": "42b0aabc017c5ffc5ddce26f633549eba6b2a8f56c36a9990343e347c3e9947d"
+      "sha256": "15b00eca6bc0554380454cbf953004932421cfb92906dcf751c928c3c52b7cd1"
     },
     {
       "id": "audacity",
       "name": "Audacity",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for Audacity.",
+      "description": "Controls and shortcuts for Audacity. Requires NitroDeck pack v2.",
       "color": "#1E2A78",
       "icon": "palette",
       "platforms": [
@@ -86,15 +88,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 14,
+      "items": 15,
+      "formatVersion": 2,
       "file": "packs/audacity.nitrodeck-pack.json",
-      "sha256": "d3f55c05b52e334f996482982ff92dd0c992b091ab6b1a182ac7682b6c10d4d3"
+      "sha256": "ae471b72eca6fdda7e916518a336a67c91bedf115c9fdf87536110b497774b02"
     },
     {
       "id": "blender",
       "name": "Blender",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for Blender.",
+      "description": "Controls and shortcuts for Blender. Requires NitroDeck pack v2.",
       "color": "#3A3A3A",
       "icon": "palette",
       "platforms": [
@@ -107,15 +110,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 18,
+      "items": 19,
+      "formatVersion": 2,
       "file": "packs/blender.nitrodeck-pack.json",
-      "sha256": "3480b427caa707bb28678edcfc2e4f5e1da95f7122b8692a2e4f7a4b39ca0a22"
+      "sha256": "f3134790cf2516896e54421fb0c316275b8d8bfa6b0a248264cae7d000e0d743"
     },
     {
       "id": "canva",
       "name": "Canva",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for Canva.",
+      "description": "Controls and shortcuts for Canva. Requires NitroDeck pack v2.",
       "color": "#00C4CC",
       "icon": "palette",
       "platforms": [
@@ -127,15 +131,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 15,
+      "items": 16,
+      "formatVersion": 2,
       "file": "packs/canva.nitrodeck-pack.json",
-      "sha256": "ff6bda69cce9cf1b2af9172885c06d1875c49ccc573654bee43230b1a83f6479"
+      "sha256": "b9dc3755f9cbb6b61350a99221a64969b40e30bd4c56cc59dfca11fc75ad2bed"
     },
     {
       "id": "chatgpt",
       "name": "ChatGPT",
       "category": "AI",
-      "description": "Keyboard shortcuts and quick actions for ChatGPT.",
+      "description": "Controls and shortcuts for ChatGPT. Requires NitroDeck pack v2.",
       "color": "#10A37F",
       "icon": "sparkle",
       "platforms": [
@@ -148,14 +153,15 @@
       "author": "NitroDeck",
       "official": true,
       "items": 10,
+      "formatVersion": 2,
       "file": "packs/chatgpt.nitrodeck-pack.json",
-      "sha256": "140d4bd6f43f6c25756f8e7bf24f259be7bc6797282141288172a0fbe1262b13"
+      "sha256": "44b2e15709bba9ed01897ce2b5166e70b5e6a2bc569bfa2ddfe1d1c7ecf827f2"
     },
     {
       "id": "chrome",
       "name": "Google Chrome",
       "category": "Browsers",
-      "description": "Keyboard shortcuts and quick actions for Google Chrome.",
+      "description": "Controls and shortcuts for Google Chrome. Requires NitroDeck pack v2.",
       "color": "#1A73E8",
       "icon": "globe",
       "platforms": [
@@ -169,14 +175,15 @@
       "author": "NitroDeck",
       "official": true,
       "items": 18,
+      "formatVersion": 2,
       "file": "packs/chrome.nitrodeck-pack.json",
-      "sha256": "9d6c9aa33fa9685a4fc16850a72fcc65ed92e2a4b27705bf827ef2d2911ca223"
+      "sha256": "a01202e9d4a2f094f90f09cc9e558a75ff7d814970d42c5e165ee30424f84748"
     },
     {
       "id": "claude",
       "name": "Claude",
       "category": "AI",
-      "description": "Keyboard shortcuts and quick actions for Claude.",
+      "description": "Controls and shortcuts for Claude. Requires NitroDeck pack v2.",
       "color": "#C15F3C",
       "icon": "sparkle",
       "platforms": [
@@ -189,34 +196,35 @@
       "author": "NitroDeck",
       "official": true,
       "items": 5,
+      "formatVersion": 2,
       "file": "packs/claude.nitrodeck-pack.json",
-      "sha256": "16d7ff82aeb22a577b42f239b7558357b145f46533ba43ecd925f5f17f1a462d"
+      "sha256": "08bd91094603c133b3ad36c9ff254da31d0bbc74fdb13cc44ac9ac9256e43404"
     },
     {
       "id": "cursor",
       "name": "Cursor",
       "category": "AI",
-      "description": "Keyboard shortcuts and quick actions for Cursor.",
+      "description": "Controls and shortcuts for Cursor. Requires NitroDeck pack v2.",
       "color": "#3B3B3B",
       "icon": "sparkle",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Cursor"
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 14,
+      "items": 13,
+      "formatVersion": 2,
       "file": "packs/cursor.nitrodeck-pack.json",
-      "sha256": "3b281621801eb23175c0ed166acacb26118fbfe94b49a719610e439dfa928708"
+      "sha256": "086bedb5ab51e3083eb27b150f0e4e71dde929544d8d702baedfa9126405ee09"
     },
     {
       "id": "discord",
       "name": "Discord",
       "category": "Gaming and chat",
-      "description": "Keyboard shortcuts and quick actions for Discord.",
+      "description": "Controls and shortcuts for Discord. Requires NitroDeck pack v2.",
       "color": "#5865F2",
       "icon": "gamepad",
       "platforms": [
@@ -228,15 +236,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 15,
+      "items": 14,
+      "formatVersion": 2,
       "file": "packs/discord.nitrodeck-pack.json",
-      "sha256": "c548bf17a78ac1248299c5aea4563dbd2cb53679bfdf0ba5fbf2d4d8b5ef608f"
+      "sha256": "7b6de4e6b9b734f3e97d21d6f42d01b5fc0f4dbd88e9908c8b0c02fec041f36a"
     },
     {
       "id": "docker",
       "name": "Docker Desktop",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for Docker Desktop.",
+      "description": "Controls and shortcuts for Docker Desktop. Requires NitroDeck pack v2.",
       "color": "#2496ED",
       "icon": "code",
       "platforms": [
@@ -249,20 +258,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 1,
+      "items": 2,
+      "formatVersion": 2,
       "file": "packs/docker.nitrodeck-pack.json",
-      "sha256": "2ed98a03d1783f6443c887e752c567eff2cdc358ac0da14501ffd902674d2329"
+      "sha256": "e3cc1f5869ca2dd55872f756a7fb0048e0bbe50369134f85268d3e14bafc2d1c"
     },
     {
       "id": "edge",
       "name": "Microsoft Edge",
       "category": "Browsers",
-      "description": "Keyboard shortcuts and quick actions for Microsoft Edge.",
+      "description": "Controls and shortcuts for Microsoft Edge. Requires NitroDeck pack v2.",
       "color": "#0C7FB8",
       "icon": "globe",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Microsoft Edge",
@@ -272,19 +281,19 @@
       "author": "NitroDeck",
       "official": true,
       "items": 20,
+      "formatVersion": 2,
       "file": "packs/edge.nitrodeck-pack.json",
-      "sha256": "522320f9f7d8117e98ae81b98b0aca9c13eef16c25e4c52d9e4444d4d3a48957"
+      "sha256": "5f76c56781b26f741bfd8ec5834784106343370043c01c96ff0fd3e7b1f8b3b4"
     },
     {
       "id": "excel",
       "name": "Microsoft Excel",
       "category": "Microsoft Office",
-      "description": "Keyboard shortcuts and quick actions for Microsoft Excel.",
+      "description": "Controls and shortcuts for Microsoft Excel. Requires NitroDeck pack v2.",
       "color": "#217346",
       "icon": "document",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Excel",
@@ -293,15 +302,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 22,
+      "items": 21,
+      "formatVersion": 2,
       "file": "packs/excel.nitrodeck-pack.json",
-      "sha256": "ad18121a29b56e870bdf201db8db6a359f06c8b4c806dbe12885cb4ca8bdec00"
+      "sha256": "661a9b9d1572270cc458256cf19af3ee0af6318a4bce7d2704dd4ea7627e6030"
     },
     {
       "id": "explorer",
       "name": "File Explorer",
       "category": "Windows tools",
-      "description": "Keyboard shortcuts and quick actions for File Explorer.",
+      "description": "Controls and shortcuts for File Explorer. Requires NitroDeck pack v2.",
       "color": "#E2A92A",
       "icon": "settings",
       "platforms": [
@@ -313,15 +323,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 14,
+      "items": 13,
+      "formatVersion": 2,
       "file": "packs/explorer.nitrodeck-pack.json",
-      "sha256": "b43afffa9db8c2f37c0215e28f1c802b3c9d30392ff9a91985c06e6cf6733450"
+      "sha256": "de5513f3b3e86ef1e456b6742b25e8b68dad16e8e2bdd2fe4be28c30b7f64030"
     },
     {
       "id": "figma",
       "name": "Figma",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for Figma.",
+      "description": "Controls and shortcuts for Figma. Requires NitroDeck pack v2.",
       "color": "#1E1E1E",
       "icon": "palette",
       "platforms": [
@@ -333,20 +344,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 22,
+      "items": 24,
+      "formatVersion": 2,
       "file": "packs/figma.nitrodeck-pack.json",
-      "sha256": "3fb38ea8bcc8a08807623695e18636ad0adac42dd8213f0a414ff4a63861cf71"
+      "sha256": "1640eb5861cf00418882578014143db9a942dcac00001313cbf3b5b245a674d5"
     },
     {
       "id": "firefox",
       "name": "Mozilla Firefox",
       "category": "Browsers",
-      "description": "Keyboard shortcuts and quick actions for Mozilla Firefox.",
+      "description": "Controls and shortcuts for Mozilla Firefox. Requires NitroDeck pack v2.",
       "color": "#E66000",
       "icon": "globe",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Firefox",
@@ -355,14 +366,15 @@
       "author": "NitroDeck",
       "official": true,
       "items": 20,
+      "formatVersion": 2,
       "file": "packs/firefox.nitrodeck-pack.json",
-      "sha256": "d72b379b9a7ba853843455829964d9c38a9cb02501785239b990859e6462769a"
+      "sha256": "39638421d1ac2db7e0e2172a29414572f475d5473f20fac9136873c4be094e28"
     },
     {
       "id": "flstudio",
       "name": "FL Studio",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for FL Studio.",
+      "description": "Controls and shortcuts for FL Studio. Requires NitroDeck pack v2.",
       "color": "#F08A24",
       "icon": "palette",
       "platforms": [
@@ -377,15 +389,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 13,
+      "items": 14,
+      "formatVersion": 2,
       "file": "packs/flstudio.nitrodeck-pack.json",
-      "sha256": "0b15f630fc1daeb9e2d5c41a24a5c967f5041dd5916938c565cdccb9edc5b0f7"
+      "sha256": "a2337fcc14089ac9802be988b0082e647dfd26a23b91a64e489206f1b8d1eab9"
     },
     {
       "id": "gamebar",
       "name": "Xbox Game Bar",
       "category": "Gaming and chat",
-      "description": "Keyboard shortcuts and quick actions for Xbox Game Bar.",
+      "description": "Controls and shortcuts for Xbox Game Bar. Requires NitroDeck pack v2.",
       "color": "#107C10",
       "icon": "gamepad",
       "platforms": [
@@ -398,20 +411,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 1,
+      "items": 2,
+      "formatVersion": 2,
       "file": "packs/gamebar.nitrodeck-pack.json",
-      "sha256": "7fb734d5b8d0fe13b1c5f0aee617b5cbd5a69fabc3027a2d6af3e8f6b5909481"
+      "sha256": "23152323392c1247b476ca30c762659ebf99ac44f8a28e828c66a4b0332b2d62"
     },
     {
       "id": "githubdesktop",
       "name": "GitHub Desktop",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for GitHub Desktop.",
+      "description": "Controls and shortcuts for GitHub Desktop. Requires NitroDeck pack v2.",
       "color": "#24292F",
       "icon": "code",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "GitHub Desktop",
@@ -419,15 +432,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 13,
+      "items": 14,
+      "formatVersion": 2,
       "file": "packs/githubdesktop.nitrodeck-pack.json",
-      "sha256": "6d05a8b24900267083ed00b3ed64aa338e77f1d099b1c3741c426ff46cfe2c1d"
+      "sha256": "76da7c3629bf9c75f6db68efd5f56b07e1f74e08138f38874bc8ad0a0f7b7ed5"
     },
     {
       "id": "illustrator",
       "name": "Adobe Illustrator",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for Adobe Illustrator.",
+      "description": "Controls and shortcuts for Adobe Illustrator. Requires NitroDeck pack v2.",
       "color": "#330000",
       "icon": "palette",
       "platforms": [
@@ -440,20 +454,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 25,
+      "items": 26,
+      "formatVersion": 2,
       "file": "packs/illustrator.nitrodeck-pack.json",
-      "sha256": "8243a1ac65f28f081420226f02727e4d8c957ae932eb0d436cc33aa87f9d718f"
+      "sha256": "24817b328c34c4c30dfdae9bb48ddb604243091bc1ca87dc0e867eeff88fd1d3"
     },
     {
       "id": "jetbrains",
       "name": "JetBrains IDEs",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for JetBrains IDEs.",
+      "description": "Controls and shortcuts for JetBrains IDEs. Requires NitroDeck pack v2.",
       "color": "#C2185B",
       "icon": "code",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "IntelliJ IDEA",
@@ -470,15 +484,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 23,
+      "items": 22,
+      "formatVersion": 2,
       "file": "packs/jetbrains.nitrodeck-pack.json",
-      "sha256": "9d347abbf79e9934f36d677dbbb703880ae3c08d9dab4fd0ea9dde6700c8a860"
+      "sha256": "801ed645ffa12e5664c9ee131c07b376887e0bcfa9e8718afe97ec622473b281"
     },
     {
       "id": "notepadpp",
       "name": "Notepad++",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for Notepad++.",
+      "description": "Controls and shortcuts for Notepad++. Requires NitroDeck pack v2.",
       "color": "#3C8D2F",
       "icon": "code",
       "platforms": [
@@ -490,15 +505,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 16,
+      "items": 15,
+      "formatVersion": 2,
       "file": "packs/notepadpp.nitrodeck-pack.json",
-      "sha256": "92b825fcff572061cc5ea541fb9091a4a3f13dad013c8e58119e60d0bc16307e"
+      "sha256": "a25f0d2f9cb98743fdb05cc608a4827b327f2a2ec47cd72d3bffe0e7652f2144"
     },
     {
       "id": "notion",
       "name": "Notion",
       "category": "Notes and documents",
-      "description": "Keyboard shortcuts and quick actions for Notion.",
+      "description": "Controls and shortcuts for Notion. Requires NitroDeck pack v2.",
       "color": "#2B2B2B",
       "icon": "notes",
       "platforms": [
@@ -511,14 +527,15 @@
       "author": "NitroDeck",
       "official": true,
       "items": 13,
+      "formatVersion": 2,
       "file": "packs/notion.nitrodeck-pack.json",
-      "sha256": "a2f9afe063525fd7b6043a39acd88b1c002077e89d00e2b89a5f1e4889a9440c"
+      "sha256": "ec662da12fa563bfdd67398adac988b25bedc47f9097ba619a425b29b066fd83"
     },
     {
       "id": "obs",
       "name": "OBS Studio",
       "category": "Streaming and media",
-      "description": "Keyboard shortcuts and quick actions for OBS Studio.",
+      "description": "Controls and shortcuts for OBS Studio. Requires NitroDeck pack v2.",
       "color": "#3A3A3A",
       "icon": "broadcast",
       "platforms": [
@@ -532,15 +549,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 6,
+      "items": 7,
+      "formatVersion": 2,
       "file": "packs/obs.nitrodeck-pack.json",
-      "sha256": "c260afd2bd54f903d22c8117129ba13521228e1ff87e8266f036d09118e1f378"
+      "sha256": "61a21280e65bf3853106102d8a646e786d185327e9df80699fdcdc97e15ca1ef"
     },
     {
       "id": "obsidian",
       "name": "Obsidian",
       "category": "Notes and documents",
-      "description": "Keyboard shortcuts and quick actions for Obsidian.",
+      "description": "Controls and shortcuts for Obsidian. Requires NitroDeck pack v2.",
       "color": "#6C31E3",
       "icon": "notes",
       "platforms": [
@@ -553,19 +571,19 @@
       "author": "NitroDeck",
       "official": true,
       "items": 16,
+      "formatVersion": 2,
       "file": "packs/obsidian.nitrodeck-pack.json",
-      "sha256": "40f58b04b7ada86e0c334cbdb5cd0d4ff20e8167bbfdf72a51b21fff4574d0a5"
+      "sha256": "7bd30d70244490d26131d26b14de59fea74c167402e7b2d8e93e024bfbacaef1"
     },
     {
       "id": "outlook",
       "name": "Microsoft Outlook",
       "category": "Microsoft Office",
-      "description": "Keyboard shortcuts and quick actions for Microsoft Outlook.",
+      "description": "Controls and shortcuts for Microsoft Outlook. Requires NitroDeck pack v2.",
       "color": "#0F6CBD",
       "icon": "document",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Outlook",
@@ -575,15 +593,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 16,
+      "items": 17,
+      "formatVersion": 2,
       "file": "packs/outlook.nitrodeck-pack.json",
-      "sha256": "5833f4ea924e2cabff46d28f4068852d3a9275852e3b1e237ab47ac078918e0b"
+      "sha256": "66bf33ca72a092f8d5f8e8b2dddcfecae3043807c35f8e353cd3788292215e7d"
     },
     {
       "id": "photoshop",
       "name": "Adobe Photoshop",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for Adobe Photoshop.",
+      "description": "Controls and shortcuts for Adobe Photoshop. Requires NitroDeck pack v2.",
       "color": "#001E36",
       "icon": "palette",
       "platforms": [
@@ -596,15 +615,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 26,
+      "items": 28,
+      "formatVersion": 2,
       "file": "packs/photoshop.nitrodeck-pack.json",
-      "sha256": "67023ea8132fcdb03f868076ac439f8de8dad6c92bafd4959585afa66b76621a"
+      "sha256": "48d6f2f6a92ba45131cade04e1d5ef0ba66df2990c1d594d0b5a4a53f62b6327"
     },
     {
       "id": "postman",
       "name": "Postman",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for Postman.",
+      "description": "Controls and shortcuts for Postman. Requires NitroDeck pack v2.",
       "color": "#FF6C37",
       "icon": "code",
       "platforms": [
@@ -617,19 +637,19 @@
       "author": "NitroDeck",
       "official": true,
       "items": 13,
+      "formatVersion": 2,
       "file": "packs/postman.nitrodeck-pack.json",
-      "sha256": "807137e5215f9f61d1a0003c25e1d5e2a62cda92e098cb1a509b31d3cb4bee53"
+      "sha256": "d455e6b09bb45043b22e2f8755b7d0504ac039403ed8d6e9c705cd86bcebd3d2"
     },
     {
       "id": "powerpoint",
       "name": "Microsoft PowerPoint",
       "category": "Microsoft Office",
-      "description": "Keyboard shortcuts and quick actions for Microsoft PowerPoint.",
+      "description": "Controls and shortcuts for Microsoft PowerPoint. Requires NitroDeck pack v2.",
       "color": "#C43E1C",
       "icon": "document",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "PowerPoint",
@@ -638,15 +658,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 14,
+      "items": 13,
+      "formatVersion": 2,
       "file": "packs/powerpoint.nitrodeck-pack.json",
-      "sha256": "fb591fcda89f5c2072a242eb49723b2d4f6b855752931f8d2d12d41118ec690b"
+      "sha256": "1b3fcb10f292a09767dc2ea9d9e7698315de4a7345b64a3f7db4f24d571ca83a"
     },
     {
       "id": "powertoys",
       "name": "PowerToys",
       "category": "Windows tools",
-      "description": "Keyboard shortcuts and quick actions for PowerToys.",
+      "description": "Controls and shortcuts for PowerToys. Requires NitroDeck pack v2.",
       "color": "#0F6CBD",
       "icon": "settings",
       "platforms": [
@@ -659,15 +680,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 2,
+      "items": 3,
+      "formatVersion": 2,
       "file": "packs/powertoys.nitrodeck-pack.json",
-      "sha256": "a83093d9e07e4284d858129bbed27999b01083962572f57366bb31d0a9e4172b"
+      "sha256": "c7818834e221fdcb7f83e4fdd437114ce77b66bc7ea16cec1c8b267ed0a8478f"
     },
     {
       "id": "premiere",
       "name": "Adobe Premiere Pro",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for Adobe Premiere Pro.",
+      "description": "Controls and shortcuts for Adobe Premiere Pro. Requires NitroDeck pack v2.",
       "color": "#00005B",
       "icon": "palette",
       "platforms": [
@@ -682,15 +704,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 24,
+      "items": 25,
+      "formatVersion": 2,
       "file": "packs/premiere.nitrodeck-pack.json",
-      "sha256": "8b387db26011e507348a10f3715eef7644773b0491a1ee8fc0a9148d4e057b09"
+      "sha256": "ee911a9a6c072e767785bfbb45fb9f975af5848e00621e07eb3d536da395be6c"
     },
     {
       "id": "resolve",
       "name": "DaVinci Resolve",
       "category": "Creative",
-      "description": "Keyboard shortcuts and quick actions for DaVinci Resolve.",
+      "description": "Controls and shortcuts for DaVinci Resolve. Requires NitroDeck pack v2.",
       "color": "#1B1B1B",
       "icon": "palette",
       "platforms": [
@@ -703,15 +726,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 26,
+      "items": 27,
+      "formatVersion": 2,
       "file": "packs/resolve.nitrodeck-pack.json",
-      "sha256": "59c59d9f9402dd2cb9e75a765382cbb95cae6bf2396c61f65ad53f6d58c62417"
+      "sha256": "70c79401b41e7a4d3e06d6dd985377a5875ca23cdb7438c89fd9f8b7ca86a018"
     },
     {
       "id": "slack",
       "name": "Slack",
       "category": "Gaming and chat",
-      "description": "Keyboard shortcuts and quick actions for Slack.",
+      "description": "Controls and shortcuts for Slack. Requires NitroDeck pack v2.",
       "color": "#611F69",
       "icon": "gamepad",
       "platforms": [
@@ -724,14 +748,15 @@
       "author": "NitroDeck",
       "official": true,
       "items": 13,
+      "formatVersion": 2,
       "file": "packs/slack.nitrodeck-pack.json",
-      "sha256": "7640d18059222eb779c513c37ec6778f92c8d85ae4bb573ca82bc37deb209a0f"
+      "sha256": "ae6fb353bfef92bca299d224279a9d702a2cae50fff994874c49c264b71656f4"
     },
     {
       "id": "spotify",
       "name": "Spotify",
       "category": "Streaming and media",
-      "description": "Keyboard shortcuts and quick actions for Spotify.",
+      "description": "Controls and shortcuts for Spotify. Requires NitroDeck pack v2.",
       "color": "#1DB954",
       "icon": "broadcast",
       "platforms": [
@@ -744,14 +769,15 @@
       "author": "NitroDeck",
       "official": true,
       "items": 11,
+      "formatVersion": 2,
       "file": "packs/spotify.nitrodeck-pack.json",
-      "sha256": "bc1a01883db62fe8d2b71debc81257ddb481dca88211d12c0754ce51ea3961b1"
+      "sha256": "4e17549d7a5757ffad8018a76921e4b13e78ad366a2e3d30c56082006d5c4b10"
     },
     {
       "id": "steam",
       "name": "Steam",
       "category": "Gaming and chat",
-      "description": "Keyboard shortcuts and quick actions for Steam.",
+      "description": "Controls and shortcuts for Steam. Requires NitroDeck pack v2.",
       "color": "#2A475E",
       "icon": "gamepad",
       "platforms": [
@@ -763,20 +789,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 3,
+      "items": 4,
+      "formatVersion": 2,
       "file": "packs/steam.nitrodeck-pack.json",
-      "sha256": "9b51f2c187b873e93da7af6a5de9a733d38baafa75f674f35fc21eb358feaa54"
+      "sha256": "1fb4ff9cba233a506adecbf7aa33f30c0ec5ebea4222d67fafbf98561b010a74"
     },
     {
       "id": "sublime",
       "name": "Sublime Text",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for Sublime Text.",
+      "description": "Controls and shortcuts for Sublime Text. Requires NitroDeck pack v2.",
       "color": "#FF9800",
       "icon": "code",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Sublime Text",
@@ -784,15 +810,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 18,
+      "items": 17,
+      "formatVersion": 2,
       "file": "packs/sublime.nitrodeck-pack.json",
-      "sha256": "82aa03f86e47b298862d0cf806d98cfdbeff8edc26df42104190b75342e9dd75"
+      "sha256": "b4fe1f89a1dafaab6b9e1721cb9a6469bf7f9e4a0fd852eb766b7acf4738113f"
     },
     {
       "id": "taskmanager",
       "name": "Task Manager",
       "category": "Windows tools",
-      "description": "Keyboard shortcuts and quick actions for Task Manager.",
+      "description": "Controls and shortcuts for Task Manager. Requires NitroDeck pack v2.",
       "color": "#2D2D2D",
       "icon": "settings",
       "platforms": [
@@ -804,20 +831,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 4,
+      "items": 5,
+      "formatVersion": 2,
       "file": "packs/taskmanager.nitrodeck-pack.json",
-      "sha256": "73ce241d8f29a0e6c093143c3bffc0dbe9eddbc8e013a5a9a0039a5b0bdda6a7"
+      "sha256": "43dbccc0ec7fb645cd83441276b15c5e731c7b5de35dc5f130cc6660924b9116"
     },
     {
       "id": "teams",
       "name": "Microsoft Teams",
       "category": "Microsoft Office",
-      "description": "Keyboard shortcuts and quick actions for Microsoft Teams.",
+      "description": "Controls and shortcuts for Microsoft Teams. Requires NitroDeck pack v2.",
       "color": "#5B5FC7",
       "icon": "document",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Teams",
@@ -826,20 +853,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 16,
+      "items": 17,
+      "formatVersion": 2,
       "file": "packs/teams.nitrodeck-pack.json",
-      "sha256": "232ff350211ff1d89ea6cd6c8bd63d346ed8256f87426aa6239429d93cdfeecf"
+      "sha256": "ca5a219139f57b3b7949ae8e6036b87faef909cce58fe8caaa105310d202df3f"
     },
     {
       "id": "terminal",
       "name": "Windows Terminal",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for Windows Terminal.",
+      "description": "Controls and shortcuts for Windows Terminal. Requires NitroDeck pack v2.",
       "color": "#333333",
       "icon": "code",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Terminal",
@@ -850,14 +877,15 @@
       "author": "NitroDeck",
       "official": true,
       "items": 22,
+      "formatVersion": 2,
       "file": "packs/terminal.nitrodeck-pack.json",
-      "sha256": "47ecf3d9b2cc472d7250fb14f9bc65095b110707be65322d9e3b343fc88f6a19"
+      "sha256": "0f67c56aa145d078b8c7e63914d54b55dad7041c03b5f672edaf312cd8f94d7b"
     },
     {
       "id": "todoist",
       "name": "Todoist",
       "category": "Notes and documents",
-      "description": "Keyboard shortcuts and quick actions for Todoist.",
+      "description": "Controls and shortcuts for Todoist. Requires NitroDeck pack v2.",
       "color": "#E44332",
       "icon": "notes",
       "platforms": [
@@ -869,15 +897,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 5,
+      "items": 6,
+      "formatVersion": 2,
       "file": "packs/todoist.nitrodeck-pack.json",
-      "sha256": "ef41e1e2ad7de2511ada0224539640e63938d6625d7ed8141af580c1c0dbd51a"
+      "sha256": "34e6981b82dd41918e4a06129924cff1417f89303d9da7d4c7c14b30780e6320"
     },
     {
       "id": "unity",
       "name": "Unity",
       "category": "Game development",
-      "description": "Keyboard shortcuts and quick actions for Unity.",
+      "description": "Controls and shortcuts for Unity. Requires NitroDeck pack v2.",
       "color": "#222222",
       "icon": "cube",
       "platforms": [
@@ -891,15 +920,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 23,
+      "items": 24,
+      "formatVersion": 2,
       "file": "packs/unity.nitrodeck-pack.json",
-      "sha256": "3230e032d8726496ac6b20db9a3aa4fc2b49ee794cf2b136a367bd7c7f4a1438"
+      "sha256": "73c575faf7efb8dd2aaf36fa297705679251e63b2530c357c811fe5c82b1b07b"
     },
     {
       "id": "unreal",
       "name": "Unreal Engine",
       "category": "Game development",
-      "description": "Keyboard shortcuts and quick actions for Unreal Engine.",
+      "description": "Controls and shortcuts for Unreal Engine. Requires NitroDeck pack v2.",
       "color": "#0D1117",
       "icon": "cube",
       "platforms": [
@@ -914,15 +944,16 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 17,
+      "items": 18,
+      "formatVersion": 2,
       "file": "packs/unreal.nitrodeck-pack.json",
-      "sha256": "d2eaa75f622590649be270d5d698722254e83a94f50e2f2bde6b0e50b2791a36"
+      "sha256": "728f0412e6fc1afbc21e44b11736f0e98727a07e3f3cc54befa6d58b8f23d3d9"
     },
     {
       "id": "visualstudio",
       "name": "Visual Studio",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for Visual Studio.",
+      "description": "Controls and shortcuts for Visual Studio. Requires NitroDeck pack v2.",
       "color": "#5C2D91",
       "icon": "code",
       "platforms": [
@@ -936,20 +967,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 17,
+      "items": 16,
+      "formatVersion": 2,
       "file": "packs/visualstudio.nitrodeck-pack.json",
-      "sha256": "3d6f5f66c608d7aa2df51ef88a084295092fa6c7e376d20e97e83e423be69f6a"
+      "sha256": "ba5c5158bd83ea1d46ebe43894401a8b0dbc2fe6d5ebbd2ab26815798750d43b"
     },
     {
       "id": "vlc",
       "name": "VLC media player",
       "category": "Streaming and media",
-      "description": "Keyboard shortcuts and quick actions for VLC media player.",
+      "description": "Controls and shortcuts for VLC media player. Requires NitroDeck pack v2.",
       "color": "#FF8800",
       "icon": "broadcast",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "VLC media player",
@@ -959,19 +990,19 @@
       "author": "NitroDeck",
       "official": true,
       "items": 21,
+      "formatVersion": 2,
       "file": "packs/vlc.nitrodeck-pack.json",
-      "sha256": "4f2baea544ae8182bb6e7c78c797bce7256766ffd10d096ebde5f0ddecf503d2"
+      "sha256": "f5da98aaf40028aa5354eac43801259a3a3356f2901b94a7cddf80c068952cb6"
     },
     {
       "id": "vscode",
       "name": "Visual Studio Code",
       "category": "Development",
-      "description": "Keyboard shortcuts and quick actions for Visual Studio Code.",
+      "description": "Controls and shortcuts for Visual Studio Code. Requires NitroDeck pack v2.",
       "color": "#007ACC",
       "icon": "code",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Visual Studio Code",
@@ -980,19 +1011,19 @@
       "author": "NitroDeck",
       "official": true,
       "items": 30,
+      "formatVersion": 2,
       "file": "packs/vscode.nitrodeck-pack.json",
-      "sha256": "4db809c81e0101729fadfc9d581d4152b88a8e9444bfbe3d54ee4811d8af3baa"
+      "sha256": "a90776382907a8e46ab5b3bf0ae7327089d55b4af389067566be921c3f6f1130"
     },
     {
       "id": "whatsapp",
       "name": "WhatsApp",
       "category": "Gaming and chat",
-      "description": "Keyboard shortcuts and quick actions for WhatsApp.",
+      "description": "Controls and shortcuts for WhatsApp. Requires NitroDeck pack v2.",
       "color": "#25D366",
       "icon": "gamepad",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "WhatsApp"
@@ -1000,14 +1031,15 @@
       "author": "NitroDeck",
       "official": true,
       "items": 11,
+      "formatVersion": 2,
       "file": "packs/whatsapp.nitrodeck-pack.json",
-      "sha256": "14c5d44c572025a99b422bb240efd4b080ffea9dd57ba2700fc994c60f1a8d73"
+      "sha256": "df576d56634de48c2c2ac8b9aae06fa6ab583642aadabc9a34b752daf7df35a7"
     },
     {
       "id": "windowssettings",
       "name": "Windows Settings",
       "category": "Windows tools",
-      "description": "Keyboard shortcuts and quick actions for Windows Settings.",
+      "description": "Controls and shortcuts for Windows Settings. Requires NitroDeck pack v2.",
       "color": "#0F6CBD",
       "icon": "settings",
       "platforms": [
@@ -1018,20 +1050,20 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 0,
+      "items": 3,
+      "formatVersion": 2,
       "file": "packs/windowssettings.nitrodeck-pack.json",
-      "sha256": "6498d4aca2395cfa64cacd49867840c14cb3a378df981f1f22f54c4019628529"
+      "sha256": "fafc7f323308f491a87179c7dd818fb10202e862d950dffecf284a03cfb5fd70"
     },
     {
       "id": "word",
       "name": "Microsoft Word",
       "category": "Microsoft Office",
-      "description": "Keyboard shortcuts and quick actions for Microsoft Word.",
+      "description": "Controls and shortcuts for Microsoft Word. Requires NitroDeck pack v2.",
       "color": "#2B579A",
       "icon": "document",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Word",
@@ -1041,19 +1073,19 @@
       "author": "NitroDeck",
       "official": true,
       "items": 24,
+      "formatVersion": 2,
       "file": "packs/word.nitrodeck-pack.json",
-      "sha256": "d61a45cc8ae1a79d2e506475fae19d7a0f71be1a7cd1ff1ad23948aa6af3fd1b"
+      "sha256": "852bb1b228c18d0b518368afcfd3b742872bbee0dad6a8059ee435c20f7e3099"
     },
     {
       "id": "zoom",
       "name": "Zoom",
       "category": "Gaming and chat",
-      "description": "Keyboard shortcuts and quick actions for Zoom.",
+      "description": "Controls and shortcuts for Zoom. Requires NitroDeck pack v2.",
       "color": "#2D8CFF",
       "icon": "gamepad",
       "platforms": [
-        "windows",
-        "mac"
+        "windows"
       ],
       "match": [
         "Zoom",
@@ -1062,9 +1094,10 @@
       ],
       "author": "NitroDeck",
       "official": true,
-      "items": 11,
+      "items": 12,
+      "formatVersion": 2,
       "file": "packs/zoom.nitrodeck-pack.json",
-      "sha256": "e10b80a92c43067b0c5c99511a8cff565b72a506879016bff0f46a062d43f0d0"
+      "sha256": "82edca05abe45d6bd8d6f38c9398de6465d65eb8ce292dfd826b1c6fbd26c471"
     }
   ]
 }

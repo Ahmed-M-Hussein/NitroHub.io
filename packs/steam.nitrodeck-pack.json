@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Steam",
   "items": [
     {
       "type": "app",
       "label": "Steam",
-      "appName": "Steam"
+      "appName": "Steam",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "shift"
         ],
         "key": "tab"
-      }
+      },
+      "icon": "game"
     },
     {
       "type": "shortcut",
@@ -24,6 +26,20 @@
       "keys": {
         "mods": [],
         "key": "f12"
+      },
+      "icon": "camera"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
       }
     }
   ]

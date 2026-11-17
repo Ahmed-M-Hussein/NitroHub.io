@@ -4,7 +4,7 @@ name: Rebuild catalog
 on:
   push:
     branches: [main]
-    paths: ['packs/**', 'tools/build-catalog.mjs']
+    paths: ['packs/**', 'tools/build-catalog.mjs', 'pack-schema.js']
 
 permissions:
   contents: write

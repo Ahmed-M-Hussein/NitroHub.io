@@ -1,7 +1,7 @@
 {
   "name": "Windows Settings",
   "category": "Windows tools",
-  "description": "Keyboard shortcuts and quick actions for Windows Settings.",
+  "description": "Controls and shortcuts for Windows Settings. Requires NitroDeck pack v2.",
   "color": "#0F6CBD",
   "icon": "settings",
   "platforms": [

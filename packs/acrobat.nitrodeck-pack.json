@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Adobe Acrobat",
   "items": [
     {
       "type": "app",
       "label": "Acrobat",
-      "appName": "Adobe Acrobat"
+      "appName": "Adobe Acrobat",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "o"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -36,7 +39,8 @@
           "primary"
         ],
         "key": "p"
-      }
+      },
+      "icon": "print"
     },
     {
       "type": "shortcut",
@@ -46,7 +50,8 @@
           "primary"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -57,7 +62,8 @@
           "shift"
         ],
         "key": "n"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -67,7 +73,8 @@
           "primary"
         ],
         "key": "0"
-      }
+      },
+      "icon": "fit"
     },
     {
       "type": "shortcut",
@@ -77,7 +84,8 @@
           "primary"
         ],
         "key": "1"
-      }
+      },
+      "icon": "zoom"
     },
     {
       "type": "shortcut",
@@ -87,7 +95,8 @@
           "primary"
         ],
         "key": "2"
-      }
+      },
+      "icon": "fit"
     },
     {
       "type": "shortcut",
@@ -98,7 +107,8 @@
           "shift"
         ],
         "key": "equal"
-      }
+      },
+      "icon": "rotate"
     },
     {
       "type": "shortcut",
@@ -109,7 +119,8 @@
           "shift"
         ],
         "key": "minus"
-      }
+      },
+      "icon": "rotate"
     },
     {
       "type": "shortcut",
@@ -119,22 +130,35 @@
           "primary"
         ],
         "key": "l"
-      }
+      },
+      "icon": "fullscreen"
     },
     {
-      "type": "shortcut",
-      "label": "Previous page",
-      "keys": {
-        "mods": [],
-        "key": "pageup"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next page",
-      "keys": {
-        "mods": [],
-        "key": "pagedown"
+      "type": "control",
+      "label": "Page navigation",
+      "icon": "pages",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "pagedown"
+            },
+            "icon": "next"
+          }
+        }
       }
     }
   ]

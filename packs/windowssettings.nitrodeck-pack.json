@@ -1,6 +1,65 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Windows Settings",
-  "items": []
+  "items": [
+    {
+      "type": "slider",
+      "label": "System output volume",
+      "icon": "volume",
+      "systemAction": "volume",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "defaultValue": 50,
+        "fineStep": 1,
+        "presets": [
+          {
+            "label": "Quiet",
+            "value": 25
+          },
+          {
+            "label": "Work",
+            "value": 60
+          }
+        ]
+      }
+    },
+    {
+      "type": "slider",
+      "label": "Display brightness",
+      "icon": "brightness",
+      "systemAction": "brightness",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "defaultValue": 50,
+        "fineStep": 1
+      }
+    },
+    {
+      "type": "control",
+      "label": "System volume steps",
+      "icon": "volume",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "systemAction": "volume-down",
+            "icon": "volume-down"
+          },
+          "forward": {
+            "systemAction": "volume-up",
+            "icon": "volume-up"
+          }
+        }
+      }
+    }
+  ]
 }

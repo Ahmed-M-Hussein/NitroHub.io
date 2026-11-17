@@ -1,7 +1,7 @@
 {
   "name": "Task Manager",
   "category": "Windows tools",
-  "description": "Keyboard shortcuts and quick actions for Task Manager.",
+  "description": "Controls and shortcuts for Task Manager. Requires NitroDeck pack v2.",
   "color": "#2D2D2D",
   "icon": "settings",
   "platforms": [

@@ -1,7 +1,7 @@
 {
   "name": "Obsidian",
   "category": "Notes and documents",
-  "description": "Keyboard shortcuts and quick actions for Obsidian.",
+  "description": "Controls and shortcuts for Obsidian. Requires NitroDeck pack v2.",
   "color": "#6C31E3",
   "icon": "notes",
   "platforms": [

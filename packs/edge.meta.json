@@ -1,12 +1,11 @@
 {
   "name": "Microsoft Edge",
   "category": "Browsers",
-  "description": "Keyboard shortcuts and quick actions for Microsoft Edge.",
+  "description": "Controls and shortcuts for Microsoft Edge. Requires NitroDeck pack v2.",
   "color": "#0C7FB8",
   "icon": "globe",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Microsoft Edge",

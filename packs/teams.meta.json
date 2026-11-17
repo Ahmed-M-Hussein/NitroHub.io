@@ -1,12 +1,11 @@
 {
   "name": "Microsoft Teams",
   "category": "Microsoft Office",
-  "description": "Keyboard shortcuts and quick actions for Microsoft Teams.",
+  "description": "Controls and shortcuts for Microsoft Teams. Requires NitroDeck pack v2.",
   "color": "#5B5FC7",
   "icon": "document",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Teams",

@@ -1,12 +1,11 @@
 {
   "name": "Microsoft Outlook",
   "category": "Microsoft Office",
-  "description": "Keyboard shortcuts and quick actions for Microsoft Outlook.",
+  "description": "Controls and shortcuts for Microsoft Outlook. Requires NitroDeck pack v2.",
   "color": "#0F6CBD",
   "icon": "document",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Outlook",

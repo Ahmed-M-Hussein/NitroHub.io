@@ -1,12 +1,11 @@
 {
   "name": "Microsoft Excel",
   "category": "Microsoft Office",
-  "description": "Keyboard shortcuts and quick actions for Microsoft Excel.",
+  "description": "Controls and shortcuts for Microsoft Excel. Requires NitroDeck pack v2.",
   "color": "#217346",
   "icon": "document",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Excel",

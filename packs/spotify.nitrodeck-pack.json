@@ -1,27 +1,31 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Spotify",
   "items": [
     {
       "type": "app",
       "label": "Spotify",
-      "appName": "Spotify"
+      "appName": "Spotify",
+      "icon": "launch"
     },
     {
       "type": "system",
-      "label": "Play / Pause",
-      "systemAction": "play-pause"
+      "label": "System Play / Pause",
+      "systemAction": "play-pause",
+      "icon": "play-pause"
     },
     {
       "type": "system",
-      "label": "Next",
-      "systemAction": "next-track"
+      "label": "System Next",
+      "systemAction": "next-track",
+      "icon": "next"
     },
     {
       "type": "system",
-      "label": "Previous",
-      "systemAction": "previous-track"
+      "label": "System Previous",
+      "systemAction": "previous-track",
+      "icon": "previous"
     },
     {
       "type": "shortcut",
@@ -31,6 +35,13 @@
           "primary"
         ],
         "key": "s"
+      },
+      "icon": "shuffle",
+      "macKeys": {
+        "key": "s",
+        "mods": [
+          "alt"
+        ]
       }
     },
     {
@@ -41,6 +52,13 @@
           "primary"
         ],
         "key": "r"
+      },
+      "icon": "repeat",
+      "macKeys": {
+        "key": "r",
+        "mods": [
+          "alt"
+        ]
       }
     },
     {
@@ -52,7 +70,8 @@
           "shift"
         ],
         "key": "b"
-      }
+      },
+      "icon": "star"
     },
     {
       "type": "shortcut",
@@ -62,31 +81,74 @@
           "primary"
         ],
         "key": "l"
+      },
+      "icon": "search",
+      "macKeys": {
+        "key": "l",
+        "mods": [
+          "primary",
+          "shift"
+        ]
       }
     },
     {
       "type": "system",
-      "label": "Mute",
-      "systemAction": "mute"
+      "label": "System Mute",
+      "systemAction": "mute",
+      "icon": "mute"
     },
     {
-      "type": "shortcut",
-      "label": "Spotify volume down",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "down"
+      "type": "control",
+      "label": "Spotify volume",
+      "icon": "volume",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "down"
+            },
+            "icon": "volume-down"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "up"
+            },
+            "icon": "volume-up"
+          }
+        }
       }
     },
     {
-      "type": "shortcut",
-      "label": "Spotify volume up",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "up"
+      "type": "control",
+      "label": "System track navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "systemAction": "previous-track",
+            "icon": "previous"
+          },
+          "forward": {
+            "systemAction": "next-track",
+            "icon": "next"
+          }
+        }
       }
     }
   ]

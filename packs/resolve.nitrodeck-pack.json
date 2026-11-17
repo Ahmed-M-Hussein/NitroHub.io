@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "DaVinci Resolve",
   "items": [
     {
       "type": "app",
       "label": "DaVinci Resolve",
-      "appName": "DaVinci Resolve"
+      "appName": "DaVinci Resolve",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -14,7 +15,8 @@
       "keys": {
         "mods": [],
         "key": "space"
-      }
+      },
+      "icon": "play-pause"
     },
     {
       "type": "group",
@@ -26,7 +28,8 @@
           "keys": {
             "mods": [],
             "key": "j"
-          }
+          },
+          "icon": "play"
         },
         {
           "type": "shortcut",
@@ -34,7 +37,8 @@
           "keys": {
             "mods": [],
             "key": "k"
-          }
+          },
+          "icon": "stop"
         },
         {
           "type": "shortcut",
@@ -42,9 +46,11 @@
           "keys": {
             "mods": [],
             "key": "l"
-          }
+          },
+          "icon": "play"
         }
-      ]
+      ],
+      "icon": "play"
     },
     {
       "type": "group",
@@ -58,7 +64,8 @@
               "shift"
             ],
             "key": "2"
-          }
+          },
+          "icon": "play"
         },
         {
           "type": "shortcut",
@@ -68,7 +75,8 @@
               "shift"
             ],
             "key": "3"
-          }
+          },
+          "icon": "cut"
         },
         {
           "type": "shortcut",
@@ -78,7 +86,8 @@
               "shift"
             ],
             "key": "4"
-          }
+          },
+          "icon": "cut"
         },
         {
           "type": "shortcut",
@@ -88,7 +97,8 @@
               "shift"
             ],
             "key": "5"
-          }
+          },
+          "icon": "layers"
         },
         {
           "type": "shortcut",
@@ -98,7 +108,8 @@
               "shift"
             ],
             "key": "6"
-          }
+          },
+          "icon": "palette"
         },
         {
           "type": "shortcut",
@@ -108,7 +119,8 @@
               "shift"
             ],
             "key": "7"
-          }
+          },
+          "icon": "volume"
         },
         {
           "type": "shortcut",
@@ -118,9 +130,11 @@
               "shift"
             ],
             "key": "8"
-          }
+          },
+          "icon": "export"
         }
-      ]
+      ],
+      "icon": "pages"
     },
     {
       "type": "shortcut",
@@ -128,7 +142,8 @@
       "keys": {
         "mods": [],
         "key": "b"
-      }
+      },
+      "icon": "cut"
     },
     {
       "type": "shortcut",
@@ -136,7 +151,8 @@
       "keys": {
         "mods": [],
         "key": "a"
-      }
+      },
+      "icon": "selection"
     },
     {
       "type": "shortcut",
@@ -144,7 +160,8 @@
       "keys": {
         "mods": [],
         "key": "t"
-      }
+      },
+      "icon": "crop"
     },
     {
       "type": "shortcut",
@@ -154,7 +171,8 @@
           "primary"
         ],
         "key": "b"
-      }
+      },
+      "icon": "split"
     },
     {
       "type": "shortcut",
@@ -162,7 +180,8 @@
       "keys": {
         "mods": [],
         "key": "n"
-      }
+      },
+      "icon": "magnet"
     },
     {
       "type": "shortcut",
@@ -170,7 +189,8 @@
       "keys": {
         "mods": [],
         "key": "i"
-      }
+      },
+      "icon": "pin"
     },
     {
       "type": "shortcut",
@@ -178,7 +198,8 @@
       "keys": {
         "mods": [],
         "key": "o"
-      }
+      },
+      "icon": "pin"
     },
     {
       "type": "shortcut",
@@ -186,7 +207,8 @@
       "keys": {
         "mods": [],
         "key": "m"
-      }
+      },
+      "icon": "pin"
     },
     {
       "type": "shortcut",
@@ -196,7 +218,8 @@
           "shift"
         ],
         "key": "z"
-      }
+      },
+      "icon": "fit"
     },
     {
       "type": "shortcut",
@@ -206,7 +229,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -216,7 +240,8 @@
           "primary"
         ],
         "key": "z"
-      }
+      },
+      "icon": "undo"
     },
     {
       "type": "shortcut",
@@ -227,6 +252,33 @@
           "shift"
         ],
         "key": "z"
+      },
+      "icon": "redo"
+    },
+    {
+      "type": "control",
+      "label": "Jog timeline (relative frames)",
+      "icon": "scrub",
+      "controlKind": "scrub",
+      "controlSettings": {
+        "sensitivity": 1,
+        "fineStep": 1,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "key": "left",
+              "mods": []
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "key": "right",
+              "mods": []
+            },
+            "icon": "next"
+          }
+        }
       }
     }
   ]

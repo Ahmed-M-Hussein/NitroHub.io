@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "File Explorer",
   "items": [
     {
       "type": "app",
       "label": "File Explorer",
-      "appName": "File Explorer"
+      "appName": "File Explorer",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "n"
-      }
+      },
+      "icon": "new-file"
     },
     {
       "type": "shortcut",
@@ -27,7 +29,8 @@
           "shift"
         ],
         "key": "n"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "primary"
         ],
         "key": "e"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -47,7 +51,8 @@
           "alt"
         ],
         "key": "d"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -55,7 +60,8 @@
       "keys": {
         "mods": [],
         "key": "f2"
-      }
+      },
+      "icon": "code"
     },
     {
       "type": "shortcut",
@@ -65,7 +71,8 @@
           "alt"
         ],
         "key": "enter"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -73,7 +80,8 @@
       "keys": {
         "mods": [],
         "key": "f5"
-      }
+      },
+      "icon": "refresh"
     },
     {
       "type": "shortcut",
@@ -83,7 +91,8 @@
           "alt"
         ],
         "key": "p"
-      }
+      },
+      "icon": "comment"
     },
     {
       "type": "shortcut",
@@ -94,7 +103,8 @@
           "shift"
         ],
         "key": "p"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -104,7 +114,8 @@
           "primary"
         ],
         "key": "a"
-      }
+      },
+      "icon": "selection"
     },
     {
       "type": "shortcut",
@@ -114,26 +125,39 @@
           "alt"
         ],
         "key": "up"
-      }
+      },
+      "icon": "page-previous"
     },
     {
-      "type": "shortcut",
-      "label": "Back",
-      "keys": {
-        "mods": [
-          "alt"
-        ],
-        "key": "left"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Forward",
-      "keys": {
-        "mods": [
-          "alt"
-        ],
-        "key": "right"
+      "type": "control",
+      "label": "Folder history",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "alt"
+              ],
+              "key": "left"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "alt"
+              ],
+              "key": "right"
+            },
+            "icon": "next"
+          }
+        }
       }
     }
   ]

@@ -1,12 +1,11 @@
 {
   "name": "Sublime Text",
   "category": "Development",
-  "description": "Keyboard shortcuts and quick actions for Sublime Text.",
+  "description": "Controls and shortcuts for Sublime Text. Requires NitroDeck pack v2.",
   "color": "#FF9800",
   "icon": "code",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Sublime Text",

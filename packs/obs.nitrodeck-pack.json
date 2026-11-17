@@ -1,37 +1,55 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "OBS Studio",
   "items": [
     {
       "type": "app",
       "label": "OBS",
-      "appName": "OBS Studio"
+      "appName": "OBS Studio",
+      "icon": "launch"
     },
     {
       "type": "obs",
       "label": "Stream and record",
-      "obsPanel": "outputs"
+      "obsPanel": "outputs",
+      "icon": "record"
     },
     {
       "type": "obs",
       "label": "Scenes",
-      "obsPanel": "scenes"
+      "obsPanel": "scenes",
+      "icon": "camera"
     },
     {
       "type": "obs",
       "label": "Audio mixer",
-      "obsPanel": "audio"
+      "obsPanel": "audio",
+      "icon": "volume"
     },
     {
       "type": "obs",
       "label": "Sources",
-      "obsPanel": "sources"
+      "obsPanel": "sources",
+      "icon": "layers"
     },
     {
       "type": "obs",
       "label": "Health",
-      "obsPanel": "status"
+      "obsPanel": "status",
+      "icon": "cpu"
+    },
+    {
+      "type": "control",
+      "label": "Host CPU",
+      "icon": "cpu",
+      "controlKind": "meter",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "meterSource": "cpu"
+      }
     }
   ]
 }

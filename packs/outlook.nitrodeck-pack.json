@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Microsoft Outlook",
   "items": [
     {
       "type": "app",
       "label": "Outlook",
-      "appName": "Outlook"
+      "appName": "Outlook",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "m"
-      }
+      },
+      "icon": "mail"
     },
     {
       "type": "shortcut",
@@ -27,7 +29,8 @@
           "primary"
         ],
         "key": "enter"
-      }
+      },
+      "icon": "send"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "primary"
         ],
         "key": "r"
-      }
+      },
+      "icon": "reply"
     },
     {
       "type": "shortcut",
@@ -48,7 +52,8 @@
           "shift"
         ],
         "key": "r"
-      }
+      },
+      "icon": "reply"
     },
     {
       "type": "shortcut",
@@ -58,7 +63,8 @@
           "primary"
         ],
         "key": "f"
-      }
+      },
+      "icon": "forward"
     },
     {
       "type": "shortcut",
@@ -68,7 +74,8 @@
           "primary"
         ],
         "key": "e"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -76,7 +83,8 @@
       "keys": {
         "mods": [],
         "key": "f9"
-      }
+      },
+      "icon": "refresh"
     },
     {
       "type": "shortcut",
@@ -86,7 +94,8 @@
           "primary"
         ],
         "key": "q"
-      }
+      },
+      "icon": "mail"
     },
     {
       "type": "shortcut",
@@ -96,7 +105,8 @@
           "primary"
         ],
         "key": "u"
-      }
+      },
+      "icon": "mail"
     },
     {
       "type": "shortcut",
@@ -107,7 +117,8 @@
           "shift"
         ],
         "key": "q"
-      }
+      },
+      "icon": "meeting"
     },
     {
       "type": "group",
@@ -121,7 +132,8 @@
               "primary"
             ],
             "key": "1"
-          }
+          },
+          "icon": "mail"
         },
         {
           "type": "shortcut",
@@ -131,7 +143,8 @@
               "primary"
             ],
             "key": "2"
-          }
+          },
+          "icon": "meeting"
         },
         {
           "type": "shortcut",
@@ -141,7 +154,8 @@
               "primary"
             ],
             "key": "3"
-          }
+          },
+          "icon": "chat"
         },
         {
           "type": "shortcut",
@@ -151,9 +165,24 @@
               "primary"
             ],
             "key": "4"
-          }
+          },
+          "icon": "check"
         }
-      ]
+      ],
+      "icon": "navigation"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
     }
   ]
 }

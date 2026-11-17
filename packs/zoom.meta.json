@@ -1,12 +1,11 @@
 {
   "name": "Zoom",
   "category": "Gaming and chat",
-  "description": "Keyboard shortcuts and quick actions for Zoom.",
+  "description": "Controls and shortcuts for Zoom. Requires NitroDeck pack v2.",
   "color": "#2D8CFF",
   "icon": "gamepad",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Zoom",

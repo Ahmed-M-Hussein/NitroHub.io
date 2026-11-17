@@ -1,7 +1,7 @@
 {
   "name": "Postman",
   "category": "Development",
-  "description": "Keyboard shortcuts and quick actions for Postman.",
+  "description": "Controls and shortcuts for Postman. Requires NitroDeck pack v2.",
   "color": "#FF6C37",
   "icon": "code",
   "platforms": [

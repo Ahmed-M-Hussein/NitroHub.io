@@ -1,7 +1,7 @@
 {
   "name": "Slack",
   "category": "Gaming and chat",
-  "description": "Keyboard shortcuts and quick actions for Slack.",
+  "description": "Controls and shortcuts for Slack. Requires NitroDeck pack v2.",
   "color": "#611F69",
   "icon": "gamepad",
   "platforms": [

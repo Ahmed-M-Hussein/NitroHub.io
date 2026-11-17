@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Microsoft Excel",
   "items": [
     {
       "type": "app",
       "label": "Excel",
-      "appName": "Excel"
+      "appName": "Excel",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -26,7 +28,8 @@
           "primary"
         ],
         "key": "z"
-      }
+      },
+      "icon": "undo"
     },
     {
       "type": "shortcut",
@@ -36,7 +39,8 @@
           "primary"
         ],
         "key": "y"
-      }
+      },
+      "icon": "redo"
     },
     {
       "type": "shortcut",
@@ -46,7 +50,8 @@
           "alt"
         ],
         "key": "equal"
-      }
+      },
+      "icon": "formula"
     },
     {
       "type": "shortcut",
@@ -57,7 +62,8 @@
           "shift"
         ],
         "key": "l"
-      }
+      },
+      "icon": "filter"
     },
     {
       "type": "shortcut",
@@ -65,7 +71,8 @@
       "keys": {
         "mods": [],
         "key": "f2"
-      }
+      },
+      "icon": "table"
     },
     {
       "type": "shortcut",
@@ -73,7 +80,8 @@
       "keys": {
         "mods": [],
         "key": "f4"
-      }
+      },
+      "icon": "link"
     },
     {
       "type": "shortcut",
@@ -83,7 +91,8 @@
           "primary"
         ],
         "key": "d"
-      }
+      },
+      "icon": "table"
     },
     {
       "type": "group",
@@ -97,7 +106,8 @@
               "primary"
             ],
             "key": "1"
-          }
+          },
+          "icon": "format"
         },
         {
           "type": "shortcut",
@@ -108,7 +118,8 @@
               "shift"
             ],
             "key": "4"
-          }
+          },
+          "icon": "formula"
         },
         {
           "type": "shortcut",
@@ -119,7 +130,8 @@
               "shift"
             ],
             "key": "5"
-          }
+          },
+          "icon": "formula"
         },
         {
           "type": "shortcut",
@@ -129,9 +141,11 @@
               "primary"
             ],
             "key": "b"
-          }
+          },
+          "icon": "bold"
         }
-      ]
+      ],
+      "icon": "format"
     },
     {
       "type": "group",
@@ -146,7 +160,8 @@
               "shift"
             ],
             "key": "equal"
-          }
+          },
+          "icon": "table"
         },
         {
           "type": "shortcut",
@@ -156,7 +171,8 @@
               "primary"
             ],
             "key": "minus"
-          }
+          },
+          "icon": "delete"
         },
         {
           "type": "shortcut",
@@ -166,7 +182,8 @@
               "primary"
             ],
             "key": "space"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -176,7 +193,8 @@
               "shift"
             ],
             "key": "space"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -186,28 +204,42 @@
               "shift"
             ],
             "key": "f11"
+          },
+          "icon": "table"
+        }
+      ],
+      "icon": "table"
+    },
+    {
+      "type": "control",
+      "label": "Sheet navigation",
+      "icon": "table",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "pagedown"
+            },
+            "icon": "next"
           }
         }
-      ]
-    },
-    {
-      "type": "shortcut",
-      "label": "Previous sheet",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "pageup"
-      }
-    },
-    {
-      "type": "shortcut",
-      "label": "Next sheet",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "pagedown"
       }
     }
   ]

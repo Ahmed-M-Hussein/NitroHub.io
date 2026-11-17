@@ -1,7 +1,7 @@
 {
   "name": "OBS Studio",
   "category": "Streaming and media",
-  "description": "Keyboard shortcuts and quick actions for OBS Studio.",
+  "description": "Controls and shortcuts for OBS Studio. Requires NitroDeck pack v2.",
   "color": "#3A3A3A",
   "icon": "broadcast",
   "platforms": [

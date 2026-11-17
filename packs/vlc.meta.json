@@ -1,12 +1,11 @@
 {
   "name": "VLC media player",
   "category": "Streaming and media",
-  "description": "Keyboard shortcuts and quick actions for VLC media player.",
+  "description": "Controls and shortcuts for VLC media player. Requires NitroDeck pack v2.",
   "color": "#FF8800",
   "icon": "broadcast",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "VLC media player",

@@ -1,7 +1,7 @@
 {
   "name": "Google Chrome",
   "category": "Browsers",
-  "description": "Keyboard shortcuts and quick actions for Google Chrome.",
+  "description": "Controls and shortcuts for Google Chrome. Requires NitroDeck pack v2.",
   "color": "#1A73E8",
   "icon": "globe",
   "platforms": [

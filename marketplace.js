@@ -58,14 +58,39 @@
     }));
   }
 
+  function studioPreview(item, host) {
+    const options=item.controlSettings??{},kind=item.type==='slider'?'slider':item.controlKind;
+    const card=el('div','mp-studio'+(options.orientation==='vertical'?' vertical':''));
+    const output=el('output','','Preview only · no device');output.setAttribute('aria-live','polite');
+    const buttons=el('div','mp-buttons');
+    const button=(name,fn)=>{const b=el('button','gen-small',name);b.type='button';b.addEventListener('click',fn);buttons.append(b);return b;};
+    if(kind==='slider'){
+      const range=el('input');range.type='range';range.min=0;range.max=100;range.value=options.defaultValue??50;range.setAttribute('aria-label',item.label);
+      range.addEventListener('input',()=>output.textContent=range.value+'% · preview');card.append(range);output.textContent=range.value+'% · preview';
+    }else if(kind==='rocker'){
+      let ticks=0;for(const[name,delta]of[['forward',1],['backward',-1]]){const binding=options.bindings?.[name];button(window.NitroDeckPack.icons[binding?.icon]??(delta>0?'+':'−'),()=>{ticks+=delta;output.textContent=ticks+' relative steps · preview';});}
+    }else if(kind==='state'){
+      for(const choice of item.choices??[])button(choice.label,()=>{output.textContent=choice.label+' requested · preview';});
+    }else if(kind==='momentary'){
+      const b=button('Hold',()=>{});const stop=()=>{b.setAttribute('aria-pressed','false');output.textContent='Released · preview';};b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);b.setAttribute('aria-pressed','true');output.textContent='Active · preview';});b.addEventListener('pointerup',stop);b.addEventListener('pointercancel',stop);b.addEventListener('lostpointercapture',stop);b.addEventListener('blur',stop);b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();output.textContent='Active · preview';}});b.addEventListener('keyup',stop);
+    }else if(kind==='meter'){
+      output.textContent='— · live device required';const meter=el('meter');meter.min=0;meter.max=100;meter.value=0;meter.setAttribute('aria-label',item.label+' unavailable in preview');card.append(meter);
+    }else if(kind==='joystick'){
+      for(const [name,label]of[['xBackward','←'],['yForward','↑'],['yBackward','↓'],['xForward','→']])button(label,()=>{output.textContent=name+' · preview; no target action';});
+    }else{
+      let steps=0;button('−',()=>output.textContent=(--steps)+' relative steps · preview');button('+',()=>output.textContent=(++steps)+' relative steps · preview');
+    }
+    card.append(buttons,output);host.append(card);
+  }
   function tiles(items, color, host) {
-    for (const [i, item] of items.entries()) {
-      const t = el("div", "mp-tile" + (item.type === "group" ? " group" : ""));
-      t.style.background = tint(color, i);
-      t.append(el("span", "", item.label));
-      const sub = item.type === "shortcut" ? keyText(item.keys) : item.type === "app" ? "launch" : item.type === "group" ? `${item.items.length} inside` : item.type;
-      t.append(el("b", "", sub));
-      host.append(t);
+    for(const [i,item]of items.entries()){
+      const tile=el('div','mp-tile'+(item.type==='group'?' group':''));tile.style.background=tint(color,i);
+      const icon=el('span','mp-control-icon',window.NitroDeckPack.icons[item.icon]??'');icon.setAttribute('aria-hidden','true');tile.append(icon,el('span','',item.label));
+      if(item.type==='group'){
+        const details=el('details'),summary=el('summary','',item.items.length+' controls');details.append(summary);const nested=el('div','mp-tiles');tiles(item.items,color,nested);details.append(nested);tile.append(details);
+      }else if(item.type==='control'||item.type==='slider')studioPreview(item,tile);
+      else tile.append(el('b','',item.type==='shortcut'?keyText(item.keys):item.type==='app'?'Launch application':item.type));
+      host.append(tile);
     }
   }
 
@@ -84,12 +109,13 @@
     const dl = $("#dDownload");
     dl.href = pack.file;
     dl.download = `${pack.id}.nitrodeck-pack.json`;
-    $("#dNote").textContent = "Install opens the NitroDeck app on this computer and asks you to confirm before anything is created. Needs a NitroDeck version with pack install links. Otherwise download the file and use Import pack in the app.";
+    $("#dNote").textContent = "Install opens the NitroDeck app on this computer and asks you to confirm before anything is created. Version 2 packs require an updated NitroDeck agent. Otherwise download the file and use Import pack in the app.";
     if (!d.open) d.showModal();
     try {
       const res = await fetch(pack.file);
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
+      window.NitroDeckPack.validate(data);
       host.replaceChildren();
       tiles(data.items, pack.color, host);
     } catch (_) {

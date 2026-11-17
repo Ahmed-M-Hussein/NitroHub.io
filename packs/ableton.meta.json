@@ -1,7 +1,7 @@
 {
   "name": "Ableton Live",
   "category": "Creative",
-  "description": "Keyboard shortcuts and quick actions for Ableton Live.",
+  "description": "Controls and shortcuts for Ableton Live. Requires NitroDeck pack v2.",
   "color": "#1F1F1F",
   "icon": "palette",
   "platforms": [

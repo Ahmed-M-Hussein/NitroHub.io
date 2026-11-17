@@ -1,7 +1,7 @@
 {
   "name": "File Explorer",
   "category": "Windows tools",
-  "description": "Keyboard shortcuts and quick actions for File Explorer.",
+  "description": "Controls and shortcuts for File Explorer. Requires NitroDeck pack v2.",
   "color": "#E2A92A",
   "icon": "settings",
   "platforms": [

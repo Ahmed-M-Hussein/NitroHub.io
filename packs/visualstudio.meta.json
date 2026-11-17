@@ -1,7 +1,7 @@
 {
   "name": "Visual Studio",
   "category": "Development",
-  "description": "Keyboard shortcuts and quick actions for Visual Studio.",
+  "description": "Controls and shortcuts for Visual Studio. Requires NitroDeck pack v2.",
   "color": "#5C2D91",
   "icon": "code",
   "platforms": [

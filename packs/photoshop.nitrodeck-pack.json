@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Adobe Photoshop",
   "items": [
     {
       "type": "app",
       "label": "Photoshop",
-      "appName": "Adobe Photoshop"
+      "appName": "Adobe Photoshop",
+      "icon": "launch"
     },
     {
       "type": "group",
@@ -18,7 +19,8 @@
           "keys": {
             "mods": [],
             "key": "v"
-          }
+          },
+          "icon": "move"
         },
         {
           "type": "shortcut",
@@ -26,7 +28,8 @@
           "keys": {
             "mods": [],
             "key": "b"
-          }
+          },
+          "icon": "brush"
         },
         {
           "type": "shortcut",
@@ -34,7 +37,8 @@
           "keys": {
             "mods": [],
             "key": "e"
-          }
+          },
+          "icon": "brush"
         },
         {
           "type": "shortcut",
@@ -42,7 +46,8 @@
           "keys": {
             "mods": [],
             "key": "l"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -50,7 +55,8 @@
           "keys": {
             "mods": [],
             "key": "c"
-          }
+          },
+          "icon": "crop"
         },
         {
           "type": "shortcut",
@@ -58,7 +64,8 @@
           "keys": {
             "mods": [],
             "key": "i"
-          }
+          },
+          "icon": "layers"
         },
         {
           "type": "shortcut",
@@ -66,7 +73,8 @@
           "keys": {
             "mods": [],
             "key": "x"
-          }
+          },
+          "icon": "palette"
         },
         {
           "type": "shortcut",
@@ -74,9 +82,11 @@
           "keys": {
             "mods": [],
             "key": "d"
-          }
+          },
+          "icon": "palette"
         }
-      ]
+      ],
+      "icon": "brush"
     },
     {
       "type": "shortcut",
@@ -86,18 +96,20 @@
           "primary"
         ],
         "key": "z"
-      }
+      },
+      "icon": "undo"
     },
     {
       "type": "shortcut",
-      "label": "Step backward",
+      "label": "Legacy undo mode",
       "keys": {
         "mods": [
           "primary",
           "alt"
         ],
         "key": "z"
-      }
+      },
+      "icon": "undo"
     },
     {
       "type": "shortcut",
@@ -108,7 +120,8 @@
           "shift"
         ],
         "key": "z"
-      }
+      },
+      "icon": "redo"
     },
     {
       "type": "shortcut",
@@ -118,7 +131,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -130,7 +144,8 @@
           "shift"
         ],
         "key": "s"
-      }
+      },
+      "icon": "export"
     },
     {
       "type": "shortcut",
@@ -141,7 +156,8 @@
           "shift"
         ],
         "key": "n"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -151,7 +167,8 @@
           "primary"
         ],
         "key": "j"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -161,7 +178,8 @@
           "primary"
         ],
         "key": "e"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -171,7 +189,8 @@
           "primary"
         ],
         "key": "g"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -181,7 +200,8 @@
           "primary"
         ],
         "key": "t"
-      }
+      },
+      "icon": "transform"
     },
     {
       "type": "group",
@@ -195,7 +215,8 @@
               "primary"
             ],
             "key": "a"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -205,7 +226,8 @@
               "primary"
             ],
             "key": "d"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -216,7 +238,8 @@
               "shift"
             ],
             "key": "i"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -226,7 +249,8 @@
               "primary"
             ],
             "key": "0"
-          }
+          },
+          "icon": "fit"
         },
         {
           "type": "shortcut",
@@ -237,9 +261,87 @@
               "alt"
             ],
             "key": "0"
+          },
+          "icon": "zoom"
+        }
+      ],
+      "icon": "selection"
+    },
+    {
+      "type": "control",
+      "label": "Canvas tool selector",
+      "icon": "state",
+      "controlKind": "state",
+      "choices": [
+        {
+          "label": "Move",
+          "value": "move"
+        },
+        {
+          "label": "Brush",
+          "value": "brush"
+        },
+        {
+          "label": "Eraser",
+          "value": "eraser"
+        }
+      ],
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "move": {
+            "keys": {
+              "key": "v",
+              "mods": []
+            },
+            "icon": "move"
+          },
+          "brush": {
+            "keys": {
+              "key": "b",
+              "mods": []
+            },
+            "icon": "brush"
+          },
+          "eraser": {
+            "keys": {
+              "key": "e",
+              "mods": []
+            },
+            "icon": "delete"
           }
         }
-      ]
+      }
+    },
+    {
+      "type": "control",
+      "label": "Brush size",
+      "icon": "brush",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "key": "bracketleft",
+              "mods": []
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "key": "bracketright",
+              "mods": []
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
     }
   ]
 }

@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Figma",
   "items": [
     {
       "type": "app",
       "label": "Figma",
-      "appName": "Figma"
+      "appName": "Figma",
+      "icon": "launch"
     },
     {
       "type": "group",
@@ -18,7 +19,8 @@
           "keys": {
             "mods": [],
             "key": "v"
-          }
+          },
+          "icon": "move"
         },
         {
           "type": "shortcut",
@@ -26,7 +28,8 @@
           "keys": {
             "mods": [],
             "key": "f"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -34,7 +37,8 @@
           "keys": {
             "mods": [],
             "key": "r"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -42,7 +46,8 @@
           "keys": {
             "mods": [],
             "key": "o"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -50,7 +55,8 @@
           "keys": {
             "mods": [],
             "key": "l"
-          }
+          },
+          "icon": "ruler"
         },
         {
           "type": "shortcut",
@@ -58,7 +64,8 @@
           "keys": {
             "mods": [],
             "key": "p"
-          }
+          },
+          "icon": "brush"
         },
         {
           "type": "shortcut",
@@ -66,7 +73,8 @@
           "keys": {
             "mods": [],
             "key": "t"
-          }
+          },
+          "icon": "text"
         },
         {
           "type": "shortcut",
@@ -74,7 +82,8 @@
           "keys": {
             "mods": [],
             "key": "h"
-          }
+          },
+          "icon": "hand"
         },
         {
           "type": "shortcut",
@@ -82,9 +91,11 @@
           "keys": {
             "mods": [],
             "key": "c"
-          }
+          },
+          "icon": "comment"
         }
-      ]
+      ],
+      "icon": "brush"
     },
     {
       "type": "shortcut",
@@ -94,7 +105,8 @@
           "primary"
         ],
         "key": "z"
-      }
+      },
+      "icon": "undo"
     },
     {
       "type": "shortcut",
@@ -104,7 +116,8 @@
           "primary"
         ],
         "key": "d"
-      }
+      },
+      "icon": "duplicate"
     },
     {
       "type": "shortcut",
@@ -114,7 +127,8 @@
           "primary"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -125,7 +139,8 @@
           "shift"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -136,7 +151,8 @@
           "alt"
         ],
         "key": "k"
-      }
+      },
+      "icon": "select"
     },
     {
       "type": "shortcut",
@@ -146,7 +162,8 @@
           "shift"
         ],
         "key": "a"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -156,7 +173,8 @@
           "primary"
         ],
         "key": "slash"
-      }
+      },
+      "icon": "command-palette"
     },
     {
       "type": "shortcut",
@@ -166,7 +184,8 @@
           "shift"
         ],
         "key": "1"
-      }
+      },
+      "icon": "zoom"
     },
     {
       "type": "shortcut",
@@ -176,7 +195,8 @@
           "shift"
         ],
         "key": "0"
-      }
+      },
+      "icon": "zoom"
     },
     {
       "type": "shortcut",
@@ -186,7 +206,8 @@
           "shift"
         ],
         "key": "r"
-      }
+      },
+      "icon": "ruler"
     },
     {
       "type": "shortcut",
@@ -197,6 +218,79 @@
           "alt"
         ],
         "key": "enter"
+      },
+      "icon": "play"
+    },
+    {
+      "type": "control",
+      "label": "Canvas zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "key": "minus",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "key": "equal",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Pan canvas (nothing selected)",
+      "icon": "joystick",
+      "controlKind": "joystick",
+      "controlSettings": {
+        "deadZone": 0.15,
+        "sensitivity": 1,
+        "bindings": {
+          "xForward": {
+            "keys": {
+              "key": "right",
+              "mods": []
+            },
+            "icon": "forward"
+          },
+          "xBackward": {
+            "keys": {
+              "key": "left",
+              "mods": []
+            },
+            "icon": "back"
+          },
+          "yForward": {
+            "keys": {
+              "key": "up",
+              "mods": []
+            },
+            "icon": "page-previous"
+          },
+          "yBackward": {
+            "keys": {
+              "key": "down",
+              "mods": []
+            },
+            "icon": "page-next"
+          }
+        }
       }
     }
   ]

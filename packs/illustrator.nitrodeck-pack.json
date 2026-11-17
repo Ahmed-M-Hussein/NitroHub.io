@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Adobe Illustrator",
   "items": [
     {
       "type": "app",
       "label": "Illustrator",
-      "appName": "Adobe Illustrator"
+      "appName": "Adobe Illustrator",
+      "icon": "launch"
     },
     {
       "type": "group",
@@ -18,7 +19,8 @@
           "keys": {
             "mods": [],
             "key": "v"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -26,7 +28,8 @@
           "keys": {
             "mods": [],
             "key": "a"
-          }
+          },
+          "icon": "selection"
         },
         {
           "type": "shortcut",
@@ -34,7 +37,8 @@
           "keys": {
             "mods": [],
             "key": "p"
-          }
+          },
+          "icon": "brush"
         },
         {
           "type": "shortcut",
@@ -42,7 +46,8 @@
           "keys": {
             "mods": [],
             "key": "t"
-          }
+          },
+          "icon": "text"
         },
         {
           "type": "shortcut",
@@ -50,7 +55,8 @@
           "keys": {
             "mods": [],
             "key": "m"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -58,7 +64,8 @@
           "keys": {
             "mods": [],
             "key": "l"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -66,7 +73,8 @@
           "keys": {
             "mods": [],
             "key": "n"
-          }
+          },
+          "icon": "brush"
         },
         {
           "type": "shortcut",
@@ -74,7 +82,8 @@
           "keys": {
             "mods": [],
             "key": "b"
-          }
+          },
+          "icon": "brush"
         },
         {
           "type": "shortcut",
@@ -82,7 +91,8 @@
           "keys": {
             "mods": [],
             "key": "i"
-          }
+          },
+          "icon": "layers"
         },
         {
           "type": "shortcut",
@@ -90,7 +100,8 @@
           "keys": {
             "mods": [],
             "key": "s"
-          }
+          },
+          "icon": "transform"
         },
         {
           "type": "shortcut",
@@ -98,7 +109,8 @@
           "keys": {
             "mods": [],
             "key": "r"
-          }
+          },
+          "icon": "rotate"
         },
         {
           "type": "shortcut",
@@ -106,9 +118,11 @@
           "keys": {
             "mods": [],
             "key": "h"
-          }
+          },
+          "icon": "hand"
         }
-      ]
+      ],
+      "icon": "brush"
     },
     {
       "type": "shortcut",
@@ -118,7 +132,8 @@
           "primary"
         ],
         "key": "z"
-      }
+      },
+      "icon": "undo"
     },
     {
       "type": "shortcut",
@@ -128,7 +143,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -138,7 +154,8 @@
           "primary"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -149,7 +166,8 @@
           "shift"
         ],
         "key": "g"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -160,7 +178,8 @@
           "shift"
         ],
         "key": "bracketright"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -171,7 +190,8 @@
           "shift"
         ],
         "key": "bracketleft"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -182,7 +202,8 @@
           "shift"
         ],
         "key": "o"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -192,7 +213,8 @@
           "primary"
         ],
         "key": "8"
-      }
+      },
+      "icon": "link"
     },
     {
       "type": "shortcut",
@@ -202,7 +224,8 @@
           "primary"
         ],
         "key": "y"
-      }
+      },
+      "icon": "layers"
     },
     {
       "type": "shortcut",
@@ -212,7 +235,8 @@
           "primary"
         ],
         "key": "semicolon"
-      }
+      },
+      "icon": "ruler"
     },
     {
       "type": "shortcut",
@@ -222,6 +246,39 @@
           "primary"
         ],
         "key": "0"
+      },
+      "icon": "fit"
+    },
+    {
+      "type": "control",
+      "label": "View zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "key": "minus",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "key": "equal",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-in"
+          }
+        }
       }
     }
   ]

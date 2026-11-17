@@ -1,12 +1,13 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Visual Studio Code",
   "items": [
     {
       "type": "app",
       "label": "VS Code",
-      "appName": "Visual Studio Code"
+      "appName": "Visual Studio Code",
+      "icon": "launch"
     },
     {
       "type": "shortcut",
@@ -17,7 +18,8 @@
           "shift"
         ],
         "key": "p"
-      }
+      },
+      "icon": "command-palette"
     },
     {
       "type": "shortcut",
@@ -27,7 +29,8 @@
           "primary"
         ],
         "key": "p"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -37,7 +40,8 @@
           "primary"
         ],
         "key": "s"
-      }
+      },
+      "icon": "save"
     },
     {
       "type": "shortcut",
@@ -48,7 +52,8 @@
           "shift"
         ],
         "key": "f"
-      }
+      },
+      "icon": "search"
     },
     {
       "type": "shortcut",
@@ -58,7 +63,8 @@
           "primary"
         ],
         "key": "grave"
-      }
+      },
+      "icon": "terminal"
     },
     {
       "type": "shortcut",
@@ -68,7 +74,8 @@
           "primary"
         ],
         "key": "b"
-      }
+      },
+      "icon": "group"
     },
     {
       "type": "shortcut",
@@ -78,7 +85,8 @@
           "primary"
         ],
         "key": "slash"
-      }
+      },
+      "icon": "comment"
     },
     {
       "type": "shortcut",
@@ -89,7 +97,8 @@
           "shift"
         ],
         "key": "f"
-      }
+      },
+      "icon": "format"
     },
     {
       "type": "group",
@@ -101,7 +110,8 @@
           "keys": {
             "mods": [],
             "key": "f12"
-          }
+          },
+          "icon": "group"
         },
         {
           "type": "shortcut",
@@ -109,7 +119,8 @@
           "keys": {
             "mods": [],
             "key": "f2"
-          }
+          },
+          "icon": "code"
         },
         {
           "type": "shortcut",
@@ -119,7 +130,8 @@
               "primary"
             ],
             "key": "d"
-          }
+          },
+          "icon": "select"
         },
         {
           "type": "shortcut",
@@ -129,7 +141,8 @@
               "alt"
             ],
             "key": "up"
-          }
+          },
+          "icon": "move"
         },
         {
           "type": "shortcut",
@@ -139,7 +152,8 @@
               "alt"
             ],
             "key": "down"
-          }
+          },
+          "icon": "move"
         },
         {
           "type": "shortcut",
@@ -150,7 +164,8 @@
               "shift"
             ],
             "key": "down"
-          }
+          },
+          "icon": "copy"
         },
         {
           "type": "shortcut",
@@ -160,9 +175,11 @@
               "primary"
             ],
             "key": "backslash"
-          }
+          },
+          "icon": "split"
         }
-      ]
+      ],
+      "icon": "code"
     },
     {
       "type": "group",
@@ -174,7 +191,8 @@
           "keys": {
             "mods": [],
             "key": "f5"
-          }
+          },
+          "icon": "star"
         },
         {
           "type": "shortcut",
@@ -184,7 +202,8 @@
               "shift"
             ],
             "key": "f5"
-          }
+          },
+          "icon": "stop"
         },
         {
           "type": "shortcut",
@@ -195,7 +214,8 @@
               "shift"
             ],
             "key": "f5"
-          }
+          },
+          "icon": "star"
         },
         {
           "type": "shortcut",
@@ -203,7 +223,8 @@
           "keys": {
             "mods": [],
             "key": "f10"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -211,7 +232,8 @@
           "keys": {
             "mods": [],
             "key": "f11"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -221,7 +243,8 @@
               "shift"
             ],
             "key": "f11"
-          }
+          },
+          "icon": "debug"
         },
         {
           "type": "shortcut",
@@ -229,9 +252,11 @@
           "keys": {
             "mods": [],
             "key": "f9"
-          }
+          },
+          "icon": "debug"
         }
-      ]
+      ],
+      "icon": "debug"
     },
     {
       "type": "group",
@@ -246,7 +271,8 @@
               "alt"
             ],
             "key": "i"
-          }
+          },
+          "icon": "open"
         },
         {
           "type": "shortcut",
@@ -256,28 +282,74 @@
               "primary"
             ],
             "key": "i"
-          }
+          },
+          "icon": "chat"
         }
-      ]
+      ],
+      "icon": "chat"
     },
     {
-      "type": "shortcut",
-      "label": "Previous editor tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "pageup"
+      "type": "control",
+      "label": "Editor navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "pagedown"
+            },
+            "icon": "next"
+          }
+        }
       }
     },
     {
-      "type": "shortcut",
-      "label": "Next editor tab",
-      "keys": {
-        "mods": [
-          "primary"
-        ],
-        "key": "pagedown"
+      "type": "control",
+      "label": "View zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "key": "minus",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "key": "equal",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-in"
+          }
+        }
       }
     }
   ]

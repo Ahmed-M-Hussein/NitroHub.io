@@ -1,12 +1,11 @@
 {
   "name": "Windows Terminal",
   "category": "Development",
-  "description": "Keyboard shortcuts and quick actions for Windows Terminal.",
+  "description": "Controls and shortcuts for Windows Terminal. Requires NitroDeck pack v2.",
   "color": "#333333",
   "icon": "code",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Terminal",

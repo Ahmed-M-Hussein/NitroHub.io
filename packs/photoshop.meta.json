@@ -1,7 +1,7 @@
 {
   "name": "Adobe Photoshop",
   "category": "Creative",
-  "description": "Keyboard shortcuts and quick actions for Adobe Photoshop.",
+  "description": "Controls and shortcuts for Adobe Photoshop. Requires NitroDeck pack v2.",
   "color": "#001E36",
   "icon": "palette",
   "platforms": [

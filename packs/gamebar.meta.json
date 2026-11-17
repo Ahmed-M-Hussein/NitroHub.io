@@ -1,7 +1,7 @@
 {
   "name": "Xbox Game Bar",
   "category": "Gaming and chat",
-  "description": "Keyboard shortcuts and quick actions for Xbox Game Bar.",
+  "description": "Controls and shortcuts for Xbox Game Bar. Requires NitroDeck pack v2.",
   "color": "#107C10",
   "icon": "gamepad",
   "platforms": [

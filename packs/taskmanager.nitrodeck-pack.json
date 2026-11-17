@@ -1,11 +1,12 @@
 {
   "format": "nitrodeck-pack",
-  "version": 1,
+  "version": 2,
   "title": "Task Manager",
   "items": [
     {
       "type": "stats",
-      "label": "System stats"
+      "label": "System stats",
+      "icon": "cpu"
     },
     {
       "type": "shortcut",
@@ -16,7 +17,8 @@
           "shift"
         ],
         "key": "escape"
-      }
+      },
+      "icon": "open"
     },
     {
       "type": "shortcut",
@@ -24,7 +26,8 @@
       "keys": {
         "mods": [],
         "key": "delete"
-      }
+      },
+      "icon": "stop"
     },
     {
       "type": "shortcut",
@@ -32,6 +35,19 @@
       "keys": {
         "mods": [],
         "key": "f5"
+      },
+      "icon": "refresh"
+    },
+    {
+      "type": "control",
+      "label": "Host memory",
+      "icon": "memory",
+      "controlKind": "meter",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "meterSource": "memory"
       }
     }
   ]

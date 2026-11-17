@@ -1,7 +1,7 @@
 {
   "name": "Claude",
   "category": "AI",
-  "description": "Keyboard shortcuts and quick actions for Claude.",
+  "description": "Controls and shortcuts for Claude. Requires NitroDeck pack v2.",
   "color": "#C15F3C",
   "icon": "sparkle",
   "platforms": [

@@ -1,12 +1,11 @@
 {
   "name": "Mozilla Firefox",
   "category": "Browsers",
-  "description": "Keyboard shortcuts and quick actions for Mozilla Firefox.",
+  "description": "Controls and shortcuts for Mozilla Firefox. Requires NitroDeck pack v2.",
   "color": "#E66000",
   "icon": "globe",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "Firefox",

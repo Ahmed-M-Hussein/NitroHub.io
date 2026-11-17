@@ -1,3 +1,4 @@
+import schema from '../pack-schema.js';
 // Validates every pack in packs/ against the pack marketplace contract and writes catalog.json.
 // Usage: node tools/build-catalog.mjs [--check | --validate]
 //   (no flag)   validate and rewrite catalog.json
@@ -29,40 +30,8 @@ const errors = [];
 const fail = (id, msg) => errors.push(`${id}: ${msg}`);
 
 function validatePack(id, bytes) {
-  if (bytes.length > 1_048_576) return fail(id, 'larger than 1 MiB');
-  let pack;
-  try { pack = JSON.parse(bytes.toString('utf8')); } catch { return fail(id, 'not valid JSON'); }
-  const own = Object.keys(pack).sort().join();
-  if (own !== 'format,items,title,version') fail(id, `unexpected top-level fields (${own})`);
-  if (pack.format !== 'nitrodeck-pack' || pack.version !== 1) fail(id, 'format must be nitrodeck-pack version 1');
-  if (typeof pack.title !== 'string' || !pack.title || pack.title.length > 120) fail(id, 'bad title');
-  let count = 0;
-  const walk = (items, depth, path) => {
-    if (!Array.isArray(items)) return fail(id, `${path} items must be an array`);
-    for (const [n, item] of items.entries()) {
-      const at = `${path}[${n}]`;
-      if (++count > 200) return fail(id, 'more than 200 controls');
-      if (depth > 6) return fail(id, 'nested deeper than six levels');
-      for (const k of Object.keys(item)) if (!ITEM_FIELDS.has(k)) fail(id, `${at}: unknown field "${k}"`);
-      if (!TYPES.has(item.type)) fail(id, `${at}: unknown type "${item.type}"`);
-      if (typeof item.label !== 'string' || !item.label || item.label.length > 120) fail(id, `${at}: bad label`);
-      if (item.span !== undefined && ![1, 2, 3, 4].includes(item.span)) fail(id, `${at}: bad span`);
-      const only = (field, type) => { if (item[field] !== undefined && item.type !== type) fail(id, `${at}: ${field} only allowed on ${type}`); };
-      only('appName', 'app'); only('obsPanel', 'obs'); only('gamingPanel', 'gaming'); only('systemAction', 'system'); only('metricKind', 'metric'); only('items', 'group'); only('keys', 'shortcut');
-      if (item.type === 'system' && !SYSTEM.has(item.systemAction)) fail(id, `${at}: bad systemAction`);
-      if (item.type === 'metric' && !METRIC.has(item.metricKind)) fail(id, `${at}: bad metricKind`);
-      if (item.type === 'obs' && !OBS.has(item.obsPanel)) fail(id, `${at}: bad obsPanel`);
-      if (item.type === 'gaming' && !GAMING.has(item.gamingPanel)) fail(id, `${at}: bad gamingPanel`);
-      if (item.type === 'shortcut') {
-        const k = item.keys;
-        if (!k || Object.keys(k).sort().join() !== 'key,mods') fail(id, `${at}: keys must be exactly {mods, key}`);
-        else if (!Array.isArray(k.mods) || k.mods.length > 3 || new Set(k.mods).size !== k.mods.length || !k.mods.every((m) => MODS.has(m)) || !KEYS.has(k.key)) fail(id, `${at}: invalid shortcut keys`);
-      }
-      if (item.type === 'group') walk(item.items ?? [], depth + 1, `${at}.items`);
-    }
-  };
-  walk(pack.items, 1, 'items');
-  return count;
+  try { return schema.validate(JSON.parse(bytes.toString('utf8')), {bytes: bytes.length, official: true}); }
+  catch(error) { fail(id, error.message); return 0; }
 }
 
 const files = readdirSync(dir).filter((f) => f.endsWith('.nitrodeck-pack.json')).sort();
@@ -84,7 +53,7 @@ for (const file of files) {
   packs.push({
     id, name: m.name, category: m.category, description: m.description, color: m.color, icon: m.icon ?? 'app', platforms: m.platforms,
     match: m.match ?? [], author: m.author, official: m.official === true, items: items ?? 0,
-    file: `packs/${file}`, sha256: createHash('sha256').update(bytes).digest('hex'),
+    formatVersion: JSON.parse(bytes.toString('utf8')).version, file: `packs/${file}`, sha256: createHash('sha256').update(bytes).digest('hex'),
   });
 }
 if (errors.length) { console.error(`Catalog invalid:\n- ${errors.join('\n- ')}`); process.exit(1); }

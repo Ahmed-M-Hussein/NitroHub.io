@@ -1,12 +1,11 @@
 {
   "name": "JetBrains IDEs",
   "category": "Development",
-  "description": "Keyboard shortcuts and quick actions for JetBrains IDEs.",
+  "description": "Controls and shortcuts for JetBrains IDEs. Requires NitroDeck pack v2.",
   "color": "#C2185B",
   "icon": "code",
   "platforms": [
-    "windows",
-    "mac"
+    "windows"
   ],
   "match": [
     "IntelliJ IDEA",

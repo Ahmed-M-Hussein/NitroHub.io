@@ -1,7 +1,7 @@
 {
   "name": "Figma",
   "category": "Creative",
-  "description": "Keyboard shortcuts and quick actions for Figma.",
+  "description": "Controls and shortcuts for Figma. Requires NitroDeck pack v2.",
   "color": "#1E1E1E",
   "icon": "palette",
   "platforms": [
