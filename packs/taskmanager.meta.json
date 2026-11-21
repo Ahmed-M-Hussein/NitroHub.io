@@ -1,7 +1,7 @@
 {
   "name": "Task Manager",
   "category": "Windows tools",
-  "description": "Controls and shortcuts for Task Manager. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Task Manager. Requires NitroHub pack v2.",
   "color": "#2D2D2D",
   "icon": "settings",
   "platforms": [
@@ -11,6 +11,6 @@
     "Task Manager",
     "Taskmgr"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

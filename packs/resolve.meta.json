@@ -1,7 +1,7 @@
 {
   "name": "DaVinci Resolve",
   "category": "Creative",
-  "description": "Controls and shortcuts for DaVinci Resolve. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for DaVinci Resolve. Requires NitroHub pack v2.",
   "color": "#1B1B1B",
   "icon": "palette",
   "platforms": [
@@ -12,6 +12,6 @@
     "DaVinci Resolve",
     "Resolve"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

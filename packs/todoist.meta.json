@@ -1,7 +1,7 @@
 {
   "name": "Todoist",
   "category": "Notes and documents",
-  "description": "Controls and shortcuts for Todoist. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Todoist. Requires NitroHub pack v2.",
   "color": "#E44332",
   "icon": "notes",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Todoist"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

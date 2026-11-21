@@ -1,7 +1,7 @@
 {
   "name": "Notepad++",
   "category": "Development",
-  "description": "Controls and shortcuts for Notepad++. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Notepad++. Requires NitroHub pack v2.",
   "color": "#3C8D2F",
   "icon": "code",
   "platforms": [
@@ -11,6 +11,6 @@
     "Notepad++",
     "notepad++"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

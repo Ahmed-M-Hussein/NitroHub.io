@@ -1,0 +1,64 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Todoist",
+  "items": [
+    {
+      "type": "app",
+      "label": "Todoist",
+      "appName": "Todoist",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Quick add",
+      "keys": {
+        "mods": [],
+        "key": "q"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Search",
+      "keys": {
+        "mods": [],
+        "key": "slash"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Sidebar",
+      "keys": {
+        "mods": [],
+        "key": "m"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
+    }
+  ]
+}

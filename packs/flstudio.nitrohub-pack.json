@@ -1,0 +1,140 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "FL Studio",
+  "items": [
+    {
+      "type": "app",
+      "label": "FL Studio",
+      "appName": "FL Studio",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Play / Pause",
+      "keys": {
+        "mods": [],
+        "key": "space"
+      },
+      "icon": "play-pause"
+    },
+    {
+      "type": "shortcut",
+      "label": "Record",
+      "keys": {
+        "key": "r",
+        "mods": []
+      },
+      "icon": "record"
+    },
+    {
+      "type": "shortcut",
+      "label": "Pattern / song mode",
+      "keys": {
+        "mods": [],
+        "key": "l"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Metronome",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "m"
+      },
+      "icon": "volume"
+    },
+    {
+      "type": "group",
+      "label": "Windows",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Playlist",
+          "keys": {
+            "mods": [],
+            "key": "f5"
+          },
+          "icon": "play"
+        },
+        {
+          "type": "shortcut",
+          "label": "Channel rack",
+          "keys": {
+            "mods": [],
+            "key": "f6"
+          },
+          "icon": "volume"
+        },
+        {
+          "type": "shortcut",
+          "label": "Piano roll",
+          "keys": {
+            "mods": [],
+            "key": "f7"
+          },
+          "icon": "palette"
+        },
+        {
+          "type": "shortcut",
+          "label": "Mixer",
+          "keys": {
+            "mods": [],
+            "key": "f9"
+          },
+          "icon": "volume"
+        },
+        {
+          "type": "shortcut",
+          "label": "Browser",
+          "keys": {
+            "mods": [
+              "alt"
+            ],
+            "key": "f8"
+          },
+          "icon": "table"
+        }
+      ],
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
+    }
+  ]
+}

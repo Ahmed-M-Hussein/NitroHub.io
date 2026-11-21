@@ -1,0 +1,168 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Canva",
+  "items": [
+    {
+      "type": "app",
+      "label": "Canva",
+      "appName": "Canva",
+      "icon": "launch"
+    },
+    {
+      "type": "group",
+      "label": "Add",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Text",
+          "keys": {
+            "mods": [],
+            "key": "t"
+          },
+          "icon": "text"
+        },
+        {
+          "type": "shortcut",
+          "label": "Rectangle",
+          "keys": {
+            "mods": [],
+            "key": "r"
+          },
+          "icon": "select"
+        },
+        {
+          "type": "shortcut",
+          "label": "Circle",
+          "keys": {
+            "mods": [],
+            "key": "c"
+          },
+          "icon": "select"
+        },
+        {
+          "type": "shortcut",
+          "label": "Line",
+          "keys": {
+            "mods": [],
+            "key": "l"
+          },
+          "icon": "ruler"
+        },
+        {
+          "type": "shortcut",
+          "label": "Search elements",
+          "keys": {
+            "mods": [],
+            "key": "slash"
+          },
+          "icon": "search"
+        }
+      ],
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Redo",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "z"
+      },
+      "icon": "redo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Duplicate",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "d"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Group",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "g"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Ungroup",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "g"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Bring forward",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "bracketright"
+      },
+      "icon": "layers"
+    },
+    {
+      "type": "shortcut",
+      "label": "Send backward",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "bracketleft"
+      },
+      "icon": "layers"
+    },
+    {
+      "type": "shortcut",
+      "label": "Add page",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "enter"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
+    }
+  ]
+}

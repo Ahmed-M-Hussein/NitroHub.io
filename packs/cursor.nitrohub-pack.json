@@ -1,0 +1,164 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Cursor",
+  "items": [
+    {
+      "type": "app",
+      "label": "Cursor",
+      "appName": "Cursor",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Toggle sidepanel (Ctrl+L)",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "l"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Edit inline",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "k"
+      },
+      "icon": "code"
+    },
+    {
+      "type": "shortcut",
+      "label": "Toggle sidepanel (Ctrl+I)",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "i"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Accept suggestion",
+      "keys": {
+        "mods": [],
+        "key": "tab"
+      },
+      "icon": "check"
+    },
+    {
+      "type": "shortcut",
+      "label": "Reject",
+      "keys": {
+        "mods": [],
+        "key": "escape"
+      },
+      "icon": "close"
+    },
+    {
+      "type": "shortcut",
+      "label": "Command palette",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "p"
+      },
+      "icon": "command-palette"
+    },
+    {
+      "type": "shortcut",
+      "label": "Quick open",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "p"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Search files",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "f"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Terminal",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "grave"
+      },
+      "icon": "terminal"
+    },
+    {
+      "type": "shortcut",
+      "label": "Sidebar",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "b"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "control",
+      "label": "Editor navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "pagedown"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    }
+  ]
+}

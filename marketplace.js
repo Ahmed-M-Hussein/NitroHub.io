@@ -68,7 +68,7 @@
       const range=el('input');range.type='range';range.min=0;range.max=100;range.value=options.defaultValue??50;range.setAttribute('aria-label',item.label);
       range.addEventListener('input',()=>output.textContent=range.value+'% · preview');card.append(range);output.textContent=range.value+'% · preview';
     }else if(kind==='rocker'){
-      let ticks=0;for(const[name,delta]of[['forward',1],['backward',-1]]){const binding=options.bindings?.[name];button(window.NitroDeckPack.icons[binding?.icon]??(delta>0?'+':'−'),()=>{ticks+=delta;output.textContent=ticks+' relative steps · preview';});}
+      let ticks=0;for(const[name,delta]of[['forward',1],['backward',-1]]){const binding=options.bindings?.[name];button(window.NitroHubPack.icons[binding?.icon]??(delta>0?'+':'−'),()=>{ticks+=delta;output.textContent=ticks+' relative steps · preview';});}
     }else if(kind==='state'){
       for(const choice of item.choices??[])button(choice.label,()=>{output.textContent=choice.label+' requested · preview';});
     }else if(kind==='momentary'){
@@ -85,7 +85,7 @@
   function tiles(items, color, host) {
     for(const [i,item]of items.entries()){
       const tile=el('div','mp-tile'+(item.type==='group'?' group':''));tile.style.background=tint(color,i);
-      const icon=el('span','mp-control-icon',window.NitroDeckPack.icons[item.icon]??'');icon.setAttribute('aria-hidden','true');tile.append(icon,el('span','',item.label));
+      const icon=el('span','mp-control-icon',window.NitroHubPack.icons[item.icon]??'');icon.setAttribute('aria-hidden','true');tile.append(icon,el('span','',item.label));
       if(item.type==='group'){
         const details=el('details'),summary=el('summary','',item.items.length+' controls');details.append(summary);const nested=el('div','mp-tiles');tiles(item.items,color,nested);details.append(nested);tile.append(details);
       }else if(item.type==='control'||item.type==='slider')studioPreview(item,tile);
@@ -105,17 +105,17 @@
     host.replaceChildren(el("span", "mp-sub", "Loading…"));
     const valid = ID.test(pack.id) && SHA.test(pack.sha256);
     const install = $("#dInstall");
-    install.href = valid ? `nitrodeck://install?pack=${pack.id}&sha256=${pack.sha256}` : "#";
+    install.href = valid ? `nitrohub://install?pack=${pack.id}&sha256=${pack.sha256}` : "#";
     const dl = $("#dDownload");
     dl.href = pack.file;
-    dl.download = `${pack.id}.nitrodeck-pack.json`;
-    $("#dNote").textContent = "Install opens the NitroDeck app on this computer and asks you to confirm before anything is created. Version 2 packs require an updated NitroDeck agent. Otherwise download the file and use Import pack in the app.";
+    dl.download = `${pack.id}.nitrohub-pack.json`;
+    $("#dNote").textContent = "Install opens the NitroHub app on this computer and asks you to confirm before anything is created. Version 2 packs require an updated NitroHub agent. Otherwise download the file and use Import pack in the app.";
     if (!d.open) d.showModal();
     try {
       const res = await fetch(pack.file);
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
-      window.NitroDeckPack.validate(data);
+      window.NitroHubPack.validate(data);
       host.replaceChildren();
       tiles(data.items, pack.color, host);
     } catch (_) {

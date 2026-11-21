@@ -1,7 +1,7 @@
 {
   "name": "Microsoft Word",
   "category": "Microsoft Office",
-  "description": "Controls and shortcuts for Microsoft Word. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Microsoft Word. Requires NitroHub pack v2.",
   "color": "#2B579A",
   "icon": "document",
   "platforms": [
@@ -12,6 +12,6 @@
     "Microsoft Word",
     "WINWORD"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

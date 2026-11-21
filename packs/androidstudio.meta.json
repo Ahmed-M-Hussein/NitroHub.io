@@ -1,7 +1,7 @@
 {
   "name": "Android Studio",
   "category": "Development",
-  "description": "Controls and shortcuts for Android Studio. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Android Studio. Requires NitroHub pack v2.",
   "color": "#3DDC84",
   "icon": "code",
   "platforms": [
@@ -11,6 +11,6 @@
     "Android Studio",
     "studio64"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

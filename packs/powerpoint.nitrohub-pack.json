@@ -1,0 +1,156 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Microsoft PowerPoint",
+  "items": [
+    {
+      "type": "app",
+      "label": "PowerPoint",
+      "appName": "PowerPoint",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Start show",
+      "keys": {
+        "mods": [],
+        "key": "f5"
+      },
+      "icon": "play"
+    },
+    {
+      "type": "shortcut",
+      "label": "From this slide",
+      "keys": {
+        "mods": [
+          "shift"
+        ],
+        "key": "f5"
+      },
+      "icon": "play"
+    },
+    {
+      "type": "shortcut",
+      "label": "Presenter view",
+      "keys": {
+        "mods": [
+          "alt"
+        ],
+        "key": "f5"
+      },
+      "icon": "fullscreen"
+    },
+    {
+      "type": "shortcut",
+      "label": "End show",
+      "keys": {
+        "mods": [],
+        "key": "escape"
+      },
+      "icon": "stop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Black screen",
+      "keys": {
+        "mods": [],
+        "key": "b"
+      },
+      "icon": "visibility"
+    },
+    {
+      "type": "shortcut",
+      "label": "White screen",
+      "keys": {
+        "mods": [],
+        "key": "w"
+      },
+      "icon": "visibility"
+    },
+    {
+      "type": "shortcut",
+      "label": "New slide",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "m"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Duplicate slide",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "d"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Group objects",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "g"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Ungroup",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "g"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "control",
+      "label": "Slide navigation",
+      "icon": "pages",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "pagedown"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "Postman",
   "category": "Development",
-  "description": "Controls and shortcuts for Postman. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Postman. Requires NitroHub pack v2.",
   "color": "#FF6C37",
   "icon": "code",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Postman"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

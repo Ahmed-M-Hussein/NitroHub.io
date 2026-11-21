@@ -1,0 +1,165 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Adobe Acrobat",
+  "items": [
+    {
+      "type": "app",
+      "label": "Acrobat",
+      "appName": "Adobe Acrobat",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Open",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "o"
+      },
+      "icon": "open"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "shortcut",
+      "label": "Print",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "p"
+      },
+      "icon": "print"
+    },
+    {
+      "type": "shortcut",
+      "label": "Find",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "f"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Go to page",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "n"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Fit page",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "0"
+      },
+      "icon": "fit"
+    },
+    {
+      "type": "shortcut",
+      "label": "Actual size",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "1"
+      },
+      "icon": "zoom"
+    },
+    {
+      "type": "shortcut",
+      "label": "Fit width",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "2"
+      },
+      "icon": "fit"
+    },
+    {
+      "type": "shortcut",
+      "label": "Rotate right",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "equal"
+      },
+      "icon": "rotate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Rotate left",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "minus"
+      },
+      "icon": "rotate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Full screen",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "l"
+      },
+      "icon": "fullscreen"
+    },
+    {
+      "type": "control",
+      "label": "Page navigation",
+      "icon": "pages",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "pagedown"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    }
+  ]
+}

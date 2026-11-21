@@ -1,7 +1,7 @@
 {
   "name": "Windows Terminal",
   "category": "Development",
-  "description": "Controls and shortcuts for Windows Terminal. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Windows Terminal. Requires NitroHub pack v2.",
   "color": "#333333",
   "icon": "code",
   "platforms": [
@@ -13,6 +13,6 @@
     "WindowsTerminal",
     "wt"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

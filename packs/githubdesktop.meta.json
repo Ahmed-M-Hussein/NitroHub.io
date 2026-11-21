@@ -1,7 +1,7 @@
 {
   "name": "GitHub Desktop",
   "category": "Development",
-  "description": "Controls and shortcuts for GitHub Desktop. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for GitHub Desktop. Requires NitroHub pack v2.",
   "color": "#24292F",
   "icon": "code",
   "platforms": [
@@ -11,6 +11,6 @@
     "GitHub Desktop",
     "GitHubDesktop"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

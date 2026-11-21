@@ -1,7 +1,7 @@
 {
   "name": "Cursor",
   "category": "AI",
-  "description": "Controls and shortcuts for Cursor. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Cursor. Requires NitroHub pack v2.",
   "color": "#3B3B3B",
   "icon": "sparkle",
   "platforms": [
@@ -10,6 +10,6 @@
   "match": [
     "Cursor"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

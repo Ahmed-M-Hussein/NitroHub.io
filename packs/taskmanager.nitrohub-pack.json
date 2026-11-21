@@ -1,0 +1,54 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Task Manager",
+  "items": [
+    {
+      "type": "stats",
+      "label": "System stats",
+      "icon": "cpu"
+    },
+    {
+      "type": "shortcut",
+      "label": "Open Task Manager",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "escape"
+      },
+      "icon": "open"
+    },
+    {
+      "type": "shortcut",
+      "label": "End task",
+      "keys": {
+        "mods": [],
+        "key": "delete"
+      },
+      "icon": "stop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Refresh",
+      "keys": {
+        "mods": [],
+        "key": "f5"
+      },
+      "icon": "refresh"
+    },
+    {
+      "type": "control",
+      "label": "Host memory",
+      "icon": "memory",
+      "controlKind": "meter",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "meterSource": "memory"
+      }
+    }
+  ]
+}

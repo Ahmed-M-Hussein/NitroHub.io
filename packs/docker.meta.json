@@ -1,7 +1,7 @@
 {
   "name": "Docker Desktop",
   "category": "Development",
-  "description": "Controls and shortcuts for Docker Desktop. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Docker Desktop. Requires NitroHub pack v2.",
   "color": "#2496ED",
   "icon": "code",
   "platforms": [
@@ -12,6 +12,6 @@
     "Docker Desktop",
     "Docker"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

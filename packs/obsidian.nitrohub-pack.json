@@ -1,0 +1,205 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Obsidian",
+  "items": [
+    {
+      "type": "app",
+      "label": "Obsidian",
+      "appName": "Obsidian",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Quick switcher",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "o"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Command palette",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "p"
+      },
+      "icon": "command-palette"
+    },
+    {
+      "type": "shortcut",
+      "label": "New note",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "n"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Search vault",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "f"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Edit / read mode",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "e"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Bold",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "b"
+      },
+      "icon": "bold"
+    },
+    {
+      "type": "shortcut",
+      "label": "Italic",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "i"
+      },
+      "icon": "italic"
+    },
+    {
+      "type": "shortcut",
+      "label": "Insert link",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "k"
+      },
+      "icon": "link"
+    },
+    {
+      "type": "shortcut",
+      "label": "Toggle checkbox",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "enter"
+      },
+      "icon": "check"
+    },
+    {
+      "type": "shortcut",
+      "label": "Follow link",
+      "keys": {
+        "mods": [
+          "alt"
+        ],
+        "key": "enter"
+      },
+      "icon": "link"
+    },
+    {
+      "type": "shortcut",
+      "label": "Settings",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "comma"
+      },
+      "icon": "settings"
+    },
+    {
+      "type": "shortcut",
+      "label": "Back",
+      "keys": {
+        "mods": [
+          "primary",
+          "alt"
+        ],
+        "key": "left"
+      },
+      "icon": "back"
+    },
+    {
+      "type": "shortcut",
+      "label": "Forward",
+      "keys": {
+        "mods": [
+          "primary",
+          "alt"
+        ],
+        "key": "right"
+      },
+      "icon": "forward"
+    },
+    {
+      "type": "control",
+      "label": "Tab navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
+    }
+  ]
+}

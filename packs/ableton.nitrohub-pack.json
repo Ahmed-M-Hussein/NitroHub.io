@@ -1,0 +1,182 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Ableton Live",
+  "items": [
+    {
+      "type": "app",
+      "label": "Ableton Live",
+      "appName": "Ableton Live",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Play / Stop",
+      "keys": {
+        "mods": [],
+        "key": "space"
+      },
+      "icon": "play-pause"
+    },
+    {
+      "type": "shortcut",
+      "label": "Record",
+      "keys": {
+        "mods": [],
+        "key": "f9"
+      },
+      "icon": "record"
+    },
+    {
+      "type": "shortcut",
+      "label": "Session / Arrangement",
+      "keys": {
+        "mods": [],
+        "key": "tab"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Detail view",
+      "keys": {
+        "mods": [
+          "shift"
+        ],
+        "key": "tab"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Draw mode",
+      "keys": {
+        "mods": [],
+        "key": "b"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Automation",
+      "keys": {
+        "mods": [],
+        "key": "a"
+      },
+      "icon": "palette"
+    },
+    {
+      "type": "shortcut",
+      "label": "Loop",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "l"
+      },
+      "icon": "repeat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Split",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "e"
+      },
+      "icon": "split"
+    },
+    {
+      "type": "shortcut",
+      "label": "Duplicate",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "d"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Consolidate",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "j"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Group",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "g"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Quantize",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "u"
+      },
+      "icon": "palette"
+    },
+    {
+      "type": "shortcut",
+      "label": "Add audio track",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "t"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Add MIDI track",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "t"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
+    }
+  ]
+}

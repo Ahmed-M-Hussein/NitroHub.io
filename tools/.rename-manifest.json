@@ -1,0 +1,202 @@
+[
+  {
+    "from": "packs/ableton.nitrodeck-pack.json",
+    "to": "packs/ableton.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/acrobat.nitrodeck-pack.json",
+    "to": "packs/acrobat.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/androidstudio.nitrodeck-pack.json",
+    "to": "packs/androidstudio.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/audacity.nitrodeck-pack.json",
+    "to": "packs/audacity.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/blender.nitrodeck-pack.json",
+    "to": "packs/blender.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/canva.nitrodeck-pack.json",
+    "to": "packs/canva.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/chatgpt.nitrodeck-pack.json",
+    "to": "packs/chatgpt.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/chrome.nitrodeck-pack.json",
+    "to": "packs/chrome.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/claude.nitrodeck-pack.json",
+    "to": "packs/claude.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/cursor.nitrodeck-pack.json",
+    "to": "packs/cursor.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/discord.nitrodeck-pack.json",
+    "to": "packs/discord.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/docker.nitrodeck-pack.json",
+    "to": "packs/docker.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/edge.nitrodeck-pack.json",
+    "to": "packs/edge.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/excel.nitrodeck-pack.json",
+    "to": "packs/excel.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/explorer.nitrodeck-pack.json",
+    "to": "packs/explorer.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/figma.nitrodeck-pack.json",
+    "to": "packs/figma.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/firefox.nitrodeck-pack.json",
+    "to": "packs/firefox.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/flstudio.nitrodeck-pack.json",
+    "to": "packs/flstudio.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/gamebar.nitrodeck-pack.json",
+    "to": "packs/gamebar.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/githubdesktop.nitrodeck-pack.json",
+    "to": "packs/githubdesktop.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/illustrator.nitrodeck-pack.json",
+    "to": "packs/illustrator.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/jetbrains.nitrodeck-pack.json",
+    "to": "packs/jetbrains.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/notepadpp.nitrodeck-pack.json",
+    "to": "packs/notepadpp.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/notion.nitrodeck-pack.json",
+    "to": "packs/notion.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/obs.nitrodeck-pack.json",
+    "to": "packs/obs.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/obsidian.nitrodeck-pack.json",
+    "to": "packs/obsidian.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/outlook.nitrodeck-pack.json",
+    "to": "packs/outlook.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/photoshop.nitrodeck-pack.json",
+    "to": "packs/photoshop.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/postman.nitrodeck-pack.json",
+    "to": "packs/postman.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/powerpoint.nitrodeck-pack.json",
+    "to": "packs/powerpoint.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/powertoys.nitrodeck-pack.json",
+    "to": "packs/powertoys.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/premiere.nitrodeck-pack.json",
+    "to": "packs/premiere.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/resolve.nitrodeck-pack.json",
+    "to": "packs/resolve.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/slack.nitrodeck-pack.json",
+    "to": "packs/slack.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/spotify.nitrodeck-pack.json",
+    "to": "packs/spotify.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/steam.nitrodeck-pack.json",
+    "to": "packs/steam.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/sublime.nitrodeck-pack.json",
+    "to": "packs/sublime.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/taskmanager.nitrodeck-pack.json",
+    "to": "packs/taskmanager.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/teams.nitrodeck-pack.json",
+    "to": "packs/teams.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/terminal.nitrodeck-pack.json",
+    "to": "packs/terminal.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/todoist.nitrodeck-pack.json",
+    "to": "packs/todoist.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/unity.nitrodeck-pack.json",
+    "to": "packs/unity.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/unreal.nitrodeck-pack.json",
+    "to": "packs/unreal.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/visualstudio.nitrodeck-pack.json",
+    "to": "packs/visualstudio.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/vlc.nitrodeck-pack.json",
+    "to": "packs/vlc.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/vscode.nitrodeck-pack.json",
+    "to": "packs/vscode.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/whatsapp.nitrodeck-pack.json",
+    "to": "packs/whatsapp.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/windowssettings.nitrodeck-pack.json",
+    "to": "packs/windowssettings.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/word.nitrodeck-pack.json",
+    "to": "packs/word.nitrohub-pack.json"
+  },
+  {
+    "from": "packs/zoom.nitrodeck-pack.json",
+    "to": "packs/zoom.nitrohub-pack.json"
+  }
+]

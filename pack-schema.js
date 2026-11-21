@@ -24,7 +24,7 @@
   }
   function validate(pack,{official=false,bytes}={}){
     object(pack,['format','version','title','items']);
-    if(pack.format!=='nitrodeck-pack'||![1,2].includes(pack.version))bad('Unsupported pack version. Update NitroDeck.');
+    if(pack.format!=='nitrohub-pack'||![1,2].includes(pack.version))bad('Unsupported pack version. Update NitroHub.');
     if(!label(pack.title)||!Array.isArray(pack.items))bad('Invalid pack title or items.');
     if((bytes??new TextEncoder().encode(JSON.stringify(pack)).length)>1048576)bad('Pack exceeds 1 MiB.');
     let count=0;
@@ -59,5 +59,5 @@
     }}walk(pack.items,1);return count;
   }
   const api={validate,validKeys,settings,icons,kinds:[...kinds]};
-  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NitroDeckPack=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NitroHubPack=api;
 })(globalThis);

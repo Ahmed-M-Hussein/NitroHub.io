@@ -1,7 +1,7 @@
 {
   "name": "Adobe Acrobat",
   "category": "Notes and documents",
-  "description": "Controls and shortcuts for Adobe Acrobat. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Adobe Acrobat. Requires NitroHub pack v2.",
   "color": "#B30B00",
   "icon": "notes",
   "platforms": [
@@ -16,6 +16,6 @@
     "AcroRd32",
     "Acrobat.exe"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

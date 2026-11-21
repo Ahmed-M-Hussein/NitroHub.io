@@ -1,7 +1,7 @@
 {
   "name": "Visual Studio",
   "category": "Development",
-  "description": "Controls and shortcuts for Visual Studio. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Visual Studio. Requires NitroHub pack v2.",
   "color": "#5C2D91",
   "icon": "code",
   "platforms": [
@@ -13,6 +13,6 @@
     "Visual Studio 2019",
     "devenv"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

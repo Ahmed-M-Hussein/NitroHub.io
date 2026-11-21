@@ -1,7 +1,7 @@
 {
   "name": "Visual Studio Code",
   "category": "Development",
-  "description": "Controls and shortcuts for Visual Studio Code. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Visual Studio Code. Requires NitroHub pack v2.",
   "color": "#007ACC",
   "icon": "code",
   "platforms": [
@@ -11,6 +11,6 @@
     "Visual Studio Code",
     "Code"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

@@ -1,0 +1,25 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Docker Desktop",
+  "items": [
+    {
+      "type": "app",
+      "label": "Docker Desktop",
+      "appName": "Docker Desktop",
+      "icon": "launch"
+    },
+    {
+      "type": "control",
+      "label": "Host CPU",
+      "icon": "cpu",
+      "controlKind": "meter",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "meterSource": "cpu"
+      }
+    }
+  ]
+}

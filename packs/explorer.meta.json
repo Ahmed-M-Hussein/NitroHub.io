@@ -1,7 +1,7 @@
 {
   "name": "File Explorer",
   "category": "Windows tools",
-  "description": "Controls and shortcuts for File Explorer. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for File Explorer. Requires NitroHub pack v2.",
   "color": "#E2A92A",
   "icon": "settings",
   "platforms": [
@@ -11,6 +11,6 @@
     "File Explorer",
     "explorer"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

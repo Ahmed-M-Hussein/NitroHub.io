@@ -5,7 +5,7 @@
       "id": "ableton",
       "name": "Ableton Live",
       "category": "Creative",
-      "description": "Controls and shortcuts for Ableton Live. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Ableton Live. Requires NitroHub pack v2.",
       "color": "#1F1F1F",
       "icon": "palette",
       "platforms": [
@@ -18,18 +18,18 @@
         "Ableton Live 11 Suite",
         "Ableton Live 12 Suite"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 17,
       "formatVersion": 2,
-      "file": "packs/ableton.nitrodeck-pack.json",
-      "sha256": "abebfab6f9292376070c7047f5189896a44c0b20aa60fba87717aaa6add84024"
+      "file": "packs/ableton.nitrohub-pack.json",
+      "sha256": "bc87800545ed9c1d4035ac4d1df7d041306b41e0ccdde52806d5f67b63fae81c"
     },
     {
       "id": "acrobat",
       "name": "Adobe Acrobat",
       "category": "Notes and documents",
-      "description": "Controls and shortcuts for Adobe Acrobat. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Adobe Acrobat. Requires NitroHub pack v2.",
       "color": "#B30B00",
       "icon": "notes",
       "platforms": [
@@ -44,18 +44,18 @@
         "AcroRd32",
         "Acrobat.exe"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 13,
       "formatVersion": 2,
-      "file": "packs/acrobat.nitrodeck-pack.json",
-      "sha256": "4347d92e40ef19dbd8cfcdfe334708ac043ffb1cb78a5dc83b81b0ec8348bc38"
+      "file": "packs/acrobat.nitrohub-pack.json",
+      "sha256": "2926b381ea10f09ec348b979a40af6fedd1a0ed3289bb124573ca1d59f6a9e7c"
     },
     {
       "id": "androidstudio",
       "name": "Android Studio",
       "category": "Development",
-      "description": "Controls and shortcuts for Android Studio. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Android Studio. Requires NitroHub pack v2.",
       "color": "#3DDC84",
       "icon": "code",
       "platforms": [
@@ -65,18 +65,18 @@
         "Android Studio",
         "studio64"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 22,
       "formatVersion": 2,
-      "file": "packs/androidstudio.nitrodeck-pack.json",
-      "sha256": "15b00eca6bc0554380454cbf953004932421cfb92906dcf751c928c3c52b7cd1"
+      "file": "packs/androidstudio.nitrohub-pack.json",
+      "sha256": "7dac046bc940ecbde84db86645f23ca256f06fcc0288663b8b1ca74dcfa21aff"
     },
     {
       "id": "audacity",
       "name": "Audacity",
       "category": "Creative",
-      "description": "Controls and shortcuts for Audacity. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Audacity. Requires NitroHub pack v2.",
       "color": "#1E2A78",
       "icon": "palette",
       "platforms": [
@@ -86,18 +86,18 @@
       "match": [
         "Audacity"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 15,
       "formatVersion": 2,
-      "file": "packs/audacity.nitrodeck-pack.json",
-      "sha256": "ae471b72eca6fdda7e916518a336a67c91bedf115c9fdf87536110b497774b02"
+      "file": "packs/audacity.nitrohub-pack.json",
+      "sha256": "a8a3dfc0aa24c54e5083e7a2fb76d473bf2adfc86fe02c5d7261a5e585c82b3d"
     },
     {
       "id": "blender",
       "name": "Blender",
       "category": "Creative",
-      "description": "Controls and shortcuts for Blender. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Blender. Requires NitroHub pack v2.",
       "color": "#3A3A3A",
       "icon": "palette",
       "platforms": [
@@ -108,18 +108,18 @@
         "Blender",
         "blender-launcher"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 19,
       "formatVersion": 2,
-      "file": "packs/blender.nitrodeck-pack.json",
-      "sha256": "f3134790cf2516896e54421fb0c316275b8d8bfa6b0a248264cae7d000e0d743"
+      "file": "packs/blender.nitrohub-pack.json",
+      "sha256": "e4d8cfda3f49a48714d71dc3bf5f30eae38b38b75d0ab29b96b48c362aa73b41"
     },
     {
       "id": "canva",
       "name": "Canva",
       "category": "Creative",
-      "description": "Controls and shortcuts for Canva. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Canva. Requires NitroHub pack v2.",
       "color": "#00C4CC",
       "icon": "palette",
       "platforms": [
@@ -129,18 +129,18 @@
       "match": [
         "Canva"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 16,
       "formatVersion": 2,
-      "file": "packs/canva.nitrodeck-pack.json",
-      "sha256": "b9dc3755f9cbb6b61350a99221a64969b40e30bd4c56cc59dfca11fc75ad2bed"
+      "file": "packs/canva.nitrohub-pack.json",
+      "sha256": "1706c01966372864eddbc40d6a8dacf363ea8a8a28edd2476e78bbd9d5c03c96"
     },
     {
       "id": "chatgpt",
       "name": "ChatGPT",
       "category": "AI",
-      "description": "Controls and shortcuts for ChatGPT. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for ChatGPT. Requires NitroHub pack v2.",
       "color": "#10A37F",
       "icon": "sparkle",
       "platforms": [
@@ -150,18 +150,18 @@
       "match": [
         "ChatGPT"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 10,
       "formatVersion": 2,
-      "file": "packs/chatgpt.nitrodeck-pack.json",
-      "sha256": "44b2e15709bba9ed01897ce2b5166e70b5e6a2bc569bfa2ddfe1d1c7ecf827f2"
+      "file": "packs/chatgpt.nitrohub-pack.json",
+      "sha256": "2fc287338425ca963a08e510c49307f26dd2ddcc28626ad0af7b5663b8f74330"
     },
     {
       "id": "chrome",
       "name": "Google Chrome",
       "category": "Browsers",
-      "description": "Controls and shortcuts for Google Chrome. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Google Chrome. Requires NitroHub pack v2.",
       "color": "#1A73E8",
       "icon": "globe",
       "platforms": [
@@ -172,18 +172,18 @@
         "Google Chrome",
         "Chrome"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 18,
       "formatVersion": 2,
-      "file": "packs/chrome.nitrodeck-pack.json",
-      "sha256": "a01202e9d4a2f094f90f09cc9e558a75ff7d814970d42c5e165ee30424f84748"
+      "file": "packs/chrome.nitrohub-pack.json",
+      "sha256": "b64fb60e0e417dc077ef5bbf6c0f737dab633fd4537cf22203163b90773a7193"
     },
     {
       "id": "claude",
       "name": "Claude",
       "category": "AI",
-      "description": "Controls and shortcuts for Claude. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Claude. Requires NitroHub pack v2.",
       "color": "#C15F3C",
       "icon": "sparkle",
       "platforms": [
@@ -193,18 +193,18 @@
       "match": [
         "Claude"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 5,
       "formatVersion": 2,
-      "file": "packs/claude.nitrodeck-pack.json",
-      "sha256": "08bd91094603c133b3ad36c9ff254da31d0bbc74fdb13cc44ac9ac9256e43404"
+      "file": "packs/claude.nitrohub-pack.json",
+      "sha256": "62a7576dd21fc1a36305b6a81938e92e344d3a358059b242cbed6efe987c70d7"
     },
     {
       "id": "cursor",
       "name": "Cursor",
       "category": "AI",
-      "description": "Controls and shortcuts for Cursor. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Cursor. Requires NitroHub pack v2.",
       "color": "#3B3B3B",
       "icon": "sparkle",
       "platforms": [
@@ -213,18 +213,18 @@
       "match": [
         "Cursor"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 13,
       "formatVersion": 2,
-      "file": "packs/cursor.nitrodeck-pack.json",
-      "sha256": "086bedb5ab51e3083eb27b150f0e4e71dde929544d8d702baedfa9126405ee09"
+      "file": "packs/cursor.nitrohub-pack.json",
+      "sha256": "12a4855c3f863ecb3b8786b365739fd017696394cb084a10c65b84c93db5253d"
     },
     {
       "id": "discord",
       "name": "Discord",
       "category": "Gaming and chat",
-      "description": "Controls and shortcuts for Discord. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Discord. Requires NitroHub pack v2.",
       "color": "#5865F2",
       "icon": "gamepad",
       "platforms": [
@@ -234,18 +234,18 @@
       "match": [
         "Discord"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 14,
       "formatVersion": 2,
-      "file": "packs/discord.nitrodeck-pack.json",
-      "sha256": "7b6de4e6b9b734f3e97d21d6f42d01b5fc0f4dbd88e9908c8b0c02fec041f36a"
+      "file": "packs/discord.nitrohub-pack.json",
+      "sha256": "c6c61668eb5730bcddc2702ce337b969b7fc6939573d4c427bca909fccd87ed1"
     },
     {
       "id": "docker",
       "name": "Docker Desktop",
       "category": "Development",
-      "description": "Controls and shortcuts for Docker Desktop. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Docker Desktop. Requires NitroHub pack v2.",
       "color": "#2496ED",
       "icon": "code",
       "platforms": [
@@ -256,18 +256,18 @@
         "Docker Desktop",
         "Docker"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 2,
       "formatVersion": 2,
-      "file": "packs/docker.nitrodeck-pack.json",
-      "sha256": "e3cc1f5869ca2dd55872f756a7fb0048e0bbe50369134f85268d3e14bafc2d1c"
+      "file": "packs/docker.nitrohub-pack.json",
+      "sha256": "17fc150ad474d5f5638dcbdecc5b3c73a6cf620e27d0a2a2d0290bd39776cf5b"
     },
     {
       "id": "edge",
       "name": "Microsoft Edge",
       "category": "Browsers",
-      "description": "Controls and shortcuts for Microsoft Edge. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Microsoft Edge. Requires NitroHub pack v2.",
       "color": "#0C7FB8",
       "icon": "globe",
       "platforms": [
@@ -278,18 +278,18 @@
         "Edge",
         "msedge"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 20,
       "formatVersion": 2,
-      "file": "packs/edge.nitrodeck-pack.json",
-      "sha256": "5f76c56781b26f741bfd8ec5834784106343370043c01c96ff0fd3e7b1f8b3b4"
+      "file": "packs/edge.nitrohub-pack.json",
+      "sha256": "221dad452f6fec1065b51611c86be3391a91e1ec9ad0337f6127e2c4e1a14116"
     },
     {
       "id": "excel",
       "name": "Microsoft Excel",
       "category": "Microsoft Office",
-      "description": "Controls and shortcuts for Microsoft Excel. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Microsoft Excel. Requires NitroHub pack v2.",
       "color": "#217346",
       "icon": "document",
       "platforms": [
@@ -300,18 +300,18 @@
         "Microsoft Excel",
         "EXCEL"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 21,
       "formatVersion": 2,
-      "file": "packs/excel.nitrodeck-pack.json",
-      "sha256": "661a9b9d1572270cc458256cf19af3ee0af6318a4bce7d2704dd4ea7627e6030"
+      "file": "packs/excel.nitrohub-pack.json",
+      "sha256": "2c4a4117c4bc8b535f972014a83b96b02b18648af54b0943a286fccdea12a224"
     },
     {
       "id": "explorer",
       "name": "File Explorer",
       "category": "Windows tools",
-      "description": "Controls and shortcuts for File Explorer. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for File Explorer. Requires NitroHub pack v2.",
       "color": "#E2A92A",
       "icon": "settings",
       "platforms": [
@@ -321,18 +321,18 @@
         "File Explorer",
         "explorer"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 13,
       "formatVersion": 2,
-      "file": "packs/explorer.nitrodeck-pack.json",
-      "sha256": "de5513f3b3e86ef1e456b6742b25e8b68dad16e8e2bdd2fe4be28c30b7f64030"
+      "file": "packs/explorer.nitrohub-pack.json",
+      "sha256": "db53f8fe50df102c5d1a69b2c6f3c0fc85f862bf9648469d6ddee4089cd98bb9"
     },
     {
       "id": "figma",
       "name": "Figma",
       "category": "Creative",
-      "description": "Controls and shortcuts for Figma. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Figma. Requires NitroHub pack v2.",
       "color": "#1E1E1E",
       "icon": "palette",
       "platforms": [
@@ -342,18 +342,18 @@
       "match": [
         "Figma"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 24,
       "formatVersion": 2,
-      "file": "packs/figma.nitrodeck-pack.json",
-      "sha256": "1640eb5861cf00418882578014143db9a942dcac00001313cbf3b5b245a674d5"
+      "file": "packs/figma.nitrohub-pack.json",
+      "sha256": "dc1a04eec068ed7d12589b806fa1ae3144336e4f489887a8530fb270eefa258c"
     },
     {
       "id": "firefox",
       "name": "Mozilla Firefox",
       "category": "Browsers",
-      "description": "Controls and shortcuts for Mozilla Firefox. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Mozilla Firefox. Requires NitroHub pack v2.",
       "color": "#E66000",
       "icon": "globe",
       "platforms": [
@@ -363,18 +363,18 @@
         "Firefox",
         "Mozilla Firefox"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 20,
       "formatVersion": 2,
-      "file": "packs/firefox.nitrodeck-pack.json",
-      "sha256": "39638421d1ac2db7e0e2172a29414572f475d5473f20fac9136873c4be094e28"
+      "file": "packs/firefox.nitrohub-pack.json",
+      "sha256": "e90be549849d7a283351e19d3d448abfa8cb4d4efa14623aaef3473bbfcaf838"
     },
     {
       "id": "flstudio",
       "name": "FL Studio",
       "category": "Creative",
-      "description": "Controls and shortcuts for FL Studio. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for FL Studio. Requires NitroHub pack v2.",
       "color": "#F08A24",
       "icon": "palette",
       "platforms": [
@@ -387,18 +387,18 @@
         "FL Studio 21",
         "FL Studio 2024"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 14,
       "formatVersion": 2,
-      "file": "packs/flstudio.nitrodeck-pack.json",
-      "sha256": "a2337fcc14089ac9802be988b0082e647dfd26a23b91a64e489206f1b8d1eab9"
+      "file": "packs/flstudio.nitrohub-pack.json",
+      "sha256": "02dfe0570cbb2fa29b9a176cbe9ffbb53c50db44da8b73318e133095ec6f760b"
     },
     {
       "id": "gamebar",
       "name": "Xbox Game Bar",
       "category": "Gaming and chat",
-      "description": "Controls and shortcuts for Xbox Game Bar. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Xbox Game Bar. Requires NitroHub pack v2.",
       "color": "#107C10",
       "icon": "gamepad",
       "platforms": [
@@ -409,18 +409,18 @@
         "Xbox Game Bar",
         "GameBar"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 2,
       "formatVersion": 2,
-      "file": "packs/gamebar.nitrodeck-pack.json",
-      "sha256": "23152323392c1247b476ca30c762659ebf99ac44f8a28e828c66a4b0332b2d62"
+      "file": "packs/gamebar.nitrohub-pack.json",
+      "sha256": "d887e1c8048fe7a4866f1d0732fda0c072aee3412a76fcf7b152d5a90326e5e7"
     },
     {
       "id": "githubdesktop",
       "name": "GitHub Desktop",
       "category": "Development",
-      "description": "Controls and shortcuts for GitHub Desktop. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for GitHub Desktop. Requires NitroHub pack v2.",
       "color": "#24292F",
       "icon": "code",
       "platforms": [
@@ -430,18 +430,18 @@
         "GitHub Desktop",
         "GitHubDesktop"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 14,
       "formatVersion": 2,
-      "file": "packs/githubdesktop.nitrodeck-pack.json",
-      "sha256": "76da7c3629bf9c75f6db68efd5f56b07e1f74e08138f38874bc8ad0a0f7b7ed5"
+      "file": "packs/githubdesktop.nitrohub-pack.json",
+      "sha256": "74759fba8d4b9025042ec4b2f3b282477cd96229cad998195b5e021e2f01bb87"
     },
     {
       "id": "illustrator",
       "name": "Adobe Illustrator",
       "category": "Creative",
-      "description": "Controls and shortcuts for Adobe Illustrator. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Adobe Illustrator. Requires NitroHub pack v2.",
       "color": "#330000",
       "icon": "palette",
       "platforms": [
@@ -452,18 +452,18 @@
         "Adobe Illustrator",
         "Illustrator"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 26,
       "formatVersion": 2,
-      "file": "packs/illustrator.nitrodeck-pack.json",
-      "sha256": "24817b328c34c4c30dfdae9bb48ddb604243091bc1ca87dc0e867eeff88fd1d3"
+      "file": "packs/illustrator.nitrohub-pack.json",
+      "sha256": "e22cff0f2ad90ebdc0143da8bf2018e8b6a57536c9a79b11601e007d8f34741e"
     },
     {
       "id": "jetbrains",
       "name": "JetBrains IDEs",
       "category": "Development",
-      "description": "Controls and shortcuts for JetBrains IDEs. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for JetBrains IDEs. Requires NitroHub pack v2.",
       "color": "#C2185B",
       "icon": "code",
       "platforms": [
@@ -482,18 +482,18 @@
         "pycharm64",
         "webstorm64"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 22,
       "formatVersion": 2,
-      "file": "packs/jetbrains.nitrodeck-pack.json",
-      "sha256": "801ed645ffa12e5664c9ee131c07b376887e0bcfa9e8718afe97ec622473b281"
+      "file": "packs/jetbrains.nitrohub-pack.json",
+      "sha256": "3e2710191ef49079591220884c7677e48ff30a03c8f2b1f23dd2dc91d234221a"
     },
     {
       "id": "notepadpp",
       "name": "Notepad++",
       "category": "Development",
-      "description": "Controls and shortcuts for Notepad++. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Notepad++. Requires NitroHub pack v2.",
       "color": "#3C8D2F",
       "icon": "code",
       "platforms": [
@@ -503,18 +503,18 @@
         "Notepad++",
         "notepad++"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 15,
       "formatVersion": 2,
-      "file": "packs/notepadpp.nitrodeck-pack.json",
-      "sha256": "a25f0d2f9cb98743fdb05cc608a4827b327f2a2ec47cd72d3bffe0e7652f2144"
+      "file": "packs/notepadpp.nitrohub-pack.json",
+      "sha256": "4eaccbdcb4da24667d689c6cf6829b8dba56e775f71cc42bd85d252b4e002fa3"
     },
     {
       "id": "notion",
       "name": "Notion",
       "category": "Notes and documents",
-      "description": "Controls and shortcuts for Notion. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Notion. Requires NitroHub pack v2.",
       "color": "#2B2B2B",
       "icon": "notes",
       "platforms": [
@@ -524,18 +524,18 @@
       "match": [
         "Notion"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 13,
       "formatVersion": 2,
-      "file": "packs/notion.nitrodeck-pack.json",
-      "sha256": "ec662da12fa563bfdd67398adac988b25bedc47f9097ba619a425b29b066fd83"
+      "file": "packs/notion.nitrohub-pack.json",
+      "sha256": "9a9b0c1b6ebbb0d4cc8de0a99a6a00c8f37e7e21c2fe4dee4e7829d0fe3ea2ce"
     },
     {
       "id": "obs",
       "name": "OBS Studio",
       "category": "Streaming and media",
-      "description": "Controls and shortcuts for OBS Studio. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for OBS Studio. Requires NitroHub pack v2.",
       "color": "#3A3A3A",
       "icon": "broadcast",
       "platforms": [
@@ -547,18 +547,18 @@
         "OBS",
         "obs64"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 7,
       "formatVersion": 2,
-      "file": "packs/obs.nitrodeck-pack.json",
-      "sha256": "61a21280e65bf3853106102d8a646e786d185327e9df80699fdcdc97e15ca1ef"
+      "file": "packs/obs.nitrohub-pack.json",
+      "sha256": "df33436c8208302dc3321b945585fbce06ce5238ca3bfef6c119e498837906cc"
     },
     {
       "id": "obsidian",
       "name": "Obsidian",
       "category": "Notes and documents",
-      "description": "Controls and shortcuts for Obsidian. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Obsidian. Requires NitroHub pack v2.",
       "color": "#6C31E3",
       "icon": "notes",
       "platforms": [
@@ -568,18 +568,18 @@
       "match": [
         "Obsidian"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 16,
       "formatVersion": 2,
-      "file": "packs/obsidian.nitrodeck-pack.json",
-      "sha256": "7bd30d70244490d26131d26b14de59fea74c167402e7b2d8e93e024bfbacaef1"
+      "file": "packs/obsidian.nitrohub-pack.json",
+      "sha256": "ecc8faa77c007b031b3876259372d4ca2ebba7448b87bd169f9cfa008f0c1cd2"
     },
     {
       "id": "outlook",
       "name": "Microsoft Outlook",
       "category": "Microsoft Office",
-      "description": "Controls and shortcuts for Microsoft Outlook. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Microsoft Outlook. Requires NitroHub pack v2.",
       "color": "#0F6CBD",
       "icon": "document",
       "platforms": [
@@ -591,18 +591,18 @@
         "OUTLOOK",
         "olk"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 17,
       "formatVersion": 2,
-      "file": "packs/outlook.nitrodeck-pack.json",
-      "sha256": "66bf33ca72a092f8d5f8e8b2dddcfecae3043807c35f8e353cd3788292215e7d"
+      "file": "packs/outlook.nitrohub-pack.json",
+      "sha256": "7f58a4706ef5e1dac5bbecd53e0fcf64ae79e175cfce7676aab46278f94f8da9"
     },
     {
       "id": "photoshop",
       "name": "Adobe Photoshop",
       "category": "Creative",
-      "description": "Controls and shortcuts for Adobe Photoshop. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Adobe Photoshop. Requires NitroHub pack v2.",
       "color": "#001E36",
       "icon": "palette",
       "platforms": [
@@ -613,18 +613,18 @@
         "Adobe Photoshop",
         "Photoshop"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 28,
       "formatVersion": 2,
-      "file": "packs/photoshop.nitrodeck-pack.json",
-      "sha256": "48d6f2f6a92ba45131cade04e1d5ef0ba66df2990c1d594d0b5a4a53f62b6327"
+      "file": "packs/photoshop.nitrohub-pack.json",
+      "sha256": "b411239e55565db280e7f5f22e5eb43af0344081d52946c80d59078248eebe1f"
     },
     {
       "id": "postman",
       "name": "Postman",
       "category": "Development",
-      "description": "Controls and shortcuts for Postman. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Postman. Requires NitroHub pack v2.",
       "color": "#FF6C37",
       "icon": "code",
       "platforms": [
@@ -634,18 +634,18 @@
       "match": [
         "Postman"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 13,
       "formatVersion": 2,
-      "file": "packs/postman.nitrodeck-pack.json",
-      "sha256": "d455e6b09bb45043b22e2f8755b7d0504ac039403ed8d6e9c705cd86bcebd3d2"
+      "file": "packs/postman.nitrohub-pack.json",
+      "sha256": "e25517ddccdb2db99d0ab49a2b37afc27d4af4674ba20164b303c6afa0893d25"
     },
     {
       "id": "powerpoint",
       "name": "Microsoft PowerPoint",
       "category": "Microsoft Office",
-      "description": "Controls and shortcuts for Microsoft PowerPoint. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Microsoft PowerPoint. Requires NitroHub pack v2.",
       "color": "#C43E1C",
       "icon": "document",
       "platforms": [
@@ -656,18 +656,18 @@
         "Microsoft PowerPoint",
         "POWERPNT"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 13,
       "formatVersion": 2,
-      "file": "packs/powerpoint.nitrodeck-pack.json",
-      "sha256": "1b3fcb10f292a09767dc2ea9d9e7698315de4a7345b64a3f7db4f24d571ca83a"
+      "file": "packs/powerpoint.nitrohub-pack.json",
+      "sha256": "ef4ab66830e55316d803de12d21a29ba4da21111bfe39dce060a422d1c9f9996"
     },
     {
       "id": "powertoys",
       "name": "PowerToys",
       "category": "Windows tools",
-      "description": "Controls and shortcuts for PowerToys. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for PowerToys. Requires NitroHub pack v2.",
       "color": "#0F6CBD",
       "icon": "settings",
       "platforms": [
@@ -678,18 +678,18 @@
         "PowerToys.PowerLauncher",
         "PowerToys.Settings"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 3,
       "formatVersion": 2,
-      "file": "packs/powertoys.nitrodeck-pack.json",
-      "sha256": "c7818834e221fdcb7f83e4fdd437114ce77b66bc7ea16cec1c8b267ed0a8478f"
+      "file": "packs/powertoys.nitrohub-pack.json",
+      "sha256": "5441a77283048268ea7120fa9b9608f070b79df4b511cb1f84337360d8aa2868"
     },
     {
       "id": "premiere",
       "name": "Adobe Premiere Pro",
       "category": "Creative",
-      "description": "Controls and shortcuts for Adobe Premiere Pro. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Adobe Premiere Pro. Requires NitroHub pack v2.",
       "color": "#00005B",
       "icon": "palette",
       "platforms": [
@@ -702,18 +702,18 @@
         "Adobe Premiere Pro 2024",
         "Adobe Premiere Pro 2025"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 25,
       "formatVersion": 2,
-      "file": "packs/premiere.nitrodeck-pack.json",
-      "sha256": "ee911a9a6c072e767785bfbb45fb9f975af5848e00621e07eb3d536da395be6c"
+      "file": "packs/premiere.nitrohub-pack.json",
+      "sha256": "5400417a78ccd0dcd7d4249f94c004c3dc65ddb1ea20c9b30b7c9aa0a848a846"
     },
     {
       "id": "resolve",
       "name": "DaVinci Resolve",
       "category": "Creative",
-      "description": "Controls and shortcuts for DaVinci Resolve. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for DaVinci Resolve. Requires NitroHub pack v2.",
       "color": "#1B1B1B",
       "icon": "palette",
       "platforms": [
@@ -724,18 +724,18 @@
         "DaVinci Resolve",
         "Resolve"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 27,
       "formatVersion": 2,
-      "file": "packs/resolve.nitrodeck-pack.json",
-      "sha256": "70c79401b41e7a4d3e06d6dd985377a5875ca23cdb7438c89fd9f8b7ca86a018"
+      "file": "packs/resolve.nitrohub-pack.json",
+      "sha256": "c5adceef4b66ce9cbb6e9227b1af3f07e9838691ec957d345d069794bf0f8a53"
     },
     {
       "id": "slack",
       "name": "Slack",
       "category": "Gaming and chat",
-      "description": "Controls and shortcuts for Slack. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Slack. Requires NitroHub pack v2.",
       "color": "#611F69",
       "icon": "gamepad",
       "platforms": [
@@ -745,18 +745,18 @@
       "match": [
         "Slack"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 13,
       "formatVersion": 2,
-      "file": "packs/slack.nitrodeck-pack.json",
-      "sha256": "ae6fb353bfef92bca299d224279a9d702a2cae50fff994874c49c264b71656f4"
+      "file": "packs/slack.nitrohub-pack.json",
+      "sha256": "0ad642b6e64af9a42846e9298666353d5f49ea33b923ecd631cd0988c7fc5c40"
     },
     {
       "id": "spotify",
       "name": "Spotify",
       "category": "Streaming and media",
-      "description": "Controls and shortcuts for Spotify. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Spotify. Requires NitroHub pack v2.",
       "color": "#1DB954",
       "icon": "broadcast",
       "platforms": [
@@ -766,18 +766,18 @@
       "match": [
         "Spotify"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 11,
       "formatVersion": 2,
-      "file": "packs/spotify.nitrodeck-pack.json",
-      "sha256": "4e17549d7a5757ffad8018a76921e4b13e78ad366a2e3d30c56082006d5c4b10"
+      "file": "packs/spotify.nitrohub-pack.json",
+      "sha256": "e685d6a9ed1ff6147d6218dad4bd69ca326459385a9501a630e77e47911ab591"
     },
     {
       "id": "steam",
       "name": "Steam",
       "category": "Gaming and chat",
-      "description": "Controls and shortcuts for Steam. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Steam. Requires NitroHub pack v2.",
       "color": "#2A475E",
       "icon": "gamepad",
       "platforms": [
@@ -787,18 +787,18 @@
       "match": [
         "Steam"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 4,
       "formatVersion": 2,
-      "file": "packs/steam.nitrodeck-pack.json",
-      "sha256": "1fb4ff9cba233a506adecbf7aa33f30c0ec5ebea4222d67fafbf98561b010a74"
+      "file": "packs/steam.nitrohub-pack.json",
+      "sha256": "42f4a6abdfdd205925cb81bb82ed4cc7a1b21e6c0d12ba695e0a6f0c7f95e381"
     },
     {
       "id": "sublime",
       "name": "Sublime Text",
       "category": "Development",
-      "description": "Controls and shortcuts for Sublime Text. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Sublime Text. Requires NitroHub pack v2.",
       "color": "#FF9800",
       "icon": "code",
       "platforms": [
@@ -808,18 +808,18 @@
         "Sublime Text",
         "sublime_text"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 17,
       "formatVersion": 2,
-      "file": "packs/sublime.nitrodeck-pack.json",
-      "sha256": "b4fe1f89a1dafaab6b9e1721cb9a6469bf7f9e4a0fd852eb766b7acf4738113f"
+      "file": "packs/sublime.nitrohub-pack.json",
+      "sha256": "5b05329cf17525f369c6f554e479099c31b1ff1658bb4fdf42d75cce368787d2"
     },
     {
       "id": "taskmanager",
       "name": "Task Manager",
       "category": "Windows tools",
-      "description": "Controls and shortcuts for Task Manager. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Task Manager. Requires NitroHub pack v2.",
       "color": "#2D2D2D",
       "icon": "settings",
       "platforms": [
@@ -829,18 +829,18 @@
         "Task Manager",
         "Taskmgr"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 5,
       "formatVersion": 2,
-      "file": "packs/taskmanager.nitrodeck-pack.json",
-      "sha256": "43dbccc0ec7fb645cd83441276b15c5e731c7b5de35dc5f130cc6660924b9116"
+      "file": "packs/taskmanager.nitrohub-pack.json",
+      "sha256": "fffb3c6b5025f7e2f2f63c9566631d8fbe9a985b6eb74f23665771bedf3848ef"
     },
     {
       "id": "teams",
       "name": "Microsoft Teams",
       "category": "Microsoft Office",
-      "description": "Controls and shortcuts for Microsoft Teams. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Microsoft Teams. Requires NitroHub pack v2.",
       "color": "#5B5FC7",
       "icon": "document",
       "platforms": [
@@ -851,18 +851,18 @@
         "Microsoft Teams",
         "ms-teams"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 17,
       "formatVersion": 2,
-      "file": "packs/teams.nitrodeck-pack.json",
-      "sha256": "ca5a219139f57b3b7949ae8e6036b87faef909cce58fe8caaa105310d202df3f"
+      "file": "packs/teams.nitrohub-pack.json",
+      "sha256": "84ee4e38d675cdcd8965c2e0f3c6ddd24d6868d959485e3980133879326037e1"
     },
     {
       "id": "terminal",
       "name": "Windows Terminal",
       "category": "Development",
-      "description": "Controls and shortcuts for Windows Terminal. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Windows Terminal. Requires NitroHub pack v2.",
       "color": "#333333",
       "icon": "code",
       "platforms": [
@@ -874,18 +874,18 @@
         "WindowsTerminal",
         "wt"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 22,
       "formatVersion": 2,
-      "file": "packs/terminal.nitrodeck-pack.json",
-      "sha256": "0f67c56aa145d078b8c7e63914d54b55dad7041c03b5f672edaf312cd8f94d7b"
+      "file": "packs/terminal.nitrohub-pack.json",
+      "sha256": "b3d7177f2aa27500c8db8d6ee2951abef847e109567750cab6c0f92200100e0f"
     },
     {
       "id": "todoist",
       "name": "Todoist",
       "category": "Notes and documents",
-      "description": "Controls and shortcuts for Todoist. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Todoist. Requires NitroHub pack v2.",
       "color": "#E44332",
       "icon": "notes",
       "platforms": [
@@ -895,18 +895,18 @@
       "match": [
         "Todoist"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 6,
       "formatVersion": 2,
-      "file": "packs/todoist.nitrodeck-pack.json",
-      "sha256": "34e6981b82dd41918e4a06129924cff1417f89303d9da7d4c7c14b30780e6320"
+      "file": "packs/todoist.nitrohub-pack.json",
+      "sha256": "2b5c3ac7310c662ed84a890c28986a2f147c79a49220e65a7ebd356269c86ede"
     },
     {
       "id": "unity",
       "name": "Unity",
       "category": "Game development",
-      "description": "Controls and shortcuts for Unity. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Unity. Requires NitroHub pack v2.",
       "color": "#222222",
       "icon": "cube",
       "platforms": [
@@ -918,18 +918,18 @@
         "Unity Hub",
         "Unity Editor"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 24,
       "formatVersion": 2,
-      "file": "packs/unity.nitrodeck-pack.json",
-      "sha256": "73c575faf7efb8dd2aaf36fa297705679251e63b2530c357c811fe5c82b1b07b"
+      "file": "packs/unity.nitrohub-pack.json",
+      "sha256": "2360a68845020fe2e54dc7b636ced0689f5bcb0a7b4e3b4dd9137bfa17249c83"
     },
     {
       "id": "unreal",
       "name": "Unreal Engine",
       "category": "Game development",
-      "description": "Controls and shortcuts for Unreal Engine. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Unreal Engine. Requires NitroHub pack v2.",
       "color": "#0D1117",
       "icon": "cube",
       "platforms": [
@@ -942,18 +942,18 @@
         "Unreal Engine",
         "Epic Games Launcher"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 18,
       "formatVersion": 2,
-      "file": "packs/unreal.nitrodeck-pack.json",
-      "sha256": "728f0412e6fc1afbc21e44b11736f0e98727a07e3f3cc54befa6d58b8f23d3d9"
+      "file": "packs/unreal.nitrohub-pack.json",
+      "sha256": "5da4a53a6fdfd71b6bf832ca7ffaf4679c18bec68b86bb74255b6f6260b44de3"
     },
     {
       "id": "visualstudio",
       "name": "Visual Studio",
       "category": "Development",
-      "description": "Controls and shortcuts for Visual Studio. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Visual Studio. Requires NitroHub pack v2.",
       "color": "#5C2D91",
       "icon": "code",
       "platforms": [
@@ -965,18 +965,18 @@
         "Visual Studio 2019",
         "devenv"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 16,
       "formatVersion": 2,
-      "file": "packs/visualstudio.nitrodeck-pack.json",
-      "sha256": "ba5c5158bd83ea1d46ebe43894401a8b0dbc2fe6d5ebbd2ab26815798750d43b"
+      "file": "packs/visualstudio.nitrohub-pack.json",
+      "sha256": "d06bc333f82c1042e6f1853f3a0b02e157b87f55fe639bb46110f8c23ae05d7d"
     },
     {
       "id": "vlc",
       "name": "VLC media player",
       "category": "Streaming and media",
-      "description": "Controls and shortcuts for VLC media player. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for VLC media player. Requires NitroHub pack v2.",
       "color": "#FF8800",
       "icon": "broadcast",
       "platforms": [
@@ -987,18 +987,18 @@
         "VLC",
         "vlc"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 21,
       "formatVersion": 2,
-      "file": "packs/vlc.nitrodeck-pack.json",
-      "sha256": "f5da98aaf40028aa5354eac43801259a3a3356f2901b94a7cddf80c068952cb6"
+      "file": "packs/vlc.nitrohub-pack.json",
+      "sha256": "4842733d917f52c8a661362479df4bb991d2ca6a3edc7decc168e53c44b393d1"
     },
     {
       "id": "vscode",
       "name": "Visual Studio Code",
       "category": "Development",
-      "description": "Controls and shortcuts for Visual Studio Code. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Visual Studio Code. Requires NitroHub pack v2.",
       "color": "#007ACC",
       "icon": "code",
       "platforms": [
@@ -1008,18 +1008,18 @@
         "Visual Studio Code",
         "Code"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 30,
       "formatVersion": 2,
-      "file": "packs/vscode.nitrodeck-pack.json",
-      "sha256": "a90776382907a8e46ab5b3bf0ae7327089d55b4af389067566be921c3f6f1130"
+      "file": "packs/vscode.nitrohub-pack.json",
+      "sha256": "4933e459ec3dad4016293ad635b73d7c74b072e6ce88b8531c60c4b0a8ba11bf"
     },
     {
       "id": "whatsapp",
       "name": "WhatsApp",
       "category": "Gaming and chat",
-      "description": "Controls and shortcuts for WhatsApp. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for WhatsApp. Requires NitroHub pack v2.",
       "color": "#25D366",
       "icon": "gamepad",
       "platforms": [
@@ -1028,18 +1028,18 @@
       "match": [
         "WhatsApp"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 11,
       "formatVersion": 2,
-      "file": "packs/whatsapp.nitrodeck-pack.json",
-      "sha256": "df576d56634de48c2c2ac8b9aae06fa6ab583642aadabc9a34b752daf7df35a7"
+      "file": "packs/whatsapp.nitrohub-pack.json",
+      "sha256": "1ae0f5bfe198fd219b2e139aaf451e4ddfc0904f9c39f5346cd0293d736c3e68"
     },
     {
       "id": "windowssettings",
       "name": "Windows Settings",
       "category": "Windows tools",
-      "description": "Controls and shortcuts for Windows Settings. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Windows Settings. Requires NitroHub pack v2.",
       "color": "#0F6CBD",
       "icon": "settings",
       "platforms": [
@@ -1048,18 +1048,18 @@
       "match": [
         "Settings"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 3,
       "formatVersion": 2,
-      "file": "packs/windowssettings.nitrodeck-pack.json",
-      "sha256": "fafc7f323308f491a87179c7dd818fb10202e862d950dffecf284a03cfb5fd70"
+      "file": "packs/windowssettings.nitrohub-pack.json",
+      "sha256": "d6f8edf067d917d744e74a078d632493dddb17fe3fa1476b2823a76e85ff831b"
     },
     {
       "id": "word",
       "name": "Microsoft Word",
       "category": "Microsoft Office",
-      "description": "Controls and shortcuts for Microsoft Word. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Microsoft Word. Requires NitroHub pack v2.",
       "color": "#2B579A",
       "icon": "document",
       "platforms": [
@@ -1070,18 +1070,18 @@
         "Microsoft Word",
         "WINWORD"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 24,
       "formatVersion": 2,
-      "file": "packs/word.nitrodeck-pack.json",
-      "sha256": "852bb1b228c18d0b518368afcfd3b742872bbee0dad6a8059ee435c20f7e3099"
+      "file": "packs/word.nitrohub-pack.json",
+      "sha256": "9596576ac907a00d60092ed7745174df3b85e7c654576a88d7775ae9a84927ac"
     },
     {
       "id": "zoom",
       "name": "Zoom",
       "category": "Gaming and chat",
-      "description": "Controls and shortcuts for Zoom. Requires NitroDeck pack v2.",
+      "description": "Controls and shortcuts for Zoom. Requires NitroHub pack v2.",
       "color": "#2D8CFF",
       "icon": "gamepad",
       "platforms": [
@@ -1092,12 +1092,12 @@
         "Zoom Workplace",
         "Zoom Meetings"
       ],
-      "author": "NitroDeck",
+      "author": "NitroHub",
       "official": true,
       "items": 12,
       "formatVersion": 2,
-      "file": "packs/zoom.nitrodeck-pack.json",
-      "sha256": "82edca05abe45d6bd8d6f38c9398de6465d65eb8ce292dfd826b1c6fbd26c471"
+      "file": "packs/zoom.nitrohub-pack.json",
+      "sha256": "a95e7143fd2439cd929ad375d549126e47f3765cf804413b71a513d4b2862b72"
     }
   ]
 }

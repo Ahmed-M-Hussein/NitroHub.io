@@ -1,0 +1,158 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Audacity",
+  "items": [
+    {
+      "type": "app",
+      "label": "Audacity",
+      "appName": "Audacity",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Play / Stop",
+      "keys": {
+        "mods": [],
+        "key": "space"
+      },
+      "icon": "play-pause"
+    },
+    {
+      "type": "shortcut",
+      "label": "Record",
+      "keys": {
+        "mods": [],
+        "key": "r"
+      },
+      "icon": "record"
+    },
+    {
+      "type": "shortcut",
+      "label": "Pause",
+      "keys": {
+        "mods": [],
+        "key": "p"
+      },
+      "icon": "pause"
+    },
+    {
+      "type": "shortcut",
+      "label": "Stop",
+      "keys": {
+        "mods": [],
+        "key": "s"
+      },
+      "icon": "stop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Skip to start",
+      "keys": {
+        "mods": [],
+        "key": "home"
+      },
+      "icon": "star"
+    },
+    {
+      "type": "shortcut",
+      "label": "Skip to end",
+      "keys": {
+        "mods": [],
+        "key": "end"
+      },
+      "icon": "navigation"
+    },
+    {
+      "type": "shortcut",
+      "label": "Select all",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "a"
+      },
+      "icon": "selection"
+    },
+    {
+      "type": "shortcut",
+      "label": "Trim",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "t"
+      },
+      "icon": "crop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Silence",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "l"
+      },
+      "icon": "volume"
+    },
+    {
+      "type": "shortcut",
+      "label": "Split",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "i"
+      },
+      "icon": "split"
+    },
+    {
+      "type": "shortcut",
+      "label": "Fit project",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "f"
+      },
+      "icon": "fit"
+    },
+    {
+      "type": "shortcut",
+      "label": "Export",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "e"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
+    }
+  ]
+}

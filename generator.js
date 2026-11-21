@@ -78,13 +78,13 @@
     return row;
   }
 
-  function iconPicker(item){const select=el('select');select.setAttribute('aria-label','Control icon');for(const[id,glyph]of Object.entries(window.NitroDeckPack.icons))select.append(new Option(glyph+' '+id,id));select.value=item.icon??'code';select.addEventListener('change',()=>{item.icon=select.value;refresh();});return select;}
+  function iconPicker(item){const select=el('select');select.setAttribute('aria-label','Control icon');for(const[id,glyph]of Object.entries(window.NitroHubPack.icons))select.append(new Option(glyph+' '+id,id));select.value=item.icon??'code';select.addEventListener('change',()=>{item.icon=select.value;refresh();});return select;}
   function controlRow(item,list,index,onChange){
     const row=el('div','gen-row group'),head=el('div','gen-group-head');
     const label=el('input');label.value=item.label;label.setAttribute('aria-label','Control label');label.addEventListener('input',()=>{item.label=label.value;refresh();});
     head.append(el('span','mp-sub',item.controlKind??item.type),label,iconPicker(item),tools(list,index,onChange));
     const settings=el('textarea','gen-control-json');settings.setAttribute('aria-label','Typed control configuration');settings.value=JSON.stringify(item,null,2);
-    const apply=el('button','gen-small','Apply configuration');apply.type='button';apply.addEventListener('click',()=>{try{const changed=JSON.parse(settings.value);window.NitroDeckPack.validate({format:'nitrodeck-pack',version:2,title:'Preview',items:[changed]},{official:true});list[index]=changed;onChange();}catch(error){flash(error.message);}});
+    const apply=el('button','gen-small','Apply configuration');apply.type='button';apply.addEventListener('click',()=>{try{const changed=JSON.parse(settings.value);window.NitroHubPack.validate({format:'nitrohub-pack',version:2,title:'Preview',items:[changed]},{official:true});list[index]=changed;onChange();}catch(error){flash(error.message);}});
     row.append(head,settings,apply);return row;
   }
   function installControlLibrary(){
@@ -160,8 +160,8 @@
     state.items.forEach((item, n) => items.push(convert(item, item.type === "group" ? `Group ${n + 1}` : `Shortcut ${n + 1}`)));
     if (!items.length) problems.push("Add at least one control.");
     if (primaryCount(items) > 200) problems.push("Packs are limited to 200 controls.");
-    const pack = { format: "nitrodeck-pack", version: 2, title: name, items };
-    try { window.NitroDeckPack.validate(pack,{official:true}); } catch(error){problems.push(error.message);}
+    const pack = { format: "nitrohub-pack", version: 2, title: name, items };
+    try { window.NitroHubPack.validate(pack,{official:true}); } catch(error){problems.push(error.message);}
     const platforms = [f.mac.checked && "mac", f.win.checked && "windows"].filter(Boolean);
     const meta = { name, category: f.cat.value, description: f.desc.value.trim(), color: f.color.value, icon: ICONS[f.cat.value] ?? "app", platforms, match: [app || name].filter(Boolean), author: f.author.value.trim() };
     const json = JSON.stringify(pack, null, 2) + "\n";
@@ -195,7 +195,7 @@
     $("#prNote").textContent = ok
       ? "1. Download both files. 2. Click the GitHub button and drop them in. 3. Choose “Create a new branch and start a pull request”. The catalog updates after it is merged."
       : "Fix the items above to enable submitting.";
-    $("#packName").textContent = `packs/${out.id || "your-id"}.nitrodeck-pack.json`;
+    $("#packName").textContent = `packs/${out.id || "your-id"}.nitrohub-pack.json`;
     $("#metaName").textContent = `packs/${out.id || "your-id"}.meta.json`;
     $("#packJson").textContent = out.json;
     $("#metaJson").textContent = out.metaJson;
@@ -209,7 +209,7 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  $("#dlPack").addEventListener("click", () => last && download(`${last.id}.nitrodeck-pack.json`, last.json));
+  $("#dlPack").addEventListener("click", () => last && download(`${last.id}.nitrohub-pack.json`, last.json));
   $("#dlMeta").addEventListener("click", () => last && download(`${last.id}.meta.json`, last.metaJson));
   $("#copy").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(last.json); $("#copy").textContent = "Copied"; }
@@ -227,14 +227,14 @@
     if (!file || file.size > 1_048_576) return flash("Choose a pack file under 1 MB.");
     try {
       const data = JSON.parse(await file.text());
-      window.NitroDeckPack.validate(data);
+      window.NitroHubPack.validate(data);
       let app="";state.items=[];
       const withIcons=i=>({...structuredClone(i),icon:i.icon??(i.type==='group'?'group':'code'),...(i.items?{items:i.items.map(withIcons)}:{})});
       for(const item of data.items){if(item.type==='app'&&!app)app=item.appName??item.label;else state.items.push(withIcons(item));}
       f.name.value = String(data.title ?? "").slice(0, 60); f.appName.value = app.slice(0, 120);
       if (!f.id.value) f.id.value = slug(f.name.value);
       renderItems(); refresh();
-    } catch (_) { flash("That file is not a NitroDeck pack."); }
+    } catch (_) { flash("That file is not a NitroHub pack."); }
   });
 
   f.name.addEventListener("input", () => { if (!idTouched) f.id.value = slug(f.name.value); refresh(); });

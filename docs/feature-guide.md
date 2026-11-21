@@ -1,6 +1,6 @@
-# NitroDeck feature guide
+# NitroHub feature guide
 
-NitroDeck turns an iPad (or Android tablet) into a programmable control deck for Mac and Windows computers. This guide lists every feature and service in the repository, every customization and configuration surface, how the pieces connect, and how to get from zero to a working deck.
+NitroHub turns an iPad (or Android tablet) into a programmable control deck for Mac and Windows computers. This guide lists every feature and service in the repository, every customization and configuration surface, how the pieces connect, and how to get from zero to a working deck.
 
 An interactive version of this guide, with an explorable feature map, lives in [`site/`](../site/index.html) and is published to GitHub Pages by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
 
@@ -33,7 +33,7 @@ Sources for this guide: the root README, `docs/` (protocol, security, architectu
 
 ```mermaid
 mindmap
-  root((NitroDeck))
+  root((NitroHub))
     Connect
       Secure QR pairing
       Bonjour discovery
@@ -107,7 +107,7 @@ flowchart LR
   end
   subgraph Mac["Mac agent (Swift)"]
     MA["Menu bar app + Layout editor"]
-    MC["DevDeckCore services"]
+    MC["NitroHubCore services"]
   end
   subgraph Win["Windows agent (.NET 8)"]
     WA["WinUI tray app + console agent"]
@@ -140,13 +140,13 @@ sequenceDiagram
 
 ## Parts of the system
 
-NitroDeck ships as three apps: the **Mac agent**, the **Windows agent** and the **mobile app** (iPad and Android). The rows below mark the mobile app as "iPad app" because its source lives in `apps/ipad`.
+NitroHub ships as three apps: the **Mac agent**, the **Windows agent** and the **mobile app** (iPad and Android). The rows below mark the mobile app as "iPad app" because its source lives in `apps/ipad`.
 
 | Part | Path | Stack | Role |
 |---|---|---|---|
 | iPad app | `apps/ipad` | Expo, React Native 0.86, TypeScript | The deck, dashboards, workflow runner, sharing screen. Also builds for Android and runs in a browser through a loopback relay. |
-| Mac agent | `apps/mac-agent` | Swift 6, SwiftUI, AppKit | Menu bar app and Layout editor. Owns layouts, projects, workflows, credentials and every action. Targets: `DevDeckAgent` (UI), `DevDeckCore` (services). |
-| Windows agent | `apps/windows-agent` | .NET 8, WinUI 3 | `DevDeck.WindowsAgent` (console agent), `DevDeck.WinUIDesktop` (tray and settings app), `DevDeck.WindowsAgent.Tests`, Inno Setup installer. |
+| Mac agent | `apps/mac-agent` | Swift 6, SwiftUI, AppKit | Menu bar app and Layout editor. Owns layouts, projects, workflows, credentials and every action. Targets: `NitroHubAgent` (UI), `NitroHubCore` (services). |
+| Windows agent | `apps/windows-agent` | .NET 8, WinUI 3 | `NitroHub.WindowsAgent` (console agent), `NitroHub.WinUIDesktop` (tray and settings app), `NitroHub.WindowsAgent.Tests`, Inno Setup installer. |
 | Protocol | `packages/protocol` | TypeScript | Versioned message envelope and types shared with the Swift and C# models. `docs/protocol.md` is the source of truth. |
 | Discovery module | `apps/ipad/modules` | Expo native module | Bonjour browsing, USB discovery, certificate-pinned transport. |
 | Promo video | `promo` | Remotion | Scripted product video. |
@@ -162,14 +162,14 @@ The desktop agent is the authority. The tablet asks for typed actions by id and 
 | QR pairing | The QR or URL carries the certificate SHA-256 fingerprint. The tablet checks it before releasing credentials. URL form: `wss://<host>:17777/#fingerprint=<sha256>`. |
 | Pairing code | Six digits, expires after five minutes, rotates after use, with failed-attempt lockout. |
 | Trusted devices | The Mac stores trusted tablets in Keychain; the Windows agent uses a random per-device secret in Credential Manager. Revoke from Security preferences (Mac) or `device revoke <id>` (Windows). |
-| Bonjour discovery | The Mac advertises `_devdeck._tcp.local.` with agent UUID and fingerprint. The tablet updates a saved endpoint when it sees the same fingerprint at a new address. Discovery alone never establishes trust. |
+| Bonjour discovery | The Mac advertises `_nitrohub._tcp.local.` with agent UUID and fingerprint. The tablet updates a saved endpoint when it sees the same fingerprint at a new address. Discovery alone never establishes trust. |
 | Manual entry | Type a secure URL and pairing code. Required where Bonjour is unavailable (Windows agent, Expo Go). |
 | USB | Mac to iPad through the system `usbmuxd` (tablet loopback port `17778`) and Mac to Android through `adb`. USB wins while plugged in, then falls back to the saved network address. Windows USB is not implemented. |
 | Multiple devices | Up to four agents stay connected at once. Each has its own logs, permissions, workflows and controls. Use the device switcher in the header. |
 | Transport badges | Each device is labelled Local, VPN (Tailscale ranges and `*.ts.net`), USB or Remote, judged from the address. |
 | Reconnection | Capped backoff, immediate retry on app foreground or discovery. Paired agents reconnect without a new code after a LAN address change. |
 | Combined profiles | A profile on the tablet built from tiles of several devices. Saved only on the tablet. Tiles show their source device and dim when it disconnects. |
-| Browser testing | `npm run web --workspace @devdeck/ipad` starts a loopback relay that verifies the fingerprint and keeps the upstream connection on `wss://`. |
+| Browser testing | `npm run web --workspace @nitrohub/ipad` starts a loopback relay that verifies the fingerprint and keeps the upstream connection on `wss://`. |
 
 ## The deck: profiles, tiles and widgets
 
@@ -219,7 +219,7 @@ Widgets on the Home page include weather, media, metrics and terminal widgets.
 | Settings | Connection, Appearance, Profile, Activity and Advanced sub-pages. |
 | Project Workspace | Per-project actions, doctor checks, Git state. |
 | Workflow | Run a workflow with variables and see its step timeline. |
-| Testing | Test results from actions that emit `NITRODECK_RESULT`. |
+| Testing | Test results from actions that emit `NITROHUB_RESULT`. |
 | Git & Deploy | Git status, review deck, fetch, pull, push. |
 | Screenshots | Captures from the desktop. |
 | Share | File and clipboard sharing between computers. |
@@ -245,7 +245,7 @@ Widgets on the Home page include weather, media, metrics and terminal widgets.
 | Starter packs | **Gaming + Streaming**, **Gaming**, **Streaming**. Create a profile or add a group, selecting only the controls you want. Installed copies are independent of the catalog. |
 | App shortcut packs | 24 original Mac packs plus 33 added packs: 43 Mac-compatible apps in all, including Microsoft Office, browsers, Discord, Zoom, JetBrains IDEs, Cursor, ChatGPT, Claude, Steam, OBS, Spotify, Figma, Blender, Audacity, Obsidian, Notion and Adobe apps. |
 | Video and photo packs | Final Cut Pro, Premiere Pro, DaVinci Resolve, iMovie, After Effects, CapCut, Lightroom Classic, Affinity Photo, Pixelmator Pro, GIMP, Photoshop, with jog dials for frame step, shuttle, brush size, zoom and undo history. |
-| Portable packs | `format: "nitrodeck-pack"`, `version: 1` JSON with a strict safe-field whitelist. Import creates new IDs and resolves executable targets locally. |
+| Portable packs | `format: "nitrohub-pack"`, `version: 1` JSON with a strict safe-field whitelist. Import creates new IDs and resolves executable targets locally. |
 | Backup | Full profile backup and restore (separate from portable packs). |
 | Shortcut editor | Record key combinations, manual key picker, presets for combos macOS keeps for itself (such as Cmd+Tab). |
 
@@ -296,7 +296,7 @@ Processes run in a pseudo-terminal (120 by 40), so interactive menus and prompts
 | Project registry | Add folders in the agent; the tablet switches the selected project. Package manager and Git branch detected. |
 | Git status | Branch, ahead and behind, optional `diffStat`, up to 16 worktrees. Read-only. |
 | Git review deck | Turns Git status into a short review checklist. |
-| Testing results | The agent parses a bounded `NITRODECK_RESULT {json}` marker: test counts and failure excerpts. Display only. |
+| Testing results | The agent parses a bounded `NITROHUB_RESULT {json}` marker: test counts and failure excerpts. Display only. |
 | Environment doctor | Checks required tools for the project's actions. |
 | Workspace doctor | Checks project, Git, scripts and connection state. |
 | Service health | Local service definitions and status. |
@@ -341,7 +341,7 @@ The tablet brokers transfers between computers. Agents never connect to each oth
 
 | Feature | Details |
 |---|---|
-| Drop Zone | One flat folder, `Documents/NitroDeck Drop`, addressed by name only. |
+| Drop Zone | One flat folder, `Documents/NitroHub Drop`, addressed by name only. |
 | Route row | Choose From and To, pick several files, send to several recipients. |
 | Integrity | Whole-file SHA-256, in-order chunks with exact lengths, final verification before publish. |
 | Resume | `file.offer.result.receivedChunks` is the resume point after a dropped connection. |
@@ -352,7 +352,7 @@ The tablet brokers transfers between computers. Agents never connect to each oth
 
 ## Security model
 
-NitroDeck uses a desktop-authoritative protocol. Pairing grants the privileges of the desktop user running the agent; it does not create a filesystem sandbox.
+NitroHub uses a desktop-authoritative protocol. Pairing grants the privileges of the desktop user running the agent; it does not create a filesystem sandbox.
 
 - Pinned TLS: plaintext and unpinned first connections are refused.
 - Pairing codes expire, rotate and lock out after failures. Invites are consumed atomically.
@@ -369,18 +369,18 @@ See [security.md](security.md) and the [security audit](security-audit/2026-10-1
 
 | Setting | Where | Notes |
 |---|---|---|
-| `NITRODECK_PORT` or `--port` | Windows agent | Default `17777`. |
-| `NITRODECK_PROJECT_PATH` | Windows agent | Semicolon-separated project folders. |
-| `DEVDECK_PROJECT_PATH` | Mac agent (development) | Seeds the project registry. |
-| `NITRODECK_NATIVE_REORDER` | Mac build flag | Enables the macOS 27 native layout reorder path. |
-| `DEVDECK_DMG_MODE` | DMG build | `development` or `release-unsigned`. |
-| `DEVDECK_TEST_OBS_PORT` | Tests | Points OBS tests at `test/obs-server.mjs`. |
-| `NITRODECK_SIGNING_THUMBPRINT` | Windows build | Code-signing certificate thumbprint. |
+| `NITROHUB_PORT` or `--port` | Windows agent | Default `17777`. |
+| `NITROHUB_PROJECT_PATH` | Windows agent | Semicolon-separated project folders. |
+| `NITROHUB_PROJECT_PATH` | Mac agent (development) | Seeds the project registry. |
+| `NITROHUB_NATIVE_REORDER` | Mac build flag | Enables the macOS 27 native layout reorder path. |
+| `NITROHUB_DMG_MODE` | DMG build | `development` or `release-unsigned`. |
+| `NITROHUB_TEST_OBS_PORT` | Tests | Points OBS tests at `test/obs-server.mjs`. |
+| `NITROHUB_SIGNING_THUMBPRINT` | Windows build | Code-signing certificate thumbprint. |
 | `INNO_SETUP_COMPILER` | Windows build | Path to `ISCC.exe`. |
 | Mac Preferences | Mac agent | Layout, Apps, Projects, Terminal commands, URL shortcuts, Workflows, Queue, AI, Backup, Connection, Security. |
 | Windows console | Windows agent | `projects`, `project add`, `code`, `packs`, `pack ...`, `games ...`, `discord bind`, `sound add`, `obs ...`, `devices`, `device revoke`. |
 | Tablet Settings | iPad app | Connection, Appearance, Profile, Activity, Advanced. |
-| Data location | Agents | Mac: Application Support. Windows: `%AppData%\NitroDeck`. Secrets in Keychain or Credential Manager. |
+| Data location | Agents | Mac: Application Support. Windows: `%AppData%\NitroHub`. Secrets in Keychain or Credential Manager. |
 
 ## Integrations
 
@@ -414,21 +414,21 @@ See [security.md](security.md) and the [security audit](security-audit/2026-10-1
 
 ```sh
 git clone https://github.com/Ahmed-M-Hussein/NitroDeck.git
-cd NitroDeck
+cd NitroHub
 npm install
 npm run typecheck
 npm test
 ```
 
 1. **Start an agent.**
-   - Mac: `swift run --package-path apps/mac-agent DevDeckAgent` (or `npm run start:mac-agent`).
-   - Windows: `dotnet run --project apps/windows-agent/DevDeck.WindowsAgent` (or install `NitroDeck-Setup-win-x64.exe`).
+   - Mac: `swift run --package-path apps/mac-agent NitroHubAgent` (or `npm run start:mac-agent`).
+   - Windows: `dotnet run --project apps/windows-agent/NitroHub.WindowsAgent` (or install `NitroHub-Setup-win-x64.exe`).
 2. **Run the tablet app.** It needs a native development build (Expo Go cannot load the custom native module).
-   - iOS simulator: `npm run ios:simulator --workspace @devdeck/ipad`
-   - iPad device: `npm run ios:dev-client --workspace @devdeck/ipad`
-   - JavaScript-only reloads: `npm run ios --workspace @devdeck/ipad` or `npm run start --workspace @devdeck/ipad`
+   - iOS simulator: `npm run ios:simulator --workspace @nitrohub/ipad`
+   - iPad device: `npm run ios:dev-client --workspace @nitrohub/ipad`
+   - JavaScript-only reloads: `npm run ios --workspace @nitrohub/ipad` or `npm run start --workspace @nitrohub/ipad`
    - Android release APK: `npm run build:android`
-   - Browser: `npm run web --workspace @devdeck/ipad` on the same computer as the agent
+   - Browser: `npm run web --workspace @nitrohub/ipad` on the same computer as the agent
 3. **Pair.** Scan the agent's secure QR code, or enter the full `wss://` URL and six-digit code.
 4. **Add projects** in the agent (Mac Preferences, or `project add <path>` on Windows).
 5. **Build a deck** in the Layout editor: start from a pack, drag tiles in, set icons and colours.
@@ -463,8 +463,8 @@ This path takes a clean checkout to a deck that runs real work.
 | Mac app pack catalog | `npm run test:mac-agent:packs` |
 | Windows agent acceptance | `npm run test:windows-agent` |
 | Gaming and streaming Swift suites | `swift test --package-path apps/mac-agent --filter 'GamingServiceTests\|DeckAudioServiceTests\|PortablePacksTests\|TwitchServiceTests\|StarterPacksTests\|OBSServiceTests\|SecurityAuthorizationTests'` |
-| OBS controls against a simulator | `node test/obs-server.mjs`, then set `DEVDECK_TEST_OBS_PORT` |
-| Android USB module | `./gradlew :devdeck-discovery:compileDebugKotlin` in `apps/ipad/android` |
+| OBS controls against a simulator | `node test/obs-server.mjs`, then set `NITROHUB_TEST_OBS_PORT` |
+| Android USB module | `./gradlew :nitrohub-discovery:compileDebugKotlin` in `apps/ipad/android` |
 | Windows build and installer | `npm run build:windows-agent:installer` |
 | Mac DMG | `npm run build:mac-agent:dmg:adhoc` |
 | Android release | `npm run build:android` |

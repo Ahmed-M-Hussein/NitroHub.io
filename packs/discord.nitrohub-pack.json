@@ -1,0 +1,194 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Discord",
+  "items": [
+    {
+      "type": "app",
+      "label": "Discord",
+      "appName": "Discord",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Mute",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "m"
+      },
+      "icon": "mic-mute"
+    },
+    {
+      "type": "shortcut",
+      "label": "Deafen",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "d"
+      },
+      "icon": "mic-mute"
+    },
+    {
+      "type": "shortcut",
+      "label": "Quick switcher",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "k"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Search",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "f"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Mark as read",
+      "keys": {
+        "mods": [],
+        "key": "escape"
+      },
+      "icon": "mail"
+    },
+    {
+      "type": "shortcut",
+      "label": "Emoji picker",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "e"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Upload file",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "u"
+      },
+      "icon": "import"
+    },
+    {
+      "type": "shortcut",
+      "label": "Inbox",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "i"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Pinned",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "p"
+      },
+      "icon": "pin"
+    },
+    {
+      "type": "shortcut",
+      "label": "Members",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "u"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Previous server",
+      "keys": {
+        "key": "left",
+        "mods": [
+          "primary",
+          "alt"
+        ]
+      },
+      "icon": "previous",
+      "macKeys": {
+        "key": "up",
+        "mods": [
+          "primary",
+          "alt"
+        ]
+      }
+    },
+    {
+      "type": "shortcut",
+      "label": "Next server",
+      "keys": {
+        "key": "right",
+        "mods": [
+          "primary",
+          "alt"
+        ]
+      },
+      "icon": "next",
+      "macKeys": {
+        "key": "down",
+        "mods": [
+          "primary",
+          "alt"
+        ]
+      }
+    },
+    {
+      "type": "control",
+      "label": "Channel navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "alt"
+              ],
+              "key": "up"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "alt"
+              ],
+              "key": "down"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    }
+  ]
+}

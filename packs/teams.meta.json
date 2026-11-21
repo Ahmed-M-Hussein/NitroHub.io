@@ -1,7 +1,7 @@
 {
   "name": "Microsoft Teams",
   "category": "Microsoft Office",
-  "description": "Controls and shortcuts for Microsoft Teams. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Microsoft Teams. Requires NitroHub pack v2.",
   "color": "#5B5FC7",
   "icon": "document",
   "platforms": [
@@ -12,6 +12,6 @@
     "Microsoft Teams",
     "ms-teams"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

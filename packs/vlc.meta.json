@@ -1,7 +1,7 @@
 {
   "name": "VLC media player",
   "category": "Streaming and media",
-  "description": "Controls and shortcuts for VLC media player. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for VLC media player. Requires NitroHub pack v2.",
   "color": "#FF8800",
   "icon": "broadcast",
   "platforms": [
@@ -12,6 +12,6 @@
     "VLC",
     "vlc"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

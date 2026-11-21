@@ -1,7 +1,7 @@
 {
   "name": "Slack",
   "category": "Gaming and chat",
-  "description": "Controls and shortcuts for Slack. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Slack. Requires NitroHub pack v2.",
   "color": "#611F69",
   "icon": "gamepad",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Slack"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

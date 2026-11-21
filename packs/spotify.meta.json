@@ -1,7 +1,7 @@
 {
   "name": "Spotify",
   "category": "Streaming and media",
-  "description": "Controls and shortcuts for Spotify. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Spotify. Requires NitroHub pack v2.",
   "color": "#1DB954",
   "icon": "broadcast",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Spotify"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

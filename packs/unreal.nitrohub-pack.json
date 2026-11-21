@@ -1,0 +1,178 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Unreal Engine",
+  "items": [
+    {
+      "type": "app",
+      "label": "Unreal Engine",
+      "appName": "Unreal Editor",
+      "icon": "launch"
+    },
+    {
+      "type": "group",
+      "label": "Tools",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Select",
+          "keys": {
+            "mods": [],
+            "key": "q"
+          },
+          "icon": "selection"
+        },
+        {
+          "type": "shortcut",
+          "label": "Move",
+          "keys": {
+            "mods": [],
+            "key": "w"
+          },
+          "icon": "move"
+        },
+        {
+          "type": "shortcut",
+          "label": "Rotate",
+          "keys": {
+            "mods": [],
+            "key": "e"
+          },
+          "icon": "rotate"
+        },
+        {
+          "type": "shortcut",
+          "label": "Scale",
+          "keys": {
+            "mods": [],
+            "key": "r"
+          },
+          "icon": "transform"
+        }
+      ],
+      "icon": "brush"
+    },
+    {
+      "type": "shortcut",
+      "label": "Play",
+      "keys": {
+        "mods": [
+          "alt"
+        ],
+        "key": "p"
+      },
+      "icon": "play"
+    },
+    {
+      "type": "shortcut",
+      "label": "Stop",
+      "keys": {
+        "mods": [],
+        "key": "escape"
+      },
+      "icon": "stop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Eject",
+      "keys": {
+        "mods": [],
+        "key": "f8"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save all",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "s"
+      },
+      "icon": "save-all"
+    },
+    {
+      "type": "shortcut",
+      "label": "Content browser",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "space"
+      },
+      "icon": "table"
+    },
+    {
+      "type": "shortcut",
+      "label": "Focus selected",
+      "keys": {
+        "mods": [],
+        "key": "f"
+      },
+      "icon": "fit"
+    },
+    {
+      "type": "shortcut",
+      "label": "Duplicate",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "w"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Game view",
+      "keys": {
+        "mods": [],
+        "key": "g"
+      },
+      "icon": "camera"
+    },
+    {
+      "type": "shortcut",
+      "label": "Console",
+      "keys": {
+        "mods": [],
+        "key": "grave"
+      },
+      "icon": "terminal"
+    },
+    {
+      "type": "shortcut",
+      "label": "Compile Blueprint",
+      "keys": {
+        "mods": [],
+        "key": "f7"
+      },
+      "icon": "print"
+    },
+    {
+      "type": "control",
+      "label": "Host CPU",
+      "icon": "cpu",
+      "controlKind": "meter",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "meterSource": "cpu"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "Blender",
   "category": "Creative",
-  "description": "Controls and shortcuts for Blender. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Blender. Requires NitroHub pack v2.",
   "color": "#3A3A3A",
   "icon": "palette",
   "platforms": [
@@ -12,6 +12,6 @@
     "Blender",
     "blender-launcher"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

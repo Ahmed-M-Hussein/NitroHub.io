@@ -1,7 +1,7 @@
 {
   "name": "Figma",
   "category": "Creative",
-  "description": "Controls and shortcuts for Figma. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Figma. Requires NitroHub pack v2.",
   "color": "#1E1E1E",
   "icon": "palette",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Figma"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

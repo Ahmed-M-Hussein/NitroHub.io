@@ -1,0 +1,256 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Mozilla Firefox",
+  "items": [
+    {
+      "type": "app",
+      "label": "Firefox",
+      "appName": "Firefox",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "New tab",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "t"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Close tab",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "w"
+      },
+      "icon": "close"
+    },
+    {
+      "type": "shortcut",
+      "label": "Reopen tab",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "t"
+      },
+      "icon": "navigation"
+    },
+    {
+      "type": "shortcut",
+      "label": "Private window",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "p"
+      },
+      "icon": "lock"
+    },
+    {
+      "type": "shortcut",
+      "label": "Refresh",
+      "keys": {
+        "mods": [],
+        "key": "f5"
+      },
+      "icon": "refresh"
+    },
+    {
+      "type": "shortcut",
+      "label": "Hard refresh",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "f5"
+      },
+      "icon": "refresh"
+    },
+    {
+      "type": "shortcut",
+      "label": "Address bar",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "l"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Bookmark",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "d"
+      },
+      "icon": "bookmark"
+    },
+    {
+      "type": "shortcut",
+      "label": "DevTools",
+      "keys": {
+        "mods": [],
+        "key": "f12"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Reader view",
+      "keys": {
+        "mods": [],
+        "key": "f9"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "group",
+      "label": "Pages",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "History",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "h"
+          },
+          "icon": "history"
+        },
+        {
+          "type": "shortcut",
+          "label": "Downloads",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "j"
+          },
+          "icon": "download"
+        },
+        {
+          "type": "shortcut",
+          "label": "Library",
+          "keys": {
+            "mods": [
+              "primary",
+              "shift"
+            ],
+            "key": "o"
+          },
+          "icon": "open"
+        },
+        {
+          "type": "shortcut",
+          "label": "Find on page",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "f"
+          },
+          "icon": "search"
+        },
+        {
+          "type": "shortcut",
+          "label": "Reset zoom",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "0"
+          },
+          "icon": "zoom"
+        },
+        {
+          "type": "shortcut",
+          "label": "Full screen",
+          "keys": {
+            "mods": [],
+            "key": "f11"
+          },
+          "icon": "fullscreen"
+        }
+      ],
+      "icon": "pages"
+    },
+    {
+      "type": "control",
+      "label": "Tab navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "View zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "key": "minus",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "key": "equal",
+              "mods": [
+                "primary"
+              ]
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    }
+  ]
+}

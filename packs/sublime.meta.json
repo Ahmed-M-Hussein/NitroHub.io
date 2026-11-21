@@ -1,7 +1,7 @@
 {
   "name": "Sublime Text",
   "category": "Development",
-  "description": "Controls and shortcuts for Sublime Text. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Sublime Text. Requires NitroHub pack v2.",
   "color": "#FF9800",
   "icon": "code",
   "platforms": [
@@ -11,6 +11,6 @@
     "Sublime Text",
     "sublime_text"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

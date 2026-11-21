@@ -1,7 +1,7 @@
 {
   "name": "WhatsApp",
   "category": "Gaming and chat",
-  "description": "Controls and shortcuts for WhatsApp. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for WhatsApp. Requires NitroHub pack v2.",
   "color": "#25D366",
   "icon": "gamepad",
   "platforms": [
@@ -10,6 +10,6 @@
   "match": [
     "WhatsApp"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

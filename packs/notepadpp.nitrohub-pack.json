@@ -1,0 +1,192 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Notepad++",
+  "items": [
+    {
+      "type": "app",
+      "label": "Notepad++",
+      "appName": "Notepad++",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "New",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "n"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Open",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "o"
+      },
+      "icon": "open"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save all",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "s"
+      },
+      "icon": "save-all"
+    },
+    {
+      "type": "shortcut",
+      "label": "Find",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "f"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Replace",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "h"
+      },
+      "icon": "replace"
+    },
+    {
+      "type": "shortcut",
+      "label": "Find in files",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "f"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Go to line",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "g"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Duplicate line",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "d"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Delete line",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "l"
+      },
+      "icon": "delete"
+    },
+    {
+      "type": "shortcut",
+      "label": "Toggle comment",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "q"
+      },
+      "icon": "comment"
+    },
+    {
+      "type": "shortcut",
+      "label": "Upper case",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "u"
+      },
+      "icon": "format"
+    },
+    {
+      "type": "shortcut",
+      "label": "Lower case",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "u"
+      },
+      "icon": "format"
+    },
+    {
+      "type": "control",
+      "label": "Tab navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "tab"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "tab"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    }
+  ]
+}

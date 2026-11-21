@@ -1,6 +1,6 @@
-# NitroDeck site
+# NitroHub site
 
-Interactive static site for NitroDeck: feature map, architecture, playgrounds, get started, integrations and an end-to-end tour. Plain HTML, CSS and JS, no build step.
+Interactive static site for NitroHub: feature map, architecture, playgrounds, get started, integrations and an end-to-end tour. Plain HTML, CSS and JS, no build step.
 
 Live: https://ahmed-m-hussein.github.io/NitroDeck.io/
 

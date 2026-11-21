@@ -1,4 +1,4 @@
-/* Rendered NitroDeck home screen: small tiles, widgets and sections, built from data.
+/* Rendered NitroHub home screen: small tiles, widgets and sections, built from data.
    Used in the hero and the first feature row. Everything is text-only DOM, no innerHTML. */
 (() => {
   "use strict";

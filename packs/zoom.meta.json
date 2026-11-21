@@ -1,7 +1,7 @@
 {
   "name": "Zoom",
   "category": "Gaming and chat",
-  "description": "Controls and shortcuts for Zoom. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Zoom. Requires NitroHub pack v2.",
   "color": "#2D8CFF",
   "icon": "gamepad",
   "platforms": [
@@ -12,6 +12,6 @@
     "Zoom Workplace",
     "Zoom Meetings"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

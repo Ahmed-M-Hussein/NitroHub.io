@@ -1,7 +1,7 @@
 {
   "name": "Obsidian",
   "category": "Notes and documents",
-  "description": "Controls and shortcuts for Obsidian. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Obsidian. Requires NitroHub pack v2.",
   "color": "#6C31E3",
   "icon": "notes",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Obsidian"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

@@ -1,4 +1,4 @@
-/* Customer-facing product content for the official NitroDeck website. */
+/* Customer-facing product content for the official NitroHub website. */
 window.ND = {
   features: [
     ["Everyday work", "Your favourite apps, one tap away", "Open apps, websites, projects, and shortcuts without searching through windows or menus."],
@@ -26,9 +26,9 @@ window.ND = {
     ["Windows companion", "Put your PC within reach", "Manage profiles and workflows, control desktop apps and media, and enable file transfer or shared clipboard."]
   ],
   faq: [
-    ["What do I need to use NitroDeck?", "A supported iPad or Android tablet, plus the NitroDeck companion on each Mac or Windows computer you want to control. Check the available releases for installation options."],
+    ["What do I need to use NitroHub?", "A supported iPad or Android tablet, plus the NitroHub companion on each Mac or Windows computer you want to control. Check the available releases for installation options."],
     ["Can I use more than one computer?", "Yes. Connect up to four computers at once. Switch between their decks or build a combined profile with controls from several computers."],
-    ["Is NitroDeck only for developers?", "No. You can use it for everyday app shortcuts, meetings, creative tools, media, streaming, and work across several computers. More advanced controls are available when you need them."],
+    ["Is NitroHub only for developers?", "No. You can use it for everyday app shortcuts, meetings, creative tools, media, streaming, and work across several computers. More advanced controls are available when you need them."],
     ["Are all features available on Mac and Windows?", "No. Both companions support core desktop controls and workflows, but integrations differ. Managed AI assistance and USB connections are Mac features. Check platform availability before choosing a setup."],
     ["Can I send a file to several computers?", "Yes. Enable file transfer on the computers you want to use, choose your source and recipients in Share, and send the files. Each recipient has its own progress and result."],
     ["Does the website control my computer?", "No. The interactive deck on this page is a product demonstration. It does not connect to your devices or run actions on your computer."],

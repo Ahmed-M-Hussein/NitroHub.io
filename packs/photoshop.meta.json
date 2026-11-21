@@ -1,7 +1,7 @@
 {
   "name": "Adobe Photoshop",
   "category": "Creative",
-  "description": "Controls and shortcuts for Adobe Photoshop. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Adobe Photoshop. Requires NitroHub pack v2.",
   "color": "#001E36",
   "icon": "palette",
   "platforms": [
@@ -12,6 +12,6 @@
     "Adobe Photoshop",
     "Photoshop"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

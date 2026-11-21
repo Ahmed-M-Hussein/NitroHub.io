@@ -1,0 +1,60 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Claude",
+  "items": [
+    {
+      "type": "app",
+      "label": "Claude",
+      "appName": "Claude",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "New chat",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "o"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Search chats",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "k"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Sidebar",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "period"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
+    }
+  ]
+}

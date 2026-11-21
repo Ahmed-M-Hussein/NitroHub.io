@@ -1,7 +1,7 @@
 {
   "name": "Audacity",
   "category": "Creative",
-  "description": "Controls and shortcuts for Audacity. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Audacity. Requires NitroHub pack v2.",
   "color": "#1E2A78",
   "icon": "palette",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Audacity"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

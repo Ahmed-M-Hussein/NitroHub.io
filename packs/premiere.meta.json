@@ -1,7 +1,7 @@
 {
   "name": "Adobe Premiere Pro",
   "category": "Creative",
-  "description": "Controls and shortcuts for Adobe Premiere Pro. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Adobe Premiere Pro. Requires NitroHub pack v2.",
   "color": "#00005B",
   "icon": "palette",
   "platforms": [
@@ -14,6 +14,6 @@
     "Adobe Premiere Pro 2024",
     "Adobe Premiere Pro 2025"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

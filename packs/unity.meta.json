@@ -1,7 +1,7 @@
 {
   "name": "Unity",
   "category": "Game development",
-  "description": "Controls and shortcuts for Unity. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Unity. Requires NitroHub pack v2.",
   "color": "#222222",
   "icon": "cube",
   "platforms": [
@@ -13,6 +13,6 @@
     "Unity Hub",
     "Unity Editor"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

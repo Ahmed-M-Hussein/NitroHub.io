@@ -1,7 +1,7 @@
 {
   "name": "Adobe Illustrator",
   "category": "Creative",
-  "description": "Controls and shortcuts for Adobe Illustrator. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Adobe Illustrator. Requires NitroHub pack v2.",
   "color": "#330000",
   "icon": "palette",
   "platforms": [
@@ -12,6 +12,6 @@
     "Adobe Illustrator",
     "Illustrator"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

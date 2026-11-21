@@ -1,7 +1,7 @@
 {
   "name": "Notion",
   "category": "Notes and documents",
-  "description": "Controls and shortcuts for Notion. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Notion. Requires NitroHub pack v2.",
   "color": "#2B2B2B",
   "icon": "notes",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Notion"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

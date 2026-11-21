@@ -1,7 +1,7 @@
 {
   "name": "Microsoft Edge",
   "category": "Browsers",
-  "description": "Controls and shortcuts for Microsoft Edge. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Microsoft Edge. Requires NitroHub pack v2.",
   "color": "#0C7FB8",
   "icon": "globe",
   "platforms": [
@@ -12,6 +12,6 @@
     "Edge",
     "msedge"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

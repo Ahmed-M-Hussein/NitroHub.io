@@ -1,8 +1,8 @@
 # Portable packs v2
 
-New packs may use version 2. Version 1 remains importable. Updated official packs use version 2 and require an updated NitroDeck agent and mobile app.
+New packs may use version 2. Version 1 remains importable. Updated official packs use version 2 and require an updated NitroHub agent and mobile app.
 
-Every version 2 control needs a semantic `icon` identifier from `NitroDeckPack.icons` in `pack-schema.js`. Every independently actionable binding also needs an icon. Use an action-specific icon rather than a generic default. Launch items use the application's local icon after the user binds the app.
+Every version 2 control needs a semantic `icon` identifier from `NitroHubPack.icons` in `pack-schema.js`. Every independently actionable binding also needs an icon. Use an action-specific icon rather than a generic default. Launch items use the application's local icon after the user binds the app.
 
 Version 2 adds built-in `slider` targets (`volume` and `brightness`) and typed `control` interactions: `rocker`, `scroll`, `scrub`, `joystick`, `momentary`, `state`, and `meter`. Orientation, half-column/two-row sizing, sensitivity, defaults, presets, and bindings live in `controlSettings`. Meters expose real host CPU or memory. Relative bindings do not imply readable absolute values. Absolute XY and range commands stay in trusted local layouts rather than portable packs.
 
@@ -12,7 +12,7 @@ Momentary controls require a `press` key binding. Rockers and scrub strips requi
 
 The generator imports, edits, and exports version 2 controls and preserves nested items. Advanced typed configuration remains explicit. Scripts, paths, credentials, local IDs, and arbitrary URLs remain forbidden. Unknown fields fail validation.
 
-Run `node tools/build-catalog.mjs --validate`. Generate catalog hashes and counts with `node tools/build-catalog.mjs`. Marketplace source packs are authoritative; NitroDeck's `tools/sync-control-packs.mjs` refreshes both agents' bundled copies. Review evidence and icon coverage are recorded in `docs/control-pack-review.md` and `docs/control-icon-coverage.json`.
+Run `node tools/build-catalog.mjs --validate`. Generate catalog hashes and counts with `node tools/build-catalog.mjs`. Marketplace source packs are authoritative; NitroHub's `tools/sync-control-packs.mjs` refreshes both agents' bundled copies. Review evidence and icon coverage are recorded in `docs/control-pack-review.md` and `docs/control-icon-coverage.json`.
 
 
 ## Original version 1 submission reference
@@ -21,7 +21,7 @@ Run `node tools/build-catalog.mjs --validate`. Generate catalog hashes and count
 
 Packs live in `packs/`. Each pack is two files:
 
-- `packs/<id>.nitrodeck-pack.json`: the pack itself.
+- `packs/<id>.nitrohub-pack.json`: the pack itself.
 - `packs/<id>.meta.json`: how it appears in the marketplace.
 
 `<id>` is lowercase letters, digits and hyphens, up to 48 characters, for example `affinity-photo`.
@@ -30,7 +30,7 @@ Packs live in `packs/`. Each pack is two files:
 
 ```json
 {
-  "format": "nitrodeck-pack",
+  "format": "nitrohub-pack",
   "version": 1,
   "title": "Affinity Photo",
   "items": [
@@ -67,7 +67,7 @@ Rules, all checked automatically:
 }
 ```
 
-Use the `Community` category for new packs. `official` is reserved for NitroDeck packs and is ignored on community submissions.
+Use the `Community` category for new packs. `official` is reserved for NitroHub packs and is ignored on community submissions.
 
 ## Easiest way: the pack generator
 
@@ -83,4 +83,4 @@ node tools/build-catalog.mjs --validate
 
 You do not need to update `catalog.json`. A workflow rebuilds it after your pull request is merged. The "Validate packs" check runs the same validation on your pull request.
 
-Reviewers look for: shortcuts that really exist in the app, clear labels, and no surprises. Please test the pack in NitroDeck on at least one platform first.
+Reviewers look for: shortcuts that really exist in the app, clear labels, and no surprises. Please test the pack in NitroHub on at least one platform first.

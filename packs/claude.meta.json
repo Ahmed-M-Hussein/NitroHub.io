@@ -1,7 +1,7 @@
 {
   "name": "Claude",
   "category": "AI",
-  "description": "Controls and shortcuts for Claude. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Claude. Requires NitroHub pack v2.",
   "color": "#C15F3C",
   "icon": "sparkle",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Claude"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

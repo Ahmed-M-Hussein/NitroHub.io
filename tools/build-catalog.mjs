@@ -34,10 +34,10 @@ function validatePack(id, bytes) {
   catch(error) { fail(id, error.message); return 0; }
 }
 
-const files = readdirSync(dir).filter((f) => f.endsWith('.nitrodeck-pack.json')).sort();
+const files = readdirSync(dir).filter((f) => f.endsWith('.nitrohub-pack.json')).sort();
 const packs = [];
 for (const file of files) {
-  const id = file.replace('.nitrodeck-pack.json', '');
+  const id = file.replace('.nitrohub-pack.json', '');
   if (!ID.test(id)) { fail(id, 'id must match ^[a-z0-9][a-z0-9-]{0,47}$'); continue; }
   const bytes = readFileSync(resolve(dir, file));
   const items = validatePack(id, bytes);

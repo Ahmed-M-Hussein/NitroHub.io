@@ -1,7 +1,7 @@
 {
   "name": "Unreal Engine",
   "category": "Game development",
-  "description": "Controls and shortcuts for Unreal Engine. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Unreal Engine. Requires NitroHub pack v2.",
   "color": "#0D1117",
   "icon": "cube",
   "platforms": [
@@ -14,6 +14,6 @@
     "Unreal Engine",
     "Epic Games Launcher"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

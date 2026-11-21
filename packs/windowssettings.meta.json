@@ -1,7 +1,7 @@
 {
   "name": "Windows Settings",
   "category": "Windows tools",
-  "description": "Controls and shortcuts for Windows Settings. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Windows Settings. Requires NitroHub pack v2.",
   "color": "#0F6CBD",
   "icon": "settings",
   "platforms": [
@@ -10,6 +10,6 @@
   "match": [
     "Settings"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

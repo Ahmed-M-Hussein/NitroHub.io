@@ -1,7 +1,7 @@
 {
   "name": "FL Studio",
   "category": "Creative",
-  "description": "Controls and shortcuts for FL Studio. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for FL Studio. Requires NitroHub pack v2.",
   "color": "#F08A24",
   "icon": "palette",
   "platforms": [
@@ -14,6 +14,6 @@
     "FL Studio 21",
     "FL Studio 2024"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

@@ -1,0 +1,173 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Slack",
+  "items": [
+    {
+      "type": "app",
+      "label": "Slack",
+      "appName": "Slack",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Quick switcher",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "k"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "New message",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "n"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Search",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "g"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Threads",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "t"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "DMs",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "k"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Mentions",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "m"
+      },
+      "icon": "chat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Saved items",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "shortcut",
+      "label": "Upload file",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "u"
+      },
+      "icon": "import"
+    },
+    {
+      "type": "shortcut",
+      "label": "Huddle",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "h"
+      },
+      "icon": "meeting"
+    },
+    {
+      "type": "shortcut",
+      "label": "Mark all read",
+      "keys": {
+        "mods": [
+          "shift"
+        ],
+        "key": "escape"
+      },
+      "icon": "mail"
+    },
+    {
+      "type": "control",
+      "label": "Channel navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "alt"
+              ],
+              "key": "up"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "alt"
+              ],
+              "key": "down"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Scroll focused view",
+      "icon": "scroll",
+      "controlKind": "scroll",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "sensitivity": 1,
+        "fineStep": 1
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "Mozilla Firefox",
   "category": "Browsers",
-  "description": "Controls and shortcuts for Mozilla Firefox. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Mozilla Firefox. Requires NitroHub pack v2.",
   "color": "#E66000",
   "icon": "globe",
   "platforms": [
@@ -11,6 +11,6 @@
     "Firefox",
     "Mozilla Firefox"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

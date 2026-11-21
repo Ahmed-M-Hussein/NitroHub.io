@@ -1,7 +1,7 @@
 {
   "name": "Microsoft Outlook",
   "category": "Microsoft Office",
-  "description": "Controls and shortcuts for Microsoft Outlook. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Microsoft Outlook. Requires NitroHub pack v2.",
   "color": "#0F6CBD",
   "icon": "document",
   "platforms": [
@@ -13,6 +13,6 @@
     "OUTLOOK",
     "olk"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

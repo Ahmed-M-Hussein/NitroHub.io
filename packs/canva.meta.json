@@ -1,7 +1,7 @@
 {
   "name": "Canva",
   "category": "Creative",
-  "description": "Controls and shortcuts for Canva. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for Canva. Requires NitroHub pack v2.",
   "color": "#00C4CC",
   "icon": "palette",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "Canva"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }

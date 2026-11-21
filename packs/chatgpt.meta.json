@@ -1,7 +1,7 @@
 {
   "name": "ChatGPT",
   "category": "AI",
-  "description": "Controls and shortcuts for ChatGPT. Requires NitroDeck pack v2.",
+  "description": "Controls and shortcuts for ChatGPT. Requires NitroHub pack v2.",
   "color": "#10A37F",
   "icon": "sparkle",
   "platforms": [
@@ -11,6 +11,6 @@
   "match": [
     "ChatGPT"
   ],
-  "author": "NitroDeck",
+  "author": "NitroHub",
   "official": true
 }
