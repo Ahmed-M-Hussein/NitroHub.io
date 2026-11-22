@@ -2,7 +2,7 @@
 
 Interactive static site for NitroHub: feature map, architecture, playgrounds, get started, integrations and an end-to-end tour. Plain HTML, CSS and JS, no build step.
 
-Live: https://ahmed-m-hussein.github.io/NitroDeck.io/
+Live: https://ahmed-m-hussein.github.io/NitroHub.io/
 
 Preview locally: `python -m http.server 8765` in this folder.
 
