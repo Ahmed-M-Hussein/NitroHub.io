@@ -1876,6 +1876,321 @@
     "result": "registered"
   },
   {
+    "pack": "finalcutpro",
+    "path": "items[0]",
+    "label": "Final Cut Pro",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[1]",
+    "label": "Play / Pause",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[2]",
+    "label": "Playback",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[2].items[0]",
+    "label": "Play backward",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[2].items[1]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[2].items[2]",
+    "label": "Play forward",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[2].items[3]",
+    "label": "Loop playback",
+    "icon": "repeat",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[3]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[3].items[0]",
+    "label": "Select",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[3].items[1]",
+    "label": "Trim",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[3].items[2]",
+    "label": "Position",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[3].items[3]",
+    "label": "Range selection",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[3].items[4]",
+    "label": "Blade",
+    "icon": "cut",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[3].items[5]",
+    "label": "Zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[3].items[6]",
+    "label": "Hand",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[4]",
+    "label": "Blade at playhead",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[5]",
+    "label": "Set range start",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[6]",
+    "label": "Set range end",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[7]",
+    "label": "Edit into timeline",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[7].items[0]",
+    "label": "Connect",
+    "icon": "link",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[7].items[1]",
+    "label": "Insert",
+    "icon": "indent",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[7].items[2]",
+    "label": "Append",
+    "icon": "forward",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[7].items[3]",
+    "label": "Overwrite",
+    "icon": "replace",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[8]",
+    "label": "Trim start",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[9]",
+    "label": "Trim end",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[10]",
+    "label": "Delete",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[11]",
+    "label": "Add marker",
+    "icon": "bookmark",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[12]",
+    "label": "Snapping",
+    "icon": "magnet",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[13]",
+    "label": "Skimming",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[14]",
+    "label": "Retime editor",
+    "icon": "speed",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[15]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[16]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[17]",
+    "label": "Import media",
+    "icon": "import",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[18]",
+    "label": "Share to default destination",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[19]",
+    "label": "Zoom to fit timeline",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[20]",
+    "label": "Full-screen viewer",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[21]",
+    "label": "Timeline zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[21].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[21].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[22]",
+    "label": "Previous / next edit",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[22].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[22].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[23]",
+    "label": "Jog playhead (relative frames)",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[23].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "finalcutpro",
+    "path": "items[23].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
     "pack": "firefox",
     "path": "items[0]",
     "label": "Firefox",
@@ -2447,6 +2762,139 @@
     "path": "items[13].bindings.forward",
     "label": "forward",
     "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[0]",
+    "label": "iMovie",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[1]",
+    "label": "Play / Pause",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[2]",
+    "label": "Split clip",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[3]",
+    "label": "Detach audio",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[4]",
+    "label": "Add freeze frame",
+    "icon": "pause",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[5]",
+    "label": "Delete",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[6]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[7]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[8]",
+    "label": "Import media",
+    "icon": "import",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[9]",
+    "label": "Share as file",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[10]",
+    "label": "New movie",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[11]",
+    "label": "Play full screen",
+    "icon": "fullscreen",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[12]",
+    "label": "Loop playback",
+    "icon": "repeat",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[13]",
+    "label": "Timeline zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[13].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[13].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[14]",
+    "label": "Jog playhead (relative frames)",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "imovie",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "next",
     "result": "registered"
   },
   {

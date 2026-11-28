@@ -1,0 +1,26 @@
+{
+  "name": "iMovie",
+  "category": "Video editing",
+  "description": "Cut and share iMovie projects on Mac: play, split clips, detach audio, add freeze frames, import, share as a file, loop, timeline zoom and a frame jog. Needs iMovie focused.",
+  "color": "#6A3FD8",
+  "icon": "palette",
+  "platforms": [
+    "mac"
+  ],
+  "match": [
+    "iMovie"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "video-editing",
+    "beginner-friendly"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-28",
+  "updated": "2026-11-28",
+  "sources": [
+    "https://support.apple.com/guide/imovie/welcome/mac"
+  ],
+  "assumptions": "iMovie 10 on macOS with its default shortcuts; iMovie must be the focused app with a project open. Shortcuts that need the Control key are left out because packs cannot send Control on Mac. Bindings follow the Keyboard shortcuts chapter of the iMovie User Guide for Mac."
+}

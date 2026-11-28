@@ -179,7 +179,8 @@ test('PRE-1: packs and catalog.json are checked out with LF and every catalogue 
   const s1 = git('show', '218206d:catalog.json');
   if (s1.status === 0) {
     const old = new Map(JSON.parse(s1.stdout.toString()).packs.map((p) => [p.id, p.sha256]));
-    for (const p of catalog.packs) assert.equal(p.sha256, old.get(p.id), `${p.id}: same hash as Sprint 1`);
+    // Packs added after Sprint 1 (Sprint 3 onwards) have no Sprint 1 hash to compare with.
+    for (const p of catalog.packs) if (old.has(p.id)) assert.equal(p.sha256, old.get(p.id), `${p.id}: same hash as Sprint 1`);
   }
 });
 

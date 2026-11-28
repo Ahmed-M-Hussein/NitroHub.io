@@ -274,6 +274,22 @@
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
   },
   {
+    "id": "finalcutpro",
+    "platforms": [
+      "mac"
+    ],
+    "source": "https://support.apple.com/guide/final-cut-pro/welcome/mac",
+    "notes": "Final Cut Pro default command set on macOS. Control-key shortcuts (render, browser and inspector toggles) are left out because the format cannot send Control.",
+    "changes": [
+      "New pack (US-42, Sprint 3)"
+    ],
+    "before": 0,
+    "after": 39,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No Control-key shortcuts; no absolute timeline position or parameter values."
+  },
+  {
     "id": "firefox",
     "platforms": [
       "windows"
@@ -356,6 +372,22 @@
     "iconCoverage": "100% explicit registered icons",
     "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "imovie",
+    "platforms": [
+      "mac"
+    ],
+    "source": "https://support.apple.com/guide/imovie/welcome/mac",
+    "notes": "iMovie 10 default shortcuts on macOS; a project must be open and focused.",
+    "changes": [
+      "New pack (US-42, Sprint 3)"
+    ],
+    "before": 0,
+    "after": 15,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No Control-key shortcuts; no absolute timeline position."
   },
   {
     "id": "jetbrains",

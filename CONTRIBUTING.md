@@ -12,7 +12,7 @@ Momentary controls require a `press` key binding. Rockers and scrub strips requi
 
 The generator imports, edits, and exports version 2 controls and preserves nested items. Advanced typed configuration remains explicit. Scripts, paths, credentials, local IDs, and arbitrary URLs remain forbidden. Unknown fields fail validation.
 
-Run `node tools/build-catalog.mjs --validate`. Generate catalog hashes and counts with `node tools/build-catalog.mjs`. Marketplace source packs are authoritative; NitroHub's `tools/sync-control-packs.mjs` refreshes both agents' bundled copies. Review evidence and icon coverage are recorded in `docs/control-pack-review.md` and `docs/control-icon-coverage.json`.
+Run `node tools/build-catalog.mjs --validate`. Generate catalog hashes and counts with `node tools/build-catalog.mjs`. Marketplace source packs are authoritative; NitroHub's `tools/sync-control-packs.mjs` refreshes both agents' bundled copies. Review evidence and icon coverage are recorded in `docs/control-pack-review.md` and `docs/control-icon-coverage.json`. After adding or changing a pack, run `node tools/icon-coverage.mjs` to refresh the icon coverage record; the test suite runs `node tools/icon-coverage.mjs --check`, which also fails on any unregistered icon.
 
 ## Optional pack metadata (meta file only)
 

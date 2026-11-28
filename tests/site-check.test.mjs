@@ -3,7 +3,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms, visibleText, developerTermsInScript, parseTags, markupOnly, blankBlocks } from '../tools/lib/site-check.mjs';
 import { checkSite, siteFiles, videoSources, VIDEO_TEXT } from '../tools/check-site.mjs';
-import { read } from './helpers.mjs';
+import { read, packCount } from './helpers.mjs';
 import { makeSite, repo } from './integration/site-copy.mjs';
 import { cpSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,7 +16,7 @@ const addToMain = (s, page, html) => s.edit(page, (h) => h.replace('</main>', `$
 
 test('Scenario: Clean pull request passes (within 10 minutes)', () => {
   const s = site();
-  addToMain(s, 'features.html', '<p>Browse <a href="marketplace.html">the <span data-fact="packCount">50</span> packs</a> or read the <a href="#faq-section">FAQ</a>. <a href="https://github.com/Ahmed-M-Hussein/NitroHub.io" rel="noopener">Source</a>.</p>');
+  addToMain(s, 'features.html', `<p>Browse <a href="marketplace.html">the <span data-fact="packCount">${packCount()}</span> packs</a> or read the <a href="#faq-section">FAQ</a>. <a href="https://github.com/Ahmed-M-Hussein/NitroHub.io" rel="noopener">Source</a>.</p>`);
   const started = Date.now();
   const r = s.run('check-site.mjs');
   const seconds = (Date.now() - started) / 1000;
@@ -71,7 +71,7 @@ test('old name, developer terms, stale facts and layout drift fail', () => {
   assert.match(text, /download\.html: a <h2> shows the old name/);
   assert.match(text, /download\.html:\d+: developer instruction "git clone"/);
   assert.match(text, /download\.html:\d+: developer instruction "npm install"/);
-  assert.match(text, /data-fact "packCount" \(text\) shows "1", expected "50"/);
+  assert.match(text, new RegExp(`data-fact "packCount" \\(text\\) shows "1", expected "${packCount()}"`));
   assert.match(text, /marketplace\.html: navigation or footer differs/);
 });
 

@@ -9,7 +9,7 @@ import { testedChanged, checkMaintainerOnly, checkBaselineShrinks } from '../too
 import { runCheck, parseArgs } from '../tools/check-pack-changes.mjs';
 import { run } from '../tools/build-catalog.mjs';
 import { validateMeta, LEVELS } from '../tools/lib/pack-meta.mjs';
-import { root } from './helpers.mjs';
+import { root, packCount } from './helpers.mjs';
 import { makePackSite, removePackSites } from './pack-site.mjs';
 import { makeRepo, removeRepos } from './git-repo.mjs';
 
@@ -22,7 +22,7 @@ test('Scenario: Schema-validated is automatic', () => {
   const r = run([], site.dir);
   assert.equal(r.code, 0, r.err.join('\n'));
   const catalog = site.json('catalog.json');
-  assert.equal(catalog.packs.length, 50);
+  assert.equal(catalog.packs.length, packCount());
   for (const p of catalog.packs) assert.deepEqual(p.verification, { level: LEVELS.schemaValidated }, p.id);
 });
 

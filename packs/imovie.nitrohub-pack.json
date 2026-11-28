@@ -1,0 +1,201 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "iMovie",
+  "items": [
+    {
+      "type": "app",
+      "label": "iMovie",
+      "appName": "iMovie",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Play / Pause",
+      "keys": {
+        "mods": [],
+        "key": "space"
+      },
+      "icon": "play-pause"
+    },
+    {
+      "type": "shortcut",
+      "label": "Split clip",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "b"
+      },
+      "icon": "split"
+    },
+    {
+      "type": "shortcut",
+      "label": "Detach audio",
+      "keys": {
+        "mods": [
+          "primary",
+          "alt"
+        ],
+        "key": "b"
+      },
+      "icon": "volume"
+    },
+    {
+      "type": "shortcut",
+      "label": "Add freeze frame",
+      "keys": {
+        "mods": [
+          "alt"
+        ],
+        "key": "f"
+      },
+      "icon": "pause"
+    },
+    {
+      "type": "shortcut",
+      "label": "Delete",
+      "keys": {
+        "mods": [],
+        "key": "backspace"
+      },
+      "icon": "delete"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Redo",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "z"
+      },
+      "icon": "redo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Import media",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "i"
+      },
+      "icon": "import"
+    },
+    {
+      "type": "shortcut",
+      "label": "Share as file",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "e"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "shortcut",
+      "label": "New movie",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "n"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Play full screen",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "f"
+      },
+      "icon": "fullscreen"
+    },
+    {
+      "type": "shortcut",
+      "label": "Loop playback",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "l"
+      },
+      "icon": "repeat"
+    },
+    {
+      "type": "control",
+      "label": "Timeline zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "minus"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "equal"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Jog playhead (relative frames)",
+      "icon": "scrub",
+      "controlKind": "scrub",
+      "controlSettings": {
+        "sensitivity": 1,
+        "fineStep": 1,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "left"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "right"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    }
+  ]
+}

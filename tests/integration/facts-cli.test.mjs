@@ -2,7 +2,7 @@
 // `node tools/sync-facts.mjs` command on a throwaway copy of the site (exit codes and output).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { makeSite, repo } from './site-copy.mjs';
 
@@ -44,8 +44,10 @@ test('US-2 Scenario: Pack counts are derived from the catalogue (independent cou
   const s = site();
   const packs = catalog.packs.length;
   const mac = catalog.packs.filter((p) => (p.platforms || []).includes('mac')).length;
-  assert.equal(packs, 50);
-  assert.equal(mac, 26);
+  // Counted a second way, from packs/ itself (Sprint 3 added packs, so no fixed number here).
+  const metas = readdirSync(join(repo, 'packs')).filter((f) => f.endsWith('.meta.json'));
+  assert.equal(packs, readdirSync(join(repo, 'packs')).filter((f) => f.endsWith('.nitrohub-pack.json')).length);
+  assert.equal(mac, metas.filter((f) => JSON.parse(readFileSync(join(repo, 'packs', f), 'utf8')).platforms.includes('mac')).length);
   for (const f of [...s.pages(), 'docs/feature-guide.md']) {
     for (const v of boundValues(s.read(f), 'packCount')) assert.equal(v, String(packs), f);
     for (const v of boundValues(s.read(f), 'macPackCount')) assert.equal(v, String(mac), f);
@@ -71,8 +73,9 @@ test('US-2 Scenario: Hand-edited stale value is caught, naming the file and the 
   s.edit('features.html', (h) => h.replace('</main>', '<p><span data-fact="macPackCount">43</span> Mac packs</p></main>'));
   const r = s.run('sync-facts.mjs', '--check');
   assert.equal(r.code, 1);
-  assert.match(r.err, /features\.html:\d+: data-fact "macPackCount" \(text\) shows "43", expected "26"/);
-  assert.match(r.err, /docs\/feature-guide\.md:\d+: data-fact "macPackCount" \(text\) shows "43", expected "26"/);
+  const mac = catalog.packs.filter((p) => (p.platforms || []).includes('mac')).length;
+  assert.match(r.err, new RegExp(`features\\.html:\\d+: data-fact "macPackCount" \\(text\\) shows "43", expected "${mac}"`));
+  assert.match(r.err, new RegExp(`docs/feature-guide\\.md:\\d+: data-fact "macPackCount" \\(text\\) shows "43", expected "${mac}"`));
   assert.match(r.err, /Site facts are out of date/);
   // --check never writes.
   assert.match(s.read('features.html'), /data-fact="macPackCount">43</);

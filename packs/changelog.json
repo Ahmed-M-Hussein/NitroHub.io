@@ -1,4 +1,19 @@
 {
   "about": "Pack change history (US-30, BR-23). Append one entry per added, changed or removed pack: { pack, version, date, type, note }. Entries are never edited or deleted. US-57 publishes this as the pack changelog page.",
-  "entries": []
+  "entries": [
+    {
+      "pack": "finalcutpro",
+      "version": "1.0.0",
+      "date": "2026-11-28",
+      "type": "added",
+      "note": "Added Final Cut Pro for Mac: playback, editing tools, timeline edits, trims, markers, timeline zoom and frame jog."
+    },
+    {
+      "pack": "imovie",
+      "version": "1.0.0",
+      "date": "2026-11-28",
+      "type": "added",
+      "note": "Added iMovie for Mac: playback, split, detach audio, freeze frame, import, share, loop, timeline zoom and frame jog."
+    }
+  ]
 }

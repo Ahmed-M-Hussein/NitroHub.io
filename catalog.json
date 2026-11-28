@@ -462,6 +462,40 @@
       }
     },
     {
+      "id": "finalcutpro",
+      "name": "Final Cut Pro",
+      "category": "Video editing",
+      "description": "Edit in Final Cut Pro on Mac with J, K and L playback, editing tools, append, insert and connect edits, trims, markers, timeline zoom and a frame jog. Needs Final Cut Pro focused.",
+      "color": "#3B2E6E",
+      "icon": "palette",
+      "platforms": [
+        "mac"
+      ],
+      "match": [
+        "Final Cut Pro"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 39,
+      "formatVersion": 2,
+      "file": "packs/finalcutpro.nitrohub-pack.json",
+      "sha256": "45a45d22630cca3cc474a328fb1999cad4a76c64ec65bc8062229ad570466729",
+      "tags": [
+        "video-editing",
+        "keyboard-heavy"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-28",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://support.apple.com/guide/final-cut-pro/welcome/mac"
+      ],
+      "assumptions": "Final Cut Pro 10.6 or later, including 11, on macOS with the default command set; Final Cut Pro must be the focused app. Shortcuts that need the Control key, such as rendering and the browser, inspector and timeline index toggles, are left out because packs cannot send Control on Mac. Bindings follow the Keyboard shortcuts chapter of the Final Cut Pro User Guide.",
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
       "id": "firefox",
       "name": "Mozilla Firefox",
       "category": "Browsers",
@@ -602,6 +636,40 @@
         "illustration",
         "design"
       ],
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
+      "id": "imovie",
+      "name": "iMovie",
+      "category": "Video editing",
+      "description": "Cut and share iMovie projects on Mac: play, split clips, detach audio, add freeze frames, import, share as a file, loop, timeline zoom and a frame jog. Needs iMovie focused.",
+      "color": "#6A3FD8",
+      "icon": "palette",
+      "platforms": [
+        "mac"
+      ],
+      "match": [
+        "iMovie"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 15,
+      "formatVersion": 2,
+      "file": "packs/imovie.nitrohub-pack.json",
+      "sha256": "0c12f7c5e5d0a524cc4fa810c10f0fc7798805ad1887f949858c96d7db97a998",
+      "tags": [
+        "video-editing",
+        "beginner-friendly"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-28",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://support.apple.com/guide/imovie/welcome/mac"
+      ],
+      "assumptions": "iMovie 10 on macOS with its default shortcuts; iMovie must be the focused app with a project open. Shortcuts that need the Control key are left out because packs cannot send Control on Mac. Bindings follow the Keyboard shortcuts chapter of the iMovie User Guide for Mac.",
       "verification": {
         "level": "schema-validated"
       }

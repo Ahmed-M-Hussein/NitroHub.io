@@ -1,6 +1,6 @@
 # App-by-app control review
 
-All discovered packs were reviewed individually. Sources below inform desktop defaults; customized keymaps, application versions, language layouts, focus, and device permissions still affect execution. This report does not claim live testing in all 50 applications. Packs restricted to Windows no longer advertise unverified Mac equivalence.
+All discovered packs were reviewed individually. Sources below inform desktop defaults; customized keymaps, application versions, language layouts, focus, and device permissions still affect execution. This report does not claim live testing in every application. Packs restricted to Windows no longer advertise unverified Mac equivalence.
 
 | Pack | Platforms | Changes | Notes | Official reference |
 |---|---|---|---|---|
@@ -20,11 +20,13 @@ All discovered packs were reviewed individually. Sources below inform desktop de
 | excel | windows | Replaced Previous sheet / Next sheet with Sheet navigation | Windows Excel desktop keymap; AutoSum, filter, row and sheet shortcuts differ on Mac. | [Reference](https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel) |
 | explorer | windows | Replaced Back / Forward with Folder history | Default desktop keymap; focused application required. | [Reference](https://support.microsoft.com/en-gb/accessibility/windows/keyboard-shortcuts-in-windows) |
 | figma | windows, mac | Added Canvas zoom; Added Pan canvas (nothing selected) | Canvas pan arrow bindings require nothing selected; with a selection they move objects. Relative zoom does not claim a readable zoom percentage. | [Reference](https://help.figma.com/hc/en-us/articles/360040328653-Use-Figma-products-with-a-keyboard) |
+| finalcutpro | mac | New pack (US-42) | Final Cut Pro default command set on macOS. Control-key shortcuts (render, browser and inspector toggles) are left out because the format cannot send Control. | [Reference](https://support.apple.com/guide/final-cut-pro/welcome/mac) |
 | firefox | windows | Replaced Previous tab / Next tab with Tab navigation; Added View zoom | Windows desktop keymap. macOS uses different function-key and browser-tool bindings. | [Reference](https://support.mozilla.org/en-US/kb/keyboard-shortcuts-perform-firefox-tasks-quickly) |
 | flstudio | windows, mac | Added Scroll focused view; Corrected record binding to R | Default keymap; typing-keyboard-to-piano mode changes single-key behavior. Record is R; Ctrl+R exports audio and F9 opens the mixer. | [Reference](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) |
 | gamebar | windows | Added Host CPU | Host CPU meter complements the Xbox launcher. Global Windows-key Game Bar commands are not fabricated as portable shortcuts. | [Reference](https://support.xbox.com/en-US/help/games-apps/game-setup-and-play/get-to-know-game-bar-on-windows-10) |
 | githubdesktop | windows | Added Scroll focused view | Windows desktop keymap; Mac commit/fetch/window actions have distinct bindings. | [Reference](https://docs.github.com/en/desktop/overview/github-desktop-keyboard-shortcuts) |
 | illustrator | windows, mac | Added View zoom | Default desktop keymap; focused application required. | [Reference](https://helpx.adobe.com/illustrator/using/default-keyboard-shortcuts.html) |
+| imovie | mac | New pack (US-42) | iMovie 10 default shortcuts on macOS; a project must be open and focused. | [Reference](https://support.apple.com/guide/imovie/welcome/mac) |
 | jetbrains | windows | Replaced Shrink selection / Expand selection with Selection size | Default Windows IntelliJ keymap; not the default macOS keymap. | [Reference](https://www.jetbrains.com/help/idea/mastering-keyboard-shortcuts.html) |
 | notepadpp | windows | Replaced Previous tab / Next tab with Tab navigation | Default desktop keymap; focused application required. | [Reference](https://npp-user-manual.org/docs/shortcuts/) |
 | notion | windows, mac | Replaced Back / Forward with Page history; Added Scroll focused view | Default desktop keymap; focused application required. | [Reference](https://www.notion.com/help/keyboard-shortcuts) |

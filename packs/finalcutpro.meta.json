@@ -1,0 +1,26 @@
+{
+  "name": "Final Cut Pro",
+  "category": "Video editing",
+  "description": "Edit in Final Cut Pro on Mac with J, K and L playback, editing tools, append, insert and connect edits, trims, markers, timeline zoom and a frame jog. Needs Final Cut Pro focused.",
+  "color": "#3B2E6E",
+  "icon": "palette",
+  "platforms": [
+    "mac"
+  ],
+  "match": [
+    "Final Cut Pro"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "video-editing",
+    "keyboard-heavy"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-28",
+  "updated": "2026-11-28",
+  "sources": [
+    "https://support.apple.com/guide/final-cut-pro/welcome/mac"
+  ],
+  "assumptions": "Final Cut Pro 10.6 or later, including 11, on macOS with the default command set; Final Cut Pro must be the focused app. Shortcuts that need the Control key, such as rendering and the browser, inspector and timeline index toggles, are left out because packs cannot send Control on Mac. Bindings follow the Keyboard shortcuts chapter of the Final Cut Pro User Guide."
+}

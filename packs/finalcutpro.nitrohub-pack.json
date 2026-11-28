@@ -1,0 +1,430 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Final Cut Pro",
+  "items": [
+    {
+      "type": "app",
+      "label": "Final Cut Pro",
+      "appName": "Final Cut Pro",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Play / Pause",
+      "keys": {
+        "mods": [],
+        "key": "space"
+      },
+      "icon": "play-pause"
+    },
+    {
+      "type": "group",
+      "label": "Playback",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Play backward",
+          "keys": {
+            "mods": [],
+            "key": "j"
+          },
+          "icon": "play"
+        },
+        {
+          "type": "shortcut",
+          "label": "Stop",
+          "keys": {
+            "mods": [],
+            "key": "k"
+          },
+          "icon": "stop"
+        },
+        {
+          "type": "shortcut",
+          "label": "Play forward",
+          "keys": {
+            "mods": [],
+            "key": "l"
+          },
+          "icon": "play"
+        },
+        {
+          "type": "shortcut",
+          "label": "Loop playback",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "l"
+          },
+          "icon": "repeat"
+        }
+      ],
+      "icon": "play"
+    },
+    {
+      "type": "group",
+      "label": "Tools",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Select",
+          "keys": {
+            "mods": [],
+            "key": "a"
+          },
+          "icon": "select"
+        },
+        {
+          "type": "shortcut",
+          "label": "Trim",
+          "keys": {
+            "mods": [],
+            "key": "t"
+          },
+          "icon": "crop"
+        },
+        {
+          "type": "shortcut",
+          "label": "Position",
+          "keys": {
+            "mods": [],
+            "key": "p"
+          },
+          "icon": "move"
+        },
+        {
+          "type": "shortcut",
+          "label": "Range selection",
+          "keys": {
+            "mods": [],
+            "key": "r"
+          },
+          "icon": "selection"
+        },
+        {
+          "type": "shortcut",
+          "label": "Blade",
+          "keys": {
+            "mods": [],
+            "key": "b"
+          },
+          "icon": "cut"
+        },
+        {
+          "type": "shortcut",
+          "label": "Zoom",
+          "keys": {
+            "mods": [],
+            "key": "z"
+          },
+          "icon": "zoom"
+        },
+        {
+          "type": "shortcut",
+          "label": "Hand",
+          "keys": {
+            "mods": [],
+            "key": "h"
+          },
+          "icon": "hand"
+        }
+      ],
+      "icon": "brush"
+    },
+    {
+      "type": "shortcut",
+      "label": "Blade at playhead",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "b"
+      },
+      "icon": "split"
+    },
+    {
+      "type": "shortcut",
+      "label": "Set range start",
+      "keys": {
+        "mods": [],
+        "key": "i"
+      },
+      "icon": "pin"
+    },
+    {
+      "type": "shortcut",
+      "label": "Set range end",
+      "keys": {
+        "mods": [],
+        "key": "o"
+      },
+      "icon": "pin"
+    },
+    {
+      "type": "group",
+      "label": "Edit into timeline",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Connect",
+          "keys": {
+            "mods": [],
+            "key": "q"
+          },
+          "icon": "link"
+        },
+        {
+          "type": "shortcut",
+          "label": "Insert",
+          "keys": {
+            "mods": [],
+            "key": "w"
+          },
+          "icon": "indent"
+        },
+        {
+          "type": "shortcut",
+          "label": "Append",
+          "keys": {
+            "mods": [],
+            "key": "e"
+          },
+          "icon": "forward"
+        },
+        {
+          "type": "shortcut",
+          "label": "Overwrite",
+          "keys": {
+            "mods": [],
+            "key": "d"
+          },
+          "icon": "replace"
+        }
+      ],
+      "icon": "layers"
+    },
+    {
+      "type": "shortcut",
+      "label": "Trim start",
+      "keys": {
+        "mods": [
+          "alt"
+        ],
+        "key": "bracketleft"
+      },
+      "icon": "crop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Trim end",
+      "keys": {
+        "mods": [
+          "alt"
+        ],
+        "key": "bracketright"
+      },
+      "icon": "crop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Delete",
+      "keys": {
+        "mods": [],
+        "key": "backspace"
+      },
+      "icon": "delete"
+    },
+    {
+      "type": "shortcut",
+      "label": "Add marker",
+      "keys": {
+        "mods": [],
+        "key": "m"
+      },
+      "icon": "bookmark"
+    },
+    {
+      "type": "shortcut",
+      "label": "Snapping",
+      "keys": {
+        "mods": [],
+        "key": "n"
+      },
+      "icon": "magnet"
+    },
+    {
+      "type": "shortcut",
+      "label": "Skimming",
+      "keys": {
+        "mods": [],
+        "key": "s"
+      },
+      "icon": "scrub"
+    },
+    {
+      "type": "shortcut",
+      "label": "Retime editor",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "r"
+      },
+      "icon": "speed"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Redo",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "z"
+      },
+      "icon": "redo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Import media",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "i"
+      },
+      "icon": "import"
+    },
+    {
+      "type": "shortcut",
+      "label": "Share to default destination",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "e"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "shortcut",
+      "label": "Zoom to fit timeline",
+      "keys": {
+        "mods": [
+          "shift"
+        ],
+        "key": "z"
+      },
+      "icon": "fit"
+    },
+    {
+      "type": "shortcut",
+      "label": "Full-screen viewer",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "f"
+      },
+      "icon": "fullscreen"
+    },
+    {
+      "type": "control",
+      "label": "Timeline zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "minus"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "equal"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Previous / next edit",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "up"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "down"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Jog playhead (relative frames)",
+      "icon": "scrub",
+      "controlKind": "scrub",
+      "controlSettings": {
+        "sensitivity": 1,
+        "fineStep": 1,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "left"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "right"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    }
+  ]
+}
