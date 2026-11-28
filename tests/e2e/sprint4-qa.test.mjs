@@ -49,7 +49,7 @@ const MAC_ONLY = {
   safari: { 'Show tab overview': '⌘+⇧+\\', Downloads: '⌘+⌥+L', 'Actual size': '⌘+0', 'Reopen last closed tab': '⌘+⇧+T' },
   keynote: { 'Play slideshow': '⌘+⌥+P', 'Copy style': '⌘+⌥+C', 'End slideshow': 'Esc', 'First slide': 'Home' },
   xcode: { Stop: '⌘+.', 'Comment selection': '⌘+/', 'Toggle breakpoint at line': '⌘+\\', 'Step over': 'F6', Inspectors: '⌘+⌥+0' },
-  logicpro: { 'Play / Stop': 'Space', 'Capture as recording': '⇧+R', 'New tracks': '⌘+⌥+N', 'Go to beginning': 'Enter' },
+  logicpro: { 'Play / Stop': 'Space', 'Capture as recording': '⇧+R', 'New tracks': '⌘+⌥+N', 'Go to beginning': 'Return' },
 };
 
 test('QA (rendered): Mac-only Sprint 4 packs show Mac modifiers only and readable key names', { skip: skipE2E, timeout: 120_000 }, async () => {

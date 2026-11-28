@@ -83,3 +83,17 @@ test('DEF-3 (rendered): no pack in the catalogue shows a raw key token, and Mac-
     assert.deepEqual(errors, [], pack.id);
   }
 });
+
+test('Sprint 4 fix loop 1, DEF-5 (rendered): Mac-only packs label the enter token "Return"; other packs keep "Enter"; the key sent is unchanged', { skip: skipE2E, timeout: 60_000 }, async () => {
+  const pack = (id) => JSON.parse(readFileSync(join(repo, 'packs', `${id}.nitrohub-pack.json`), 'utf8'));
+  // The pack file still sends the same key token; only the label differs.
+  assert.deepEqual(pack('logicpro').items.flatMap((i) => i.items ?? [i]).find((i) => i.label === 'Go to beginning').keys, { mods: [], key: 'enter' });
+  const logic = await shortcuts('logicpro');
+  assert.equal(logic.keys['Go to beginning'], 'Return');
+  for (const text of Object.values(logic.keys)) assert.doesNotMatch(text, /Enter/);
+  const figma = await shortcuts('figma'); // Mac and Windows
+  assert.equal(figma.keys.Present, 'Ctrl/⌘+Alt/⌥+Enter');
+  const outlook = await shortcuts('outlook'); // Windows only
+  assert.equal(outlook.keys.Send, 'Ctrl+Enter');
+  assert.deepEqual([...logic.errors, ...figma.errors, ...outlook.errors], []);
+});

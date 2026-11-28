@@ -29,13 +29,17 @@
     minus: "-", equal: "=", comma: ",", period: ".", slash: "/", backslash: "\\", semicolon: ";", quote: "'",
     bracketleft: "[", bracketright: "]", grave: "`",
   };
-  const keyName = (key) => KEY_NAMES[key] ?? (/^f\d+$/.test(key) ? key.toUpperCase() : key.length === 1 ? key.toUpperCase() : key);
+  // Mac-only packs use the Mac key name (Sprint 4 fix loop 1, DEF-5): the key the "enter" token
+  // sends is labelled Return on a Mac keyboard (keypad Enter is a different key there, and Logic
+  // Pro gives it another command). Only the label changes; the key sent is the same.
+  const MAC_KEY_NAMES = { enter: "Return" };
+  const keyName = (key, macOnly = false) => (macOnly ? MAC_KEY_NAMES[key] : undefined) ?? KEY_NAMES[key] ?? (/^f\d+$/.test(key) ? key.toUpperCase() : key.length === 1 ? key.toUpperCase() : key);
   const modsFor = (platforms) => platforms.length === 1 ? MODS[platforms[0]] ?? MODS.both : MODS.both;
   const keyText = (item, platforms) => {
     const macOnly = platforms.length === 1 && platforms[0] === "mac";
     const k = macOnly && item.macKeys ? item.macKeys : item.keys;
     const mods = modsFor(platforms);
-    return [...k.mods.map((m) => mods[m] ?? m), keyName(k.key)].join("+");
+    return [...k.mods.map((m) => mods[m] ?? m), keyName(k.key, macOnly)].join("+");
   };
   const platformText = (p) => p.length === 2 ? "Mac and Windows" : p[0] === "mac" ? "Mac only" : "Windows only";
   const tint = (hex, i) => `color-mix(in srgb, ${hex} ${100 - (i % 4) * 9}%, #000)`;
