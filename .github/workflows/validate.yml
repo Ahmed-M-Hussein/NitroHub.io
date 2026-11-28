@@ -11,6 +11,10 @@ name: Validate packs
 #   - the base copy of check-pack-changes.mjs compares the PR tree (working directory) with
 #     origin/<base>; the maintainers list is read from the base ref; the author comes from
 #     PR_AUTHOR only (--author is ignored in Actions).
+# SEC-8: when the base branch has no base-side gate yet (bootstrap), the job fails in the base-tools
+# step and no pull request code runs at all.
+# SEC-9: the base tools reject anything under packs/ (and the PR's quality baseline) that is not a
+# regular file, so a pull request cannot point the gate at other files through symlinks.
 # A pull request can still edit this workflow file. .github/CODEOWNERS plus "Require review from
 # Code Owners" and required status checks on main (a GitHub setting) are the control for that.
 on:
@@ -42,11 +46,12 @@ jobs:
           if [ -f "$RUNNER_TEMP/base/tools/check-pack-changes.mjs" ] && grep -q -- "'--root'" "$RUNNER_TEMP/base/tools/build-catalog.mjs"; then
             echo "GATE_TOOLS=$RUNNER_TEMP/base/tools" >> "$GITHUB_ENV"
           else
-            # Bootstrap: the base branch predates the base-side gate. Run the pull request's own
-            # tools for feedback only, then fail below, so the result is never trusted.
-            echo "::warning::origin/$BASE_REF has no base-side pack gate yet; running the pull request's own tools for information only."
-            echo "GATE_TOOLS=$GITHUB_WORKSPACE/tools" >> "$GITHUB_ENV"
-            echo "GATE_BOOTSTRAP=1" >> "$GITHUB_ENV"
+            # Bootstrap (SEC-8): the base branch predates the base-side gate. Pull request code is
+            # never run here: any step that ran it could rewrite $GITHUB_ENV and so change what
+            # later steps decide. Fail now; the next steps are skipped.
+            echo "::warning::origin/$BASE_REF has no base-side pack gate yet, so the pull request's own tools are not run."
+            echo "::error::The base branch has no base-side pack gate, so this pull request cannot be checked. Merge the gate tooling by maintainer review first; pack pull requests are checked only after that."
+            exit 1
           fi
       - name: Validate every pack and run the catalogue quality gate (base-branch rules)
         run: node "$GATE_TOOLS/build-catalog.mjs" --validate --root "$GITHUB_WORKSPACE"
@@ -55,8 +60,3 @@ jobs:
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: node "$GATE_TOOLS/check-pack-changes.mjs" --base "origin/$BASE_REF"
-      - name: Refuse an untrusted result (bootstrap only)
-        if: env.GATE_BOOTSTRAP == '1'
-        run: |
-          echo "::error::The base branch has no base-side pack gate, so this pull request was checked with its own tools. Merge the gate tooling by maintainer review first; pack pull requests are trusted only after that."
-          exit 1

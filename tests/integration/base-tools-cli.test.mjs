@@ -111,7 +111,10 @@ test('SEC-1: validate.yml runs the base branch tools on pull_request, never pull
   assert.doesNotMatch(yml, /--author/, 'the author comes from PR_AUTHOR only');
   assert.match(yml, /PR_AUTHOR: \$\{\{ github\.event\.pull_request\.user\.login \}\}/);
   assert.match(yml, /contents: read/);
-  assert.match(yml, /if: env\.GATE_BOOTSTRAP == '1'[\s\S]*exit 1/, 'the bootstrap fallback never passes');
+  // SEC-8: in bootstrap mode the base-tools step fails at once. No pull request tools run, and no
+  // flag is left in $GITHUB_ENV for pull request code to rewrite.
+  assert.match(yml, /else\n(?:\s*\n)*\s*echo "::warning::[^\n]*\n\s*echo "::error::[^\n]*\n\s*exit 1\n\s*fi\n/, 'the bootstrap branch fails at once');
+  assert.doesNotMatch(yml, /GATE_BOOTSTRAP|GITHUB_WORKSPACE\/tools|^\s*if:/m, 'no pull request tools and no env-based decision');
 });
 
 test('SEC-3: every action is pinned to a full commit SHA with a version comment; Dependabot watches them', () => {
