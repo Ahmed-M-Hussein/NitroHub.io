@@ -977,6 +977,40 @@
       }
     },
     {
+      "id": "keynote",
+      "name": "Keynote",
+      "category": "Office and documents",
+      "description": "Build and present Keynote slideshows on Mac: play, new and duplicate slides, text and paste styles, groups, comments, and slide navigation, black screen and end show. Needs Keynote focused.",
+      "color": "#1D6FE0",
+      "icon": "document",
+      "platforms": [
+        "mac"
+      ],
+      "match": [
+        "Keynote"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 23,
+      "formatVersion": 2,
+      "file": "packs/keynote.nitrohub-pack.json",
+      "sha256": "9590d021f98a6147ffc38a65a555301ca0227c0d1d02d1f93741598e38df5e4c",
+      "tags": [
+        "presentations",
+        "documents"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "sources": [
+        "https://support.apple.com/guide/keynote/keyboard-shortcuts-tanfde4a3e6d/mac"
+      ],
+      "assumptions": "Keynote 13 or later on macOS with the default keyboard shortcuts; Keynote must be the focused app with a presentation open. The slideshow controls (arrows, Home, End, B, W and Escape) work only while the slideshow is playing. Shortcuts that need the Control key are left out because packs cannot send Control on Mac.",
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
       "id": "lightroomclassic",
       "name": "Adobe Lightroom Classic",
       "category": "Design and photo",
@@ -1440,6 +1474,40 @@
         "https://documents.blackmagicdesign.com/UserManuals/DaVinciResolveReferenceManual.pdf"
       ],
       "assumptions": "Default DaVinci Resolve keyboard preset; timeline must have focus. Other keyboard presets differ. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
+      "id": "safari",
+      "name": "Safari",
+      "category": "Browsers",
+      "description": "Browse in Safari on Mac with tabs, private windows, reload, the Smart Search field, find, bookmarks, Reader, tab overview, page history, tab navigation and zoom. Needs Safari focused.",
+      "color": "#1C8EF9",
+      "icon": "globe",
+      "platforms": [
+        "mac"
+      ],
+      "match": [
+        "Safari"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 20,
+      "formatVersion": 2,
+      "file": "packs/safari.nitrohub-pack.json",
+      "sha256": "cbc5917f1a419aa8be87463e3000b12141f53837e1e8accc45a07231f1c43c87",
+      "tags": [
+        "browsing",
+        "productivity"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "sources": [
+        "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac"
+      ],
+      "assumptions": "Safari 17 or later on macOS with the default keyboard shortcuts; Safari must be the focused app. Shortcuts that need the Control key, such as Control-Tab tab switching and the sidebar tab toggles, are left out because packs cannot send Control on Mac; tab navigation uses Shift-Command and the square brackets instead.",
       "verification": {
         "level": "schema-validated"
       }

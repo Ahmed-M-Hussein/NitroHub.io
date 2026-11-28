@@ -1,0 +1,26 @@
+{
+  "name": "Safari",
+  "category": "Browsers",
+  "description": "Browse in Safari on Mac with tabs, private windows, reload, the Smart Search field, find, bookmarks, Reader, tab overview, page history, tab navigation and zoom. Needs Safari focused.",
+  "color": "#1C8EF9",
+  "icon": "globe",
+  "platforms": [
+    "mac"
+  ],
+  "match": [
+    "Safari"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "browsing",
+    "productivity"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "sources": [
+    "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac"
+  ],
+  "assumptions": "Safari 17 or later on macOS with the default keyboard shortcuts; Safari must be the focused app. Shortcuts that need the Control key, such as Control-Tab tab switching and the sidebar tab toggles, are left out because packs cannot send Control on Mac; tab navigation uses Shift-Command and the square brackets instead."
+}

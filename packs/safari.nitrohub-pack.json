@@ -1,0 +1,289 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Safari",
+  "items": [
+    {
+      "type": "app",
+      "label": "Safari",
+      "appName": "Safari",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "New tab",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "t"
+      },
+      "icon": "new-tab"
+    },
+    {
+      "type": "shortcut",
+      "label": "Close tab",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "w"
+      },
+      "icon": "close"
+    },
+    {
+      "type": "shortcut",
+      "label": "Reopen last closed tab",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "t"
+      },
+      "icon": "history"
+    },
+    {
+      "type": "shortcut",
+      "label": "New private window",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "n"
+      },
+      "icon": "lock"
+    },
+    {
+      "type": "shortcut",
+      "label": "Reload page",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "r"
+      },
+      "icon": "refresh"
+    },
+    {
+      "type": "shortcut",
+      "label": "Smart Search field",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "l"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Find on page",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "f"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Add bookmark",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "d"
+      },
+      "icon": "bookmark"
+    },
+    {
+      "type": "shortcut",
+      "label": "Show tab overview",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "backslash"
+      },
+      "icon": "pages"
+    },
+    {
+      "type": "shortcut",
+      "label": "Reader",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "r"
+      },
+      "icon": "note"
+    },
+    {
+      "type": "group",
+      "label": "Pages",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "History",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "y"
+          },
+          "icon": "history"
+        },
+        {
+          "type": "shortcut",
+          "label": "Downloads",
+          "keys": {
+            "mods": [
+              "primary",
+              "alt"
+            ],
+            "key": "l"
+          },
+          "icon": "download"
+        },
+        {
+          "type": "shortcut",
+          "label": "Sidebar",
+          "keys": {
+            "mods": [
+              "primary",
+              "shift"
+            ],
+            "key": "l"
+          },
+          "icon": "list"
+        },
+        {
+          "type": "shortcut",
+          "label": "Homepage",
+          "keys": {
+            "mods": [
+              "primary",
+              "shift"
+            ],
+            "key": "h"
+          },
+          "icon": "home"
+        },
+        {
+          "type": "shortcut",
+          "label": "Actual size",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "0"
+          },
+          "icon": "zoom"
+        }
+      ],
+      "icon": "pages"
+    },
+    {
+      "type": "control",
+      "label": "Page history",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "bracketleft"
+            },
+            "icon": "back"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "bracketright"
+            },
+            "icon": "forward"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Tab navigation",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "bracketleft"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "shift"
+              ],
+              "key": "bracketright"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "View zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "minus"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "equal"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    }
+  ]
+}

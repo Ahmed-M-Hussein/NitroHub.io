@@ -457,6 +457,22 @@
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
   },
   {
+    "id": "keynote",
+    "platforms": [
+      "mac"
+    ],
+    "source": "https://support.apple.com/guide/keynote/keyboard-shortcuts-tanfde4a3e6d/mac",
+    "notes": "Keynote default shortcuts on macOS; a presentation must be open and focused. Slideshow keys apply only while the slideshow is playing.",
+    "changes": [
+      "New pack (US-68, Sprint 4)"
+    ],
+    "before": 0,
+    "after": 21,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No Control-key shortcuts; no presenter display or slide number entry."
+  },
+  {
     "id": "lightroomclassic",
     "platforms": [
       "windows",
@@ -676,6 +692,22 @@
     "iconCoverage": "100% explicit registered icons",
     "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "safari",
+    "platforms": [
+      "mac"
+    ],
+    "source": "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac",
+    "notes": "Safari default shortcuts on macOS; Safari must be focused. Control-key shortcuts (Control-Tab, sidebar toggles) are left out because the format cannot send Control.",
+    "changes": [
+      "New pack (US-68, Sprint 4)"
+    ],
+    "before": 0,
+    "after": 21,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No Control-key shortcuts; no absolute zoom level."
   },
   {
     "id": "slack",

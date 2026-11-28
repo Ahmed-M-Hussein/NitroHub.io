@@ -49,6 +49,20 @@
       "date": "2026-11-29",
       "type": "added",
       "note": "Added GIMP for Windows and Mac: selection, paint and transform tools, layers, selections, colors, export, brush size and canvas zoom."
+    },
+    {
+      "pack": "safari",
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "type": "added",
+      "note": "Added Safari for Mac: tabs, private window, reload, Smart Search field, find, bookmark, Reader, tab overview, page history, tab navigation and zoom."
+    },
+    {
+      "pack": "keynote",
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "type": "added",
+      "note": "Added Keynote for Mac: play slideshow, slides, text and paste styles, grouping, comments and slideshow navigation."
     }
   ],
   "excluded": [

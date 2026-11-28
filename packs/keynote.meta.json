@@ -1,0 +1,26 @@
+{
+  "name": "Keynote",
+  "category": "Office and documents",
+  "description": "Build and present Keynote slideshows on Mac: play, new and duplicate slides, text and paste styles, groups, comments, and slide navigation, black screen and end show. Needs Keynote focused.",
+  "color": "#1D6FE0",
+  "icon": "document",
+  "platforms": [
+    "mac"
+  ],
+  "match": [
+    "Keynote"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "presentations",
+    "documents"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "sources": [
+    "https://support.apple.com/guide/keynote/keyboard-shortcuts-tanfde4a3e6d/mac"
+  ],
+  "assumptions": "Keynote 13 or later on macOS with the default keyboard shortcuts; Keynote must be the focused app with a presentation open. The slideshow controls (arrows, Home, End, B, W and Escape) work only while the slideshow is playing. Shortcuts that need the Control key are left out because packs cannot send Control on Mac."
+}

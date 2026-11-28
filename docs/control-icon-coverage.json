@@ -3885,6 +3885,181 @@
     "result": "registered"
   },
   {
+    "pack": "keynote",
+    "path": "items[0]",
+    "label": "Keynote",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[1]",
+    "label": "Play slideshow",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[2]",
+    "label": "New slide",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[3]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[4]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[5]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[6]",
+    "label": "Text style",
+    "icon": "format",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[6].items[0]",
+    "label": "Bold",
+    "icon": "bold",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[6].items[1]",
+    "label": "Italic",
+    "icon": "italic",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[6].items[2]",
+    "label": "Underline",
+    "icon": "underline",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[7]",
+    "label": "Copy style",
+    "icon": "copy",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[8]",
+    "label": "Paste style",
+    "icon": "paste",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[9]",
+    "label": "Group objects",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[10]",
+    "label": "Add comment",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[11]",
+    "label": "Find",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[12]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[13]",
+    "label": "During the slideshow",
+    "icon": "play",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[13].items[0]",
+    "label": "First slide",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[13].items[1]",
+    "label": "Last slide",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[13].items[2]",
+    "label": "Black screen",
+    "icon": "visibility",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[13].items[3]",
+    "label": "White screen",
+    "icon": "light",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[13].items[4]",
+    "label": "End slideshow",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[14]",
+    "label": "Slide navigation (slideshow)",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "keynote",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
     "pack": "lightroomclassic",
     "path": "items[0]",
     "label": "Lightroom Classic",
@@ -5730,6 +5905,188 @@
     "path": "items[16].bindings.forward",
     "label": "forward",
     "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[0]",
+    "label": "Safari",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[1]",
+    "label": "New tab",
+    "icon": "new-tab",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[2]",
+    "label": "Close tab",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[3]",
+    "label": "Reopen last closed tab",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[4]",
+    "label": "New private window",
+    "icon": "lock",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[5]",
+    "label": "Reload page",
+    "icon": "refresh",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[6]",
+    "label": "Smart Search field",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[7]",
+    "label": "Find on page",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[8]",
+    "label": "Add bookmark",
+    "icon": "bookmark",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[9]",
+    "label": "Show tab overview",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[10]",
+    "label": "Reader",
+    "icon": "note",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[11]",
+    "label": "Pages",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[11].items[0]",
+    "label": "History",
+    "icon": "history",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[11].items[1]",
+    "label": "Downloads",
+    "icon": "download",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[11].items[2]",
+    "label": "Sidebar",
+    "icon": "list",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[11].items[3]",
+    "label": "Homepage",
+    "icon": "home",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[11].items[4]",
+    "label": "Actual size",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[12]",
+    "label": "Page history",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "back",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "forward",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[13]",
+    "label": "Tab navigation",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[13].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[13].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[14]",
+    "label": "View zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[14].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "safari",
+    "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
     "result": "registered"
   },
   {
