@@ -5,6 +5,8 @@
 //   - shared navigation and footer are current (sync-layout --check)
 //   - relative links and #anchors resolve; no script links
 //   - external links carry rel="noopener" (NFR-4)
+//   - the feature guide's marked pack list names the same packs, with the same platforms, as
+//     catalog.json (US-46), so its pack list and Mac count match the marketplace
 //   - no developer instructions (git clone, dotnet, npm install) on visitor pages, including the
 //     visitor text built by scripts (data.js and the i18n dictionaries) (D-15, BR-6, DEF-3)
 //   - release blockers: missing release facts and a non-empty quality baseline. Warnings normally;
@@ -16,6 +18,7 @@ import { resolve, dirname, relative } from 'node:path';
 import { findOldNameRefs, visibleOldName } from './lib/old-name.mjs';
 import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms, developerTermsInScript } from './lib/site-check.mjs';
 import { baselineKeys } from './lib/quality.mjs';
+import { checkGuidePackList } from './lib/guide-packs.mjs';
 import { oneLine } from './lib/pack-meta.mjs';
 import { syncFacts } from './sync-facts.mjs';
 import { syncLayout } from './sync-layout.mjs';
@@ -74,6 +77,13 @@ export function checkSite({ base = root, release = false } = {}) {
     const layout = syncLayout({ base, check: true });
     if (!layout.ok) failures.push(...layout.messages);
   } catch (error) { failures.push(`sync-layout: ${error.message}`); }
+
+  // Feature guide pack list against the catalogue (US-46).
+  if (files.includes(GUIDE)) {
+    let catalog = null;
+    try { catalog = JSON.parse(read('catalog.json')); } catch (error) { failures.push(`catalog.json: cannot read it to check the feature guide pack list (${error.message})`); }
+    if (catalog) for (const e of checkGuidePackList(read(GUIDE), catalog)) failures.push(/^d/.test(e) ? `${GUIDE}:${e}` : `${GUIDE}: ${e}`);
+  }
 
   // Links, anchors, noopener and developer terms.
   const anchorCache = new Map();

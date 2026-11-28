@@ -243,11 +243,77 @@ Widgets on the Home page include weather, media, metrics and terminal widgets.
 | Option | Details |
 |---|---|
 | Starter packs | **Gaming + Streaming**, **Gaming**, **Streaming**. Create a profile or add a group, selecting only the controls you want. Installed copies are independent of the catalog. |
-| App shortcut packs | <span data-fact="packCount">57</span> official packs in the [pack marketplace](../marketplace.html), <span data-fact="macPackCount">33</span> of them with Mac support. They cover apps such as Microsoft Office, browsers, Discord, Zoom, JetBrains IDEs, Cursor, ChatGPT, Claude, Steam, OBS, Spotify, Figma, Blender, Audacity, Obsidian, Notion and Adobe apps; the marketplace shows the platforms of each pack. |
-| Video and photo packs | Final Cut Pro, Premiere Pro, DaVinci Resolve, iMovie, After Effects, CapCut, Lightroom Classic, Affinity Photo, Pixelmator Pro, GIMP, Photoshop, with jog dials for frame step, shuttle, brush size, zoom and undo history. |
+| App shortcut packs | <span data-fact="packCount">57</span> official packs in the [pack marketplace](../marketplace.html), <span data-fact="macPackCount">33</span> of them with Mac support. They cover apps such as Microsoft Office, browsers, Discord, Zoom, JetBrains IDEs, Cursor, ChatGPT, Claude, Steam, OBS, Spotify, Figma, Blender, Audacity, Obsidian, Notion and Adobe apps. [Official packs](#official-packs) lists every pack with its platforms. |
+| Video and photo packs | Final Cut Pro, Premiere Pro, DaVinci Resolve, iMovie, After Effects, Lightroom Classic, Affinity Photo, Pixelmator Pro, GIMP, Photoshop, with jog dials for frame step, shuttle, brush size, zoom and undo history. |
 | Portable packs | `format: "nitrohub-pack"`, `version: 1` JSON with a strict safe-field whitelist. Import creates new IDs and resolves executable targets locally. |
 | Backup | Full profile backup and restore (separate from portable packs). |
 | Shortcut editor | Record key combinations, manual key picker, presets for combos macOS keeps for itself (such as Cmd+Tab). |
+
+### Official packs
+
+Every official pack in the [pack marketplace](../marketplace.html), with the platforms it supports. The packs that list Mac make up the Mac count above. CapCut is not offered: its desktop shortcuts could not be traced to official vendor documentation, so it is recorded as excluded in the pack changelog data.
+
+<!-- pack-list:start -->
+| Pack | Platforms |
+|---|---|
+| Ableton Live | Windows, Mac |
+| Adobe Acrobat | Windows, Mac |
+| Adobe After Effects | Windows, Mac |
+| Adobe Illustrator | Windows, Mac |
+| Adobe Lightroom Classic | Windows, Mac |
+| Adobe Photoshop | Windows, Mac |
+| Adobe Premiere Pro | Windows, Mac |
+| Affinity Photo | Windows, Mac |
+| Android Studio | Windows |
+| Audacity | Windows, Mac |
+| Blender | Windows, Mac |
+| Canva | Windows, Mac |
+| ChatGPT | Windows, Mac |
+| Claude | Windows, Mac |
+| Cursor | Windows |
+| DaVinci Resolve | Windows, Mac |
+| Discord | Windows, Mac |
+| Docker Desktop | Windows, Mac |
+| Figma | Windows, Mac |
+| File Explorer | Windows |
+| Final Cut Pro | Mac |
+| FL Studio | Windows, Mac |
+| GIMP | Windows, Mac |
+| GitHub Desktop | Windows |
+| Google Chrome | Windows, Mac |
+| iMovie | Mac |
+| JetBrains IDEs | Windows |
+| Microsoft Edge | Windows |
+| Microsoft Excel | Windows |
+| Microsoft Outlook | Windows |
+| Microsoft PowerPoint | Windows |
+| Microsoft Teams | Windows |
+| Microsoft Word | Windows |
+| Mozilla Firefox | Windows |
+| Notepad++ | Windows |
+| Notion | Windows, Mac |
+| OBS Studio | Windows, Mac |
+| Obsidian | Windows, Mac |
+| Pixelmator Pro | Mac |
+| Postman | Windows, Mac |
+| PowerToys | Windows |
+| Slack | Windows, Mac |
+| Spotify | Windows, Mac |
+| Steam | Windows, Mac |
+| Sublime Text | Windows |
+| Task Manager | Windows |
+| Todoist | Windows, Mac |
+| Unity | Windows, Mac |
+| Unreal Engine | Windows, Mac |
+| Visual Studio | Windows |
+| Visual Studio Code | Windows |
+| VLC media player | Windows |
+| WhatsApp | Windows |
+| Windows Settings | Windows |
+| Windows Terminal | Windows |
+| Xbox Game Bar | Windows |
+| Zoom | Windows |
+<!-- pack-list:end -->
 
 ## Analog controls
 
