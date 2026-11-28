@@ -81,7 +81,12 @@ export function buildCatalog(base = root, { config = base } = {}) {
 
   const changelogPath = resolve(dir, 'changelog.json');
   if (pathKind(changelogPath) === 'file') {
-    try { errors.push(...validateChangelog(readJson(changelogPath))); } catch (error) { errors.push(`packs/changelog.json is not valid JSON (${error.message})`); }
+    let changelog = null;
+    try { changelog = readJson(changelogPath); errors.push(...validateChangelog(changelog)); } catch (error) { errors.push(`packs/changelog.json is not valid JSON (${error.message})`); }
+    // BR-21: an app is either published or excluded with a reason, never both.
+    for (const x of Array.isArray(changelog?.excluded) ? changelog.excluded : []) {
+      if (typeof x?.pack === 'string' && files.includes(`${x.pack}.nitrohub-pack.json`)) errors.push(`${x.pack}: published but also listed in packs/changelog.json "excluded"; remove one of them`);
+    }
   }
 
   const macPacks = new Set(raw.filter((r) => Array.isArray(r.meta.platforms) && r.meta.platforms.includes('mac')).map((r) => r.id));

@@ -10,6 +10,7 @@ import { run } from '../tools/build-catalog.mjs';
 import { run as iconCoverage, packCoverage } from '../tools/icon-coverage.mjs';
 import { meaningfulControls } from '../tools/lib/quality.mjs';
 import { sourceUrlError, SEMVER } from '../tools/lib/pack-meta.mjs';
+import { validateExclusions, validateChangelog } from '../tools/lib/pack-changes.mjs';
 import { read, root } from './helpers.mjs';
 import { makePackSite, removePackSites } from './pack-site.mjs';
 
@@ -21,6 +22,7 @@ const schema = require('../pack-schema.js');
 const PUBLISHED = {
   finalcutpro: { name: 'Final Cut Pro', category: 'Video editing', platforms: ['mac'], story: 'US-42' },
   imovie: { name: 'iMovie', category: 'Video editing', platforms: ['mac'], story: 'US-42' },
+  aftereffects: { name: 'Adobe After Effects', category: 'Video editing', platforms: ['windows', 'mac'], story: 'US-43' },
 };
 
 const json = (f) => JSON.parse(read(f));
@@ -140,4 +142,53 @@ test('icon-coverage CLI entry point (child process)', () => {
   const r = spawnSync(process.execPath, ['tools/icon-coverage.mjs', '--check'], { cwd: root, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /is up to date \(\d+ controls and bindings in \d+ packs, all registered\)/);
+});
+
+// ---------------------------------------------------------------- US-43
+
+test('US-43 Scenario: Both platforms covered (After Effects is mac and windows; macKeys only where bindings differ)', () => {
+  const p = catalog().get('aftereffects');
+  assert.deepEqual([...p.platforms].sort(), ['mac', 'windows']);
+  const walk = (items) => items.flatMap((i) => [i, ...(i.items ? walk(i.items) : []), ...Object.values(i.controlSettings?.bindings ?? {})]);
+  const all = walk(json('packs/aftereffects.nitrohub-pack.json').items).filter((i) => i.keys);
+  // Every After Effects binding maps Ctrl to Command and Alt to Option, so none differs and no
+  // macKeys override is needed; the assumptions say so.
+  assert.ok(all.length >= 30);
+  assert.ok(all.every((i) => i.macKeys === undefined));
+  assert.match(json('packs/aftereffects.meta.json').assumptions, /no Mac overrides are needed/);
+});
+
+test('US-43 Scenario: App excluded with reason (CapCut is recorded in the pack changelog data, not published)', () => {
+  const cl = changelog();
+  const capcut = cl.excluded.find((x) => x.pack === 'capcut');
+  assert.equal(capcut.app, 'CapCut');
+  assert.equal(capcut.story, 'US-43');
+  assert.match(capcut.reason, /official/);
+  assert.equal(catalog().has('capcut'), false);
+  assert.deepEqual(validateChangelog(cl), []);
+});
+
+test('BR-21 count: each Sprint 3 wave 1 app is published or excluded with a documented reason', () => {
+  const sprint3 = { finalcutpro: 'Final Cut Pro', imovie: 'iMovie', aftereffects: 'Adobe After Effects', capcut: 'CapCut', lightroomclassic: 'Adobe Lightroom Classic', affinityphoto: 'Affinity Photo' };
+  const excluded = new Map((changelog().excluded ?? []).map((x) => [x.pack, x]));
+  const c = catalog();
+  const decided = Object.keys(sprint3).filter((id) => c.has(id) || (excluded.get(id)?.reason ?? '').length > 20);
+  const expectDecided = Object.keys(sprint3).filter((id) => PUBLISHED[id] || id === 'capcut');
+  assert.deepEqual(decided, expectDecided);
+});
+
+test('exclusion records are validated, and an app cannot be both published and excluded', () => {
+  assert.deepEqual(validateExclusions(undefined), []);
+  assert.deepEqual(validateExclusions({}), ['packs/changelog.json "excluded" must be a list']);
+  const e = validateExclusions([
+    null, { app: '<b>X</b>', pack: 'Bad', story: 'story', date: '2026-02-30', reason: '', extra: 1 },
+    { app: 'Y', pack: 'yy', story: 'US-1', date: '2026-11-29', reason: 'No vendor source.' }, { app: 'Y', pack: 'yy', story: 'US-1', date: '2026-11-29', reason: 'Again.' },
+  ]).join('\n');
+  for (const re of [/excluded\[0\] must be an object/, /excluded\[1\]\.extra is not a known field/, /excluded\[1\]\.app must not contain markup/, /excluded\[1\]\.pack must be the pack id/,
+    /excluded\[1\]\.story must be a story id/, /excluded\[1\]\.date must be a date/, /excluded\[1\]\.reason must be non-empty text/, /excluded\[3\] repeats yy/]) assert.match(e, re);
+  const site = makePackSite();
+  site.write('packs/changelog.json', { ...site.json('packs/changelog.json'), excluded: [{ app: 'iMovie', pack: 'imovie', story: 'US-42', date: '2026-11-29', reason: 'Testing the cross-check.' }] });
+  const r = run(['--validate'], site.dir);
+  assert.equal(r.code, 1);
+  assert.match(r.err.join('\n'), /imovie: published but also listed in packs\/changelog\.json "excluded"/);
 });

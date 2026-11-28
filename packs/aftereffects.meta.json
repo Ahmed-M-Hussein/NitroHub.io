@@ -1,0 +1,31 @@
+{
+  "name": "Adobe After Effects",
+  "category": "Video editing",
+  "description": "Animate in After Effects with tools, layer property reveals, compositions, render queue, layer splits, trims, work area, zoom and a frame jog. Needs After Effects focused.",
+  "color": "#00005B",
+  "icon": "palette",
+  "platforms": [
+    "windows",
+    "mac"
+  ],
+  "match": [
+    "Adobe After Effects",
+    "After Effects",
+    "Adobe After Effects 2024",
+    "Adobe After Effects 2025"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "motion-graphics",
+    "animation",
+    "video-editing"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-28",
+  "updated": "2026-11-28",
+  "sources": [
+    "https://helpx.adobe.com/after-effects/using/keyboard-shortcuts-reference.html"
+  ],
+  "assumptions": "After Effects 2024 or later with the default keyboard shortcuts on Windows and Mac; After Effects must be focused, and the Timeline panel active for layer and time shortcuts. Ctrl on Windows maps to Command on Mac and Alt to Option, so no Mac overrides are needed. Zoom keys use the main keyboard, not the numeric keypad."
+}

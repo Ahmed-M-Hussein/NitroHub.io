@@ -1,5 +1,5 @@
 {
-  "about": "Pack change history (US-30, BR-23). Append one entry per added, changed or removed pack: { pack, version, date, type, note }. Entries are never edited or deleted. US-57 publishes this as the pack changelog page.",
+  "about": "Pack change history (US-30, BR-23). Append one entry per added, changed or removed pack: { pack, version, date, type, note }. Entries are never edited or deleted. US-57 publishes this as the pack changelog page. \"excluded\" lists apps from a pack list (BR-21, BR-31) that are not published, with the reason: { app, pack, story, date, reason }.",
   "entries": [
     {
       "pack": "finalcutpro",
@@ -14,6 +14,22 @@
       "date": "2026-11-28",
       "type": "added",
       "note": "Added iMovie for Mac: playback, split, detach audio, freeze frame, import, share, loop, timeline zoom and frame jog."
+    },
+    {
+      "pack": "aftereffects",
+      "version": "1.0.0",
+      "date": "2026-11-28",
+      "type": "added",
+      "note": "Added Adobe After Effects for Windows and Mac: tools, layer properties, compositions, render queue, trims, work area, zoom and frame jog."
+    }
+  ],
+  "excluded": [
+    {
+      "app": "CapCut",
+      "pack": "capcut",
+      "story": "US-43",
+      "date": "2026-11-29",
+      "reason": "No official CapCut keyboard-shortcut documentation could be cited for the desktop app on Windows and Mac, so 8 meaningful controls cannot be traced to a vendor source (BR-19). CapCut also changes its desktop shortcuts between frequent releases. Revisit when the maintainer confirms an official vendor source; the pack id capcut is reserved."
     }
   ]
 }

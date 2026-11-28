@@ -1,0 +1,460 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Adobe After Effects",
+  "items": [
+    {
+      "type": "app",
+      "label": "After Effects",
+      "appName": "Adobe After Effects",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Preview (play / stop)",
+      "keys": {
+        "mods": [],
+        "key": "space"
+      },
+      "icon": "play-pause"
+    },
+    {
+      "type": "group",
+      "label": "Tools",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Selection",
+          "keys": {
+            "mods": [],
+            "key": "v"
+          },
+          "icon": "select"
+        },
+        {
+          "type": "shortcut",
+          "label": "Hand",
+          "keys": {
+            "mods": [],
+            "key": "h"
+          },
+          "icon": "hand"
+        },
+        {
+          "type": "shortcut",
+          "label": "Zoom",
+          "keys": {
+            "mods": [],
+            "key": "z"
+          },
+          "icon": "zoom"
+        },
+        {
+          "type": "shortcut",
+          "label": "Rotation",
+          "keys": {
+            "mods": [],
+            "key": "w"
+          },
+          "icon": "rotate"
+        },
+        {
+          "type": "shortcut",
+          "label": "Pen",
+          "keys": {
+            "mods": [],
+            "key": "g"
+          },
+          "icon": "brush"
+        },
+        {
+          "type": "shortcut",
+          "label": "Shape",
+          "keys": {
+            "mods": [],
+            "key": "q"
+          },
+          "icon": "crop"
+        },
+        {
+          "type": "shortcut",
+          "label": "Type",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "t"
+          },
+          "icon": "text"
+        },
+        {
+          "type": "shortcut",
+          "label": "Pan behind (anchor point)",
+          "keys": {
+            "mods": [],
+            "key": "y"
+          },
+          "icon": "move"
+        },
+        {
+          "type": "shortcut",
+          "label": "Camera",
+          "keys": {
+            "mods": [],
+            "key": "c"
+          },
+          "icon": "camera"
+        }
+      ],
+      "icon": "brush"
+    },
+    {
+      "type": "group",
+      "label": "Show layer property",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Anchor point",
+          "keys": {
+            "mods": [],
+            "key": "a"
+          },
+          "icon": "move"
+        },
+        {
+          "type": "shortcut",
+          "label": "Position",
+          "keys": {
+            "mods": [],
+            "key": "p"
+          },
+          "icon": "move"
+        },
+        {
+          "type": "shortcut",
+          "label": "Scale",
+          "keys": {
+            "mods": [],
+            "key": "s"
+          },
+          "icon": "transform"
+        },
+        {
+          "type": "shortcut",
+          "label": "Rotation",
+          "keys": {
+            "mods": [],
+            "key": "r"
+          },
+          "icon": "rotate"
+        },
+        {
+          "type": "shortcut",
+          "label": "Opacity",
+          "keys": {
+            "mods": [],
+            "key": "t"
+          },
+          "icon": "visibility"
+        }
+      ],
+      "icon": "list"
+    },
+    {
+      "type": "shortcut",
+      "label": "New composition",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "n"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Import file",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "i"
+      },
+      "icon": "import"
+    },
+    {
+      "type": "shortcut",
+      "label": "Add to render queue",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "m"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "shortcut",
+      "label": "Split layer",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "d"
+      },
+      "icon": "split"
+    },
+    {
+      "type": "shortcut",
+      "label": "Pre-compose",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "c"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Duplicate",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "d"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "New solid layer",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "y"
+      },
+      "icon": "layers"
+    },
+    {
+      "type": "shortcut",
+      "label": "New null object",
+      "keys": {
+        "mods": [
+          "primary",
+          "alt",
+          "shift"
+        ],
+        "key": "y"
+      },
+      "icon": "layers"
+    },
+    {
+      "type": "group",
+      "label": "Trim and move layer",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Trim in point to current time",
+          "keys": {
+            "mods": [
+              "alt"
+            ],
+            "key": "bracketleft"
+          },
+          "icon": "crop"
+        },
+        {
+          "type": "shortcut",
+          "label": "Trim out point to current time",
+          "keys": {
+            "mods": [
+              "alt"
+            ],
+            "key": "bracketright"
+          },
+          "icon": "crop"
+        },
+        {
+          "type": "shortcut",
+          "label": "Move in point to current time",
+          "keys": {
+            "mods": [],
+            "key": "bracketleft"
+          },
+          "icon": "move"
+        },
+        {
+          "type": "shortcut",
+          "label": "Move out point to current time",
+          "keys": {
+            "mods": [],
+            "key": "bracketright"
+          },
+          "icon": "move"
+        }
+      ],
+      "icon": "crop"
+    },
+    {
+      "type": "group",
+      "label": "Work area",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Set work area start",
+          "keys": {
+            "mods": [],
+            "key": "b"
+          },
+          "icon": "pin"
+        },
+        {
+          "type": "shortcut",
+          "label": "Set work area end",
+          "keys": {
+            "mods": [],
+            "key": "n"
+          },
+          "icon": "pin"
+        }
+      ],
+      "icon": "range"
+    },
+    {
+      "type": "shortcut",
+      "label": "Go to start",
+      "keys": {
+        "mods": [],
+        "key": "home"
+      },
+      "icon": "previous"
+    },
+    {
+      "type": "shortcut",
+      "label": "Go to end",
+      "keys": {
+        "mods": [],
+        "key": "end"
+      },
+      "icon": "next"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Redo",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "z"
+      },
+      "icon": "redo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "control",
+      "label": "Composition zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "comma"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "period"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Timeline zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "minus"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "equal"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Jog current time (relative frames)",
+      "icon": "scrub",
+      "controlKind": "scrub",
+      "controlSettings": {
+        "sensitivity": 1,
+        "fineStep": 1,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "pageup"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "pagedown"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    }
+  ]
+}

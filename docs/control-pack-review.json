@@ -34,6 +34,23 @@
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
   },
   {
+    "id": "aftereffects",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://helpx.adobe.com/after-effects/using/keyboard-shortcuts-reference.html",
+    "notes": "After Effects default shortcuts; Windows Ctrl and Alt map to Command and Option. Timeline panel focus needed for layer and time shortcuts.",
+    "changes": [
+      "New pack (US-43, Sprint 3)"
+    ],
+    "before": 0,
+    "after": 42,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No numeric keypad bindings (RAM preview); no absolute property values."
+  },
+  {
     "id": "androidstudio",
     "platforms": [
       "windows"

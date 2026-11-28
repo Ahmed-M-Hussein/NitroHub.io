@@ -224,6 +224,342 @@
     "result": "registered"
   },
   {
+    "pack": "aftereffects",
+    "path": "items[0]",
+    "label": "After Effects",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[1]",
+    "label": "Preview (play / stop)",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[0]",
+    "label": "Selection",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[1]",
+    "label": "Hand",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[2]",
+    "label": "Zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[3]",
+    "label": "Rotation",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[4]",
+    "label": "Pen",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[5]",
+    "label": "Shape",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[6]",
+    "label": "Type",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[7]",
+    "label": "Pan behind (anchor point)",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[2].items[8]",
+    "label": "Camera",
+    "icon": "camera",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[3]",
+    "label": "Show layer property",
+    "icon": "list",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[3].items[0]",
+    "label": "Anchor point",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[3].items[1]",
+    "label": "Position",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[3].items[2]",
+    "label": "Scale",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[3].items[3]",
+    "label": "Rotation",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[3].items[4]",
+    "label": "Opacity",
+    "icon": "visibility",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[4]",
+    "label": "New composition",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[5]",
+    "label": "Import file",
+    "icon": "import",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[6]",
+    "label": "Add to render queue",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[7]",
+    "label": "Split layer",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[8]",
+    "label": "Pre-compose",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[9]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[10]",
+    "label": "New solid layer",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[11]",
+    "label": "New null object",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[12]",
+    "label": "Trim and move layer",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[12].items[0]",
+    "label": "Trim in point to current time",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[12].items[1]",
+    "label": "Trim out point to current time",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[12].items[2]",
+    "label": "Move in point to current time",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[12].items[3]",
+    "label": "Move out point to current time",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[13]",
+    "label": "Work area",
+    "icon": "range",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[13].items[0]",
+    "label": "Set work area start",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[13].items[1]",
+    "label": "Set work area end",
+    "icon": "pin",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[14]",
+    "label": "Go to start",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[15]",
+    "label": "Go to end",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[16]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[17]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[18]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[19]",
+    "label": "Composition zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[19].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[19].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[20]",
+    "label": "Timeline zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[20].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[20].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[21]",
+    "label": "Jog current time (relative frames)",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[21].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "aftereffects",
+    "path": "items[21].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
     "pack": "androidstudio",
     "path": "items[0]",
     "label": "Android Studio",

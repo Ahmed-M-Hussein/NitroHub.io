@@ -68,6 +68,35 @@ export function validateChangelog(cl) {
     if (seen.has(key)) errors.push(`${at} repeats ${key}`);
     seen.add(key);
   });
+  errors.push(...validateExclusions(cl.excluded));
+  return errors;
+}
+
+/**
+ * BR-21: an app on a pack list that is not published is "excluded with a documented reason".
+ * packs/changelog.json "excluded" lists them: { app, pack, story, date, reason }. Optional.
+ * build-catalog also checks that an excluded pack id is not published at the same time.
+ */
+export const EXCLUSION_FIELDS = ['app', 'pack', 'story', 'date', 'reason'];
+export function validateExclusions(list) {
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) return ['packs/changelog.json "excluded" must be a list'];
+  const errors = [];
+  const seen = new Set();
+  list.forEach((x, i) => {
+    const at = `packs/changelog.json excluded[${i}]`;
+    if (!x || typeof x !== 'object' || Array.isArray(x)) { errors.push(`${at} must be an object`); return; }
+    for (const k of Object.keys(x)) if (!EXCLUSION_FIELDS.includes(k)) errors.push(`${at}.${k} is not a known field`);
+    const appError = plainTextError(x.app, 60);
+    if (appError) errors.push(`${at}.app ${appError}`);
+    if (typeof x.pack !== 'string' || !ID.test(x.pack)) errors.push(`${at}.pack must be the pack id the app would use`);
+    else if (seen.has(x.pack)) errors.push(`${at} repeats ${x.pack}`);
+    seen.add(x.pack);
+    if (typeof x.story !== 'string' || !/^US-\d+$/.test(x.story)) errors.push(`${at}.story must be a story id such as US-43`);
+    if (!isDate(x.date)) errors.push(`${at}.date must be a date YYYY-MM-DD`);
+    const reasonError = plainTextError(x.reason, 500);
+    if (reasonError) errors.push(`${at}.reason ${reasonError}`);
+  });
   return errors;
 }
 
