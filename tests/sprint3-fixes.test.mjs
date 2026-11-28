@@ -5,6 +5,10 @@ import assert from 'node:assert/strict';
 import { sourceUrlError, isFutureDate, validateMeta } from '../tools/lib/pack-meta.mjs';
 import { validateExclusions, validateChangelog } from '../tools/lib/pack-changes.mjs';
 import { run as buildCatalog, loadVocabulary } from '../tools/build-catalog.mjs';
+import { mkdtempSync, writeFileSync, readFileSync, symlinkSync, mkdirSync, rmSync, unlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { run as iconCoverage, coverage } from '../tools/icon-coverage.mjs';
 import { read } from './helpers.mjs';
 import { makePackSite, removePackSites } from './pack-site.mjs';
 
@@ -85,4 +89,80 @@ test('DEF-1 (CLI): build-catalog --validate rejects future dates against the rea
   site.write('packs/changelog.json', cl);
   const ok = buildCatalog(['--validate', '--root', site.dir]);
   assert.equal(ok.code, 0, ok.err.join(' '));
+});
+
+// ---------------------------------------------------------------- SEC-10
+
+const scratch = mkdtempSync(join(tmpdir(), 'nh-sec10-'));
+after(() => rmSync(scratch, { recursive: true, force: true }));
+const SECRET = join(scratch, 'outside.json');
+writeFileSync(SECRET, 'RUNNER-SECRET-MARKER not json');
+const OUTSIDE_DIR = join(scratch, 'outside-dir');
+mkdirSync(OUTSIDE_DIR);
+const KEEP = join(OUTSIDE_DIR, 'keep.txt');
+writeFileSync(KEEP, 'unchanged');
+const canLinkFiles = (() => { const l = join(scratch, 'probe'); try { symlinkSync(SECRET, l, 'file'); unlinkSync(l); return true; } catch { return false; } })();
+const noFileLinks = canLinkFiles ? false : 'the OS does not allow creating file symbolic links for this user';
+const RECORD = 'docs/control-icon-coverage.json';
+
+/** A pack site with the coverage record copied in. */
+function coverageSite() {
+  const site = makePackSite();
+  mkdirSync(site.path('docs'));
+  writeFileSync(site.path(RECORD), read(RECORD));
+  return site;
+}
+
+test('SEC-10: icon-coverage works on a clean copy (check and write)', () => {
+  const site = coverageSite();
+  assert.equal(iconCoverage(['--check'], site.dir).code, 0);
+  rmSync(site.path(RECORD));
+  const w = iconCoverage([], site.dir);
+  assert.equal(w.code, 0, w.err.join(' '));
+  assert.equal(readFileSync(site.path(RECORD), 'utf8'), read(RECORD), 'a missing record is written');
+});
+
+test('SEC-10: icon-coverage refuses a linked or folder record path and never writes through it', () => {
+  for (const args of [[], ['--check']]) {
+    const linked = coverageSite();
+    rmSync(linked.path(RECORD));
+    symlinkSync(OUTSIDE_DIR, linked.path(RECORD), 'junction');
+    const r = iconCoverage(args, linked.dir);
+    assert.equal(r.code, 1, args.join());
+    assert.match(r.err.join(' '), /docs\/control-icon-coverage\.json is a symbolic link; only regular files are accepted \(SEC-9\)/);
+    assert.equal(readFileSync(KEEP, 'utf8'), 'unchanged');
+
+    const folder = coverageSite();
+    rmSync(folder.path(RECORD));
+    mkdirSync(folder.path(RECORD));
+    const f = iconCoverage(args, folder.dir);
+    assert.equal(f.code, 1);
+    assert.match(f.err.join(' '), /docs\/control-icon-coverage\.json is a folder/);
+  }
+});
+
+test('SEC-10: icon-coverage refuses a link or folder under packs/ before reading any pack', () => {
+  const site = coverageSite();
+  symlinkSync(OUTSIDE_DIR, site.path('packs/zzz.nitrohub-pack.json'), 'junction');
+  const r = iconCoverage([], site.dir);
+  assert.equal(r.code, 1);
+  assert.match(r.err.join(' '), /packs\/zzz\.nitrohub-pack\.json is a symbolic link/);
+  assert.equal(readFileSync(site.path(RECORD), 'utf8'), read(RECORD), 'the record is not rewritten');
+  assert.throws(() => coverage(site.dir), /is a symbolic link/);
+});
+
+test('SEC-10: icon-coverage refuses file symbolic links for a pack or the record; the target is never read or written', { skip: noFileLinks }, () => {
+  const pack = coverageSite();
+  rmSync(pack.path('packs/zoom.nitrohub-pack.json'));
+  symlinkSync(SECRET, pack.path('packs/zoom.nitrohub-pack.json'), 'file');
+  const r = iconCoverage([], pack.dir);
+  assert.equal(r.code, 1);
+  assert.match(r.err.join(' '), /packs\/zoom\.nitrohub-pack\.json is a symbolic link/);
+  assert.doesNotMatch(r.err.join(' '), /RUNNER-SECRET-MARKER/);
+
+  const record = coverageSite();
+  rmSync(record.path(RECORD));
+  symlinkSync(SECRET, record.path(RECORD), 'file');
+  assert.equal(iconCoverage([], record.dir).code, 1);
+  assert.equal(readFileSync(SECRET, 'utf8'), 'RUNNER-SECRET-MARKER not json', 'the link target is not overwritten');
 });
