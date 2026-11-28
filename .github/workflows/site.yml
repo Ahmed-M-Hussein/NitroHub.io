@@ -1,10 +1,13 @@
 name: Site checks
 
-# Shared facts, shared layout and the unit tests. The broader site-consistency check (US-4)
-# extends this workflow in Sprint 2.
+# Site consistency (US-4: old name, shared facts, layout, links, noopener, developer terms,
+# release-blocker warnings) and the unit tests.
+# Actions are pinned to full commit SHAs with the version as a comment (SEC-3); Dependabot
+# (.github/dependabot.yml) proposes updates. This workflow runs the pull request's own code; it
+# guards site consistency, not trust decisions (those are in validate.yml, with base-branch tools).
 on:
   pull_request:
-    paths: ['**.html', '**.js', '**.mjs', '**.json', '**.css', 'docs/**', 'tools/**', 'tests/**', '.github/workflows/site.yml']
+    paths: ['**.html', '**.js', '**.mjs', '**.json', '**.css', '**.md', 'docs/**', 'tools/**', 'tests/**', '.github/workflows/site.yml']
 
 permissions:
   contents: read
@@ -12,14 +15,15 @@ permissions:
 jobs:
   site:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Shared navigation and footer are identical on every page
-        run: node tools/sync-layout.mjs --check
-      - name: Shared facts are stamped into every page
-        run: node tools/sync-facts.mjs --check
-      - name: Unit tests
+      - name: Site consistency (old name, facts, layout, links, noopener, developer terms)
+        run: node tools/check-site.mjs
+      - name: Unit, integration and browser tests
         run: node --test "tests/**/*.test.mjs"

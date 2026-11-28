@@ -14,6 +14,71 @@ The generator imports, edits, and exports version 2 controls and preserves neste
 
 Run `node tools/build-catalog.mjs --validate`. Generate catalog hashes and counts with `node tools/build-catalog.mjs`. Marketplace source packs are authoritative; NitroHub's `tools/sync-control-packs.mjs` refreshes both agents' bundled copies. Review evidence and icon coverage are recorded in `docs/control-pack-review.md` and `docs/control-icon-coverage.json`.
 
+## Optional pack metadata (meta file only)
+
+Marketplace metadata lives only in `packs/<id>.meta.json` and is copied into `catalog.json`. The pack file and `pack-schema.js` never change for it, so released agents are unaffected (OI-9, NFR-13). Every field below is optional; a meta file with only the original fields stays valid. Unknown meta fields fail validation.
+
+| Field | Format |
+|---|---|
+| `tags` | Up to 8 slugs from `packs/tags.json`. A new tag needs its own pull request first: the check uses the base branch's `packs/tags.json` |
+| `version` | Semantic version `x.y.z` |
+| `added`, `updated` | `YYYY-MM-DD`; `updated` is not before `added` |
+| `sources` | Up to 10 `https` links to vendor documentation. The host (or host and path prefix) must be in `packs/source-domains.json` on the base branch (add a new host in its own pull request first). No credentials or ports |
+| `assumptions`, `platformNote` | Plain text (max 500 and 200 characters): no markup, URLs, file paths or control characters |
+| `macEquivalent` | The id of another published pack that supports Mac |
+| `minControlsJustification` | `{ "reason": "...", "approvedBy": "<maintainer login>", "date": "YYYY-MM-DD" }`. `approvedBy` must be in `tools/maintainers.json` |
+| `verification` | `{ "tested": [{ "platform": "mac", "date": "YYYY-MM-DD", "appVersion": "1.8.0" }] }`. `level` may be omitted: it is derived (see below) |
+
+```json
+{
+  "name": "Zoom", "category": "Gaming and chat", "description": "...", "color": "#2D8CFF", "icon": "gamepad",
+  "platforms": ["windows"], "match": ["Zoom"], "author": "NitroHub", "official": true,
+  "tags": ["meetings", "voice-chat"], "version": "1.1.0", "added": "2026-11-01", "updated": "2026-12-01",
+  "sources": ["https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050"],
+  "assumptions": "Zoom Workplace desktop app with the default keymap; the meeting window must be focused."
+}
+```
+
+## Catalogue quality gate
+
+`node tools/build-catalog.mjs` (every mode) also runs the quality gate (BR-29). Each published pack needs:
+
+- a description that is present, not the generic "Controls and shortcuts for ..." template, unique, and 1 to 3 sentences (`description-*`)
+- 2 or more tags (`tags-min`), a version (`version-missing`) and an updated date (`updated-missing`)
+- 8 or more meaningful top-level controls (`min-controls`). A group counts as one; a control whose label or binding repeats an earlier one does not count. A pack below 8 needs an approved `minControlsJustification`
+- for a Windows-only pack, a `platformNote`, unless it is on the BR-20 Mac-keymap list in `tools/quality-config.json` (`windows-only-note`)
+- every category holds 2 or more packs (`category-size`)
+
+The category list itself and the verification level are enforced by validation, not by the gate.
+
+Failures that existed when the gate was introduced are listed by rule in `tools/quality-baseline.json`. The gate fails on any failure that is not listed, and also when a listed failure has been fixed but its entry is still there ("remove fixed entry from baseline"). Never add entries; pull requests may only remove them. `node tools/build-catalog.mjs --validate --release` fails while the baseline is not empty; it must be empty before Release 1.
+
+## Verification levels and "Tested in app"
+
+Every pack in `catalog.json` has `verification.level`:
+
+- `schema-validated`: set automatically for every published pack (all published packs pass validation).
+- `tested-in-app`: only when the meta file has at least one `verification.tested` record (platform, date and app version), added by a maintainer after using the pack in the NitroHub app. Records are per platform (`mac` or `windows`), and the platform must be one the pack supports.
+
+The level is derived and never raised automatically: a hand-written `level` that does not match the records fails validation. `untested` is not used for marketplace packs; it only describes packs outside the marketplace, such as generator exports (OI-7, assumed as proposed in the BRD).
+
+The "Validate packs" workflow runs the base branch's copy of the tools against your pull request: `build-catalog.mjs --validate --root <your checkout>` and `check-pack-changes.mjs --base origin/<base branch>`, with the pull request author taken from GitHub (`PR_AUTHOR`; `--author` is ignored in CI). So the rules, `pack-schema.js`, `tools/quality-config.json`, `tools/maintainers.json`, `packs/tags.json` and `packs/source-domains.json` are always the base branch's: changing them in your pull request has no effect on its own check. Adding, changing or removing a `tested` record, or a `minControlsJustification`, fails with "only a maintainer can record Tested in app" unless the author is in `tools/maintainers.json` on the base branch. If the base branch has no `tools/maintainers.json`, nobody counts as a maintainer. Run it locally with `--author <your login>`. Changes to `.github/`, `tools/`, `pack-schema.js`, the vocabularies, `packs/changelog.json` and meta files need the maintainer's review (`.github/CODEOWNERS`).
+
+## Versions and change notes
+
+Every change to a published pack raises its version (BR-23). The same pull request check compares each pack with the base branch:
+
+- **Changed pack** (the pack file, or a visitor-facing meta field: name, category, description, colour, icon, platforms, match, author, official, tags, sources, assumptions, platformNote, macEquivalent): `version` must increase ("version must increase"), `updated` must be newer, and `packs/changelog.json` needs an entry `{ "pack", "version", "date", "type": "changed", "note" }` for the new version.
+- **New pack:** needs `version`, `added` and a `"type": "added"` entry.
+- **Removed pack:** needs a `"type": "removed"` entry.
+- Versions never decrease or disappear. `packs/changelog.json` is append-only: existing entries are never edited or removed.
+- Recording the first version of an existing pack (the US-31 backfill) needs no change note, unless the pack file changes in the same pull request.
+- Changing `added`, `updated`, `verification` or `minControlsJustification` alone is not a pack change.
+
+```json
+{ "pack": "zoom", "version": "1.1.0", "date": "2026-12-01", "type": "changed", "note": "Added Raise hand and Start video." }
+```
+
 
 ## Original version 1 submission reference
 

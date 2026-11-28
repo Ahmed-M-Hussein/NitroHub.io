@@ -15,7 +15,7 @@ Production brief: 90 seconds, 1920 × 1080, 16:9, English narration. Audience: i
 | 77–84 | Return to the same developer, now focused. Wider desk shot with actual NitroHub screens on iPad, Mac and Windows. Brief team collaboration cut. | For your own projects, and the work you build together. Less friction. More room to think. |
 | 84–90 | Hero shot with real screen composite. NitroHub logo, then a clean end card and the full website URL. Music resolves. | NitroHub. Make room to build. Explore NitroHub today. |
 
-End card: https://ahmed-m-hussein.github.io/NitroDeck.io/
+End card: https://ahmed-m-hussein.github.io/NitroHub.io/
 
 ## Screen treatment
 

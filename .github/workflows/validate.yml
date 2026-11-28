@@ -1,8 +1,25 @@
 name: Validate packs
 
+# Pull request gate for packs (US-27 to US-30). Trigger: pull_request only, with a read-only token
+# and no secrets. Never pull_request_target.
+#
+# SEC-1: the gate code and its rules come from the BASE branch, so a pull request cannot weaken
+# the check it is judged by. The pull request checkout is only data:
+#   - the base copy of build-catalog.mjs validates the PR's packs/ (--root), with pack-schema.js,
+#     tools/lib, tools/quality-config.json, tools/maintainers.json, packs/tags.json and
+#     packs/source-domains.json all read from the base copy;
+#   - the base copy of check-pack-changes.mjs compares the PR tree (working directory) with
+#     origin/<base>; the maintainers list is read from the base ref; the author comes from
+#     PR_AUTHOR only (--author is ignored in Actions).
+# SEC-8: when the base branch has no base-side gate yet (bootstrap), the job fails in the base-tools
+# step and no pull request code runs at all.
+# SEC-9: the base tools reject anything under packs/ (and the PR's quality baseline) that is not a
+# regular file, so a pull request cannot point the gate at other files through symlinks.
+# A pull request can still edit this workflow file. .github/CODEOWNERS plus "Require review from
+# Code Owners" and required status checks on main (a GitHub setting) are the control for that.
 on:
   pull_request:
-    paths: ['packs/**', 'tools/**', 'pack-schema.js']
+    paths: ['packs/**', 'tools/**', 'pack-schema.js', '.github/**']
 
 permissions:
   contents: read
@@ -10,10 +27,36 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE_REF: ${{ github.base_ref }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Validate every pack
-        run: node tools/build-catalog.mjs --validate
+      - name: Check out the base branch's gate tools
+        run: |
+          git rev-parse --verify -q "refs/remotes/origin/$BASE_REF" >/dev/null \
+            || git fetch --no-tags origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+          git worktree add --detach "$RUNNER_TEMP/base" "origin/$BASE_REF"
+          if [ -f "$RUNNER_TEMP/base/tools/check-pack-changes.mjs" ] && grep -q -- "'--root'" "$RUNNER_TEMP/base/tools/build-catalog.mjs"; then
+            echo "GATE_TOOLS=$RUNNER_TEMP/base/tools" >> "$GITHUB_ENV"
+          else
+            # Bootstrap (SEC-8): the base branch predates the base-side gate. Pull request code is
+            # never run here: any step that ran it could rewrite $GITHUB_ENV and so change what
+            # later steps decide. Fail now; the next steps are skipped.
+            echo "::warning::origin/$BASE_REF has no base-side pack gate yet, so the pull request's own tools are not run."
+            echo "::error::The base branch has no base-side pack gate, so this pull request cannot be checked. Merge the gate tooling by maintainer review first; pack pull requests are checked only after that."
+            exit 1
+          fi
+      - name: Validate every pack and run the catalogue quality gate (base-branch rules)
+        run: node "$GATE_TOOLS/build-catalog.mjs" --validate --root "$GITHUB_WORKSPACE"
+      - name: Compare with the base branch (version bumps, change notes, Tested in app, baseline ratchet)
+        # The author comes from the pull request event through env, never interpolated into the script.
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node "$GATE_TOOLS/check-pack-changes.mjs" --base "origin/$BASE_REF"

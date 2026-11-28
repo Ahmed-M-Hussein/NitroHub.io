@@ -79,9 +79,12 @@ export async function launch() {
       msg.error ? fail(new Error(`${msg.error.message}`)) : ok(msg.result);
     } else if (msg.method) for (const l of listeners) l(msg);
   };
+  // Every call is bounded (Sprint 2): a lost reply fails the test instead of hanging the run.
   const send = (method, params = {}, sessionId) => new Promise((ok, fail) => {
     const n = ++id;
-    pending.set(n, { ok, fail });
+    const timer = setTimeout(() => { pending.delete(n); fail(new Error(`CDP ${method} timed out`)); }, 30_000);
+    timer.unref?.();
+    pending.set(n, { ok: (v) => { clearTimeout(timer); ok(v); }, fail: (e) => { clearTimeout(timer); fail(e); } });
     ws.send(JSON.stringify({ id: n, method, params, ...(sessionId ? { sessionId } : {}) }));
   });
 

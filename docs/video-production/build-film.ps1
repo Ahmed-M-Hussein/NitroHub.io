@@ -57,7 +57,7 @@ for($i=0;$i -lt $scenes.Count;$i++) {
   Text $g 'Your workflow. At your fingertips.' 40 800 410 $white
   Text $g 'Explore NitroHub' 34 800 535 $cyan
   Text $g 'ahmed-m-hussein.github.io/' 30 800 620 $white
-  Text $g 'NitroDeck.io/' 30 800 666 $white
+  Text $g 'NitroHub.io/' 30 800 666 $white
  } else {
   $path=Join-Path $root ('assets/media/'+$s.image)
   if($s.image -eq 'profiles-raw.png') {$path=Join-Path $assets $s.image}

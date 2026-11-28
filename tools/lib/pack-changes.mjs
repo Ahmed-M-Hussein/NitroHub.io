@@ -1,0 +1,144 @@
+// Pull request checks that compare the pack catalogue with the base branch.
+//   US-29: only a maintainer may add, change or remove a "Tested in app" record, or approve a
+//          minControlsJustification (BR-22, BR-19).
+//   US-28: tools/quality-baseline.json may only shrink (ratchet).
+//   US-30: a changed pack needs a higher version, a newer updated date and a change note in
+//          packs/changelog.json; added and removed packs need a note too. The changelog is append-only.
+//
+// Inputs are plain data so the rules can be unit-tested without git:
+//   base, head  Map<id, { pack: string|null, meta: object|null }> (pack text normalised to LF)
+
+import { ID, SEMVER, isDate, compareSemver, plainTextError } from './pack-meta.mjs';
+
+const json = (v) => JSON.stringify(v ?? null);
+
+/** True when the "Tested in app" records differ between two meta objects. */
+export function testedChanged(baseMeta, headMeta) {
+  return json(baseMeta?.verification?.tested ?? []) !== json(headMeta?.verification?.tested ?? []);
+}
+
+/** US-29: maintainer-only metadata. Returns error strings. */
+export function checkMaintainerOnly({ base, head, author, maintainers }) {
+  const errors = [];
+  const isMaintainer = Boolean(author) && maintainers.has(author);
+  const who = author ? `"${author}" is not in tools/maintainers.json` : 'the pull request author is unknown (pass --author)';
+  for (const id of new Set([...base.keys(), ...head.keys()])) {
+    const b = base.get(id)?.meta;
+    const h = head.get(id)?.meta;
+    if (!h) continue; // a removed pack takes its records with it
+    if (testedChanged(b, h) && !isMaintainer) errors.push(`${id}: only a maintainer can record Tested in app (${who})`);
+    if (json(b?.minControlsJustification) !== json(h.minControlsJustification) && !isMaintainer) errors.push(`${id}: only a maintainer can approve a minControlsJustification (${who})`);
+  }
+  return errors;
+}
+
+/** US-28: the baseline may only lose entries. Returns error strings. */
+export function checkBaselineShrinks(baseBaseline, headBaseline) {
+  if (!baseBaseline) return []; // the baseline is introduced by this change
+  const keys = (b) => new Set(Object.entries(b?.failures ?? {}).flatMap(([rule, ids]) => ids.map((id) => `${rule} ${id}`)));
+  const before = keys(baseBaseline);
+  return [...keys(headBaseline)].filter((k) => !before.has(k))
+    .map((k) => `tools/quality-baseline.json: new entry "${k}"; fix the pack instead (the baseline may only shrink)`);
+}
+
+/**
+ * US-30: meta fields shown to visitors. Changing one (or the pack file) is a pack change that
+ * needs a version bump, a newer updated date and a change note. Bookkeeping fields (version,
+ * added, updated) and maintainer records (verification, minControlsJustification) are not.
+ */
+export const DISPLAY_FIELDS = ['name', 'category', 'description', 'color', 'icon', 'platforms', 'match', 'author', 'official', 'tags', 'sources', 'assumptions', 'platformNote', 'macEquivalent'];
+export const CHANGE_TYPES = ['added', 'changed', 'removed'];
+
+/** Validates packs/changelog.json. Returns error strings. */
+export function validateChangelog(cl) {
+  const errors = [];
+  if (!cl || typeof cl !== 'object' || !Array.isArray(cl.entries)) return ['packs/changelog.json must be an object with an "entries" list'];
+  const seen = new Set();
+  cl.entries.forEach((e, i) => {
+    const at = `packs/changelog.json entries[${i}]`;
+    if (!e || typeof e !== 'object' || Array.isArray(e)) { errors.push(`${at} must be an object`); return; }
+    for (const k of Object.keys(e)) if (!['pack', 'version', 'date', 'type', 'note'].includes(k)) errors.push(`${at}.${k} is not a known field`);
+    if (typeof e.pack !== 'string' || !ID.test(e.pack)) errors.push(`${at}.pack must be a pack id`);
+    if (typeof e.version !== 'string' || !SEMVER.test(e.version)) errors.push(`${at}.version must be a semantic version x.y.z`);
+    if (!isDate(e.date)) errors.push(`${at}.date must be a date YYYY-MM-DD`);
+    if (!CHANGE_TYPES.includes(e.type)) errors.push(`${at}.type must be added, changed or removed`);
+    const textError = plainTextError(e.note, 300);
+    if (textError) errors.push(`${at}.note ${textError}`);
+    const key = `${e.pack} ${e.version} ${e.type}`;
+    if (seen.has(key)) errors.push(`${at} repeats ${key}`);
+    seen.add(key);
+  });
+  return errors;
+}
+
+const entriesOf = (cl) => (Array.isArray(cl?.entries) ? cl.entries : []);
+
+/** US-30: published history cannot be rewritten. */
+export function checkChangelogAppendOnly(baseChangelog, headChangelog) {
+  const head = new Set(entriesOf(headChangelog).map(json));
+  return entriesOf(baseChangelog).filter((e) => !head.has(json(e)))
+    .map((e) => `packs/changelog.json: entry for ${e.pack} ${e.version} was changed or removed; the changelog is append-only`);
+}
+
+const displayChanged = (b, h) => DISPLAY_FIELDS.some((f) => json(b?.[f]) !== json(h?.[f]));
+
+/** US-30: version bumps, dates and change notes for added, changed and removed packs. */
+export function checkVersioning({ base, head, baseChangelog, headChangelog }) {
+  const errors = [];
+  const before = new Set(entriesOf(baseChangelog).map(json));
+  const fresh = entriesOf(headChangelog).filter((e) => !before.has(json(e)));
+  const note = (id, type, version) => fresh.some((e) => e.pack === id && e.type === type && (version === undefined || e.version === version));
+  const needNote = (id, type, version) => `${id}: add a changelog entry of type "${type}" to packs/changelog.json (pack "${id}"${version ? `, version "${version}"` : ''}, date, note)`;
+
+  for (const id of [...new Set([...base.keys(), ...head.keys()])].sort()) {
+    const b = base.get(id);
+    const h = head.get(id);
+    const inBase = Boolean(b?.pack);
+    const inHead = Boolean(h?.pack);
+    if (!inBase && !inHead) continue;
+    if (!inBase) {
+      const v = h.meta?.version;
+      if (!v) errors.push(`${id}: a new pack needs a version`);
+      if (!h.meta?.added) errors.push(`${id}: a new pack needs an added date`);
+      if (v && !note(id, 'added', v)) errors.push(needNote(id, 'added', v));
+      continue;
+    }
+    if (!inHead) {
+      if (!note(id, 'removed')) errors.push(needNote(id, 'removed'));
+      continue;
+    }
+    const bv = b.meta?.version;
+    const hv = h.meta?.version;
+    const changed = b.pack !== h.pack || displayChanged(b.meta, h.meta);
+    if (bv && !hv) { errors.push(`${id}: version must not be removed`); continue; }
+    if (!bv) {
+      // Enrolment (US-31 backfill): the first version may be recorded without a change note,
+      // unless the pack file itself changed.
+      if (b.pack !== h.pack) {
+        if (!hv) errors.push(`${id}: the pack file changed; add a version`);
+        else if (!note(id, 'changed', hv)) errors.push(needNote(id, 'changed', hv));
+        if (!h.meta?.updated) errors.push(`${id}: the pack file changed; add an updated date`);
+      }
+      continue;
+    }
+    const cmp = compareSemver(hv, bv);
+    if (cmp < 0) { errors.push(`${id}: version must not decrease (${bv} to ${hv})`); continue; }
+    if (changed && cmp === 0) errors.push(`${id}: version must increase (still ${hv})`);
+    if (cmp > 0 || changed) {
+      if (!h.meta?.updated || (b.meta?.updated && h.meta.updated <= b.meta.updated)) errors.push(`${id}: updated date must be newer than ${b.meta?.updated ?? 'before'}`);
+      if (cmp > 0 && !note(id, 'changed', hv)) errors.push(needNote(id, 'changed', hv));
+    }
+  }
+  return errors;
+}
+
+/** Runs every pull request rule. */
+export function checkPackChanges(input) {
+  return [
+    ...checkMaintainerOnly(input),
+    ...checkBaselineShrinks(input.baseBaseline, input.headBaseline),
+    ...(input.headChangelog ? validateChangelog(input.headChangelog) : []),
+    ...checkChangelogAppendOnly(input.baseChangelog, input.headChangelog),
+    ...checkVersioning(input),
+  ];
+}

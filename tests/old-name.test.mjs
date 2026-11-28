@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { findOldNameRefs, visibleOldName, allowedBy } from '../tools/lib/old-name.mjs';
 import { loadFacts } from '../tools/sync-facts.mjs';
+import { videoSources } from '../tools/check-site.mjs';
 import { root, read, pages, translations } from './helpers.mjs';
 
 const allowlist = JSON.parse(read('tools/old-name-allowlist.json'));
@@ -51,7 +52,7 @@ test('findOldNameRefs reports unlisted references with their line and token', ()
   assert.deepEqual(refs.map((r) => [r.line, r.token, r.entry?.status ?? null]), [
     [2, 'https://github.com/Ahmed-M-Hussein/NitroDeck/issues', null],
     [2, 'NitroDeck', null],
-    [3, 'https://github.com/Ahmed-M-Hussein/NitroDeck.io/tree/main', 'intentional'],
+    [3, 'https://github.com/Ahmed-M-Hussein/NitroDeck.io/tree/main', null], // the site repository was renamed to NitroHub.io
   ]);
 });
 
@@ -64,4 +65,22 @@ test('file-scoped allowlist entries only apply to their file', () => {
 test('visibleOldName finds link text and headings, not URLs in attributes', () => {
   const html = '<a href="https://x/NitroDeck.io">site</a><h2>About <b>NitroDeck</b></h2><a href="#">NitroDeck.io</a>';
   assert.deepEqual(visibleOldName(html), [{ tag: 'h2', text: 'About NitroDeck' }, { tag: 'a', text: 'NitroDeck.io' }]);
+});
+
+test('Site repository renamed to NitroHub.io; the app releases URL stays a release blocker (OI-1)', () => {
+  const facts = loadFacts();
+  assert.equal(facts.siteRepoUrl, 'https://github.com/Ahmed-M-Hussein/NitroHub.io');
+  for (const page of pages()) assert.doesNotMatch(read(page), /NitroDeck\.io/i, `${page} still links to the old site repository`);
+  assert.equal(facts.releasesUrl, 'https://github.com/Ahmed-M-Hussein/NitroDeck/releases', 'the app releases URL is unchanged until OI-1');
+  assert.notEqual(facts.releasesUrlConfirmed, true);
+  assert.ok(allowlist.entries.every((e) => !/NitroDeck\.io/i.test(e.match)), 'no allowlist entry for the old site repository or Pages address');
+});
+
+test('DEF-5: the video production sources use the renamed Pages address; no old name in their text', () => {
+  const files = videoSources();
+  assert.ok(files.length >= 7, files.join(', '));
+  const refs = files.flatMap((f) => findOldNameRefs(read(f), f, allowlist));
+  assert.deepEqual(refs.map((r) => `${r.file}:${r.line} ${r.token}`), []);
+  assert.match(read('docs/video-production/MotionFilm.cs'), /"ahmed-m-hussein\.github\.io\/NitroHub\.io\/"/);
+  assert.match(read('docs/video-production/build-film.ps1'), /'ahmed-m-hussein\.github\.io\/'[^\n]*\n[^\n]*'NitroHub\.io\/'/);
 });

@@ -162,7 +162,7 @@ public class MotionFilm
         Head("MAKE ROOM",76,185,154,.1,Paper);Head("TO BUILD.",76,365,175,.35,Lime);
         Head("NitroHub",95,620,75,.8,Purple);
         float p=In(1.1);Line(100,755,100+1700*p,755,Lime,4);
-        Text("ahmed-m-hussein.github.io/NitroDeck.io/",46,100,835,Alpha(Paper,In(1.2)),true);
+        Text("ahmed-m-hussein.github.io/NitroHub.io/",46,100,835,Alpha(Paper,In(1.2)),true);
         Text("Your workflow. At your fingertips.",30,100,925,Alpha(Muted,In(1.4)));
         Circle(1660,440,150+(float)Math.Sin(time)*15,Alpha(Purple,.7f),3);Circle(1660,440,100,Lime,4);
         Text("N",140,1608,355,Paper,true);

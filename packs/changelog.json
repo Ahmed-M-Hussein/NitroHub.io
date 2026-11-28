@@ -1,0 +1,4 @@
+{
+  "about": "Pack change history (US-30, BR-23). Append one entry per added, changed or removed pack: { pack, version, date, type, note }. Entries are never edited or deleted. US-57 publishes this as the pack changelog page.",
+  "entries": []
+}

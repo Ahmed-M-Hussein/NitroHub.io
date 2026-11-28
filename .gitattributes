@@ -1,0 +1,5 @@
+# Pack files and the catalogue are hashed byte for byte (catalog.json records each pack's SHA-256).
+# Always check them out with LF so the hash is the same on Windows (core.autocrlf=true) and on the
+# Linux CI runners. The blobs in the repository are already LF, so this changes nothing on Linux.
+packs/*.json text eol=lf
+catalog.json text eol=lf
