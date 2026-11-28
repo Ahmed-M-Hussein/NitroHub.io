@@ -141,3 +141,19 @@ test('SEC-4 (Sprint 2): findUnboundCounts stays linear on unterminated input (ti
   assert.ok(ms < 3000, `findUnboundCounts took ${Math.round(ms)} ms`);
   assert.deepEqual(findUnboundCounts('<script>3 packs</script>4 packs<script>5 packs').map((c) => c.text), ['4 packs', '5 packs'], 'an unterminated script is left as written, as before');
 });
+
+test('DEF-2 (Sprint 2): binding attribute names are matched case-insensitively', () => {
+  const facts = { macPackCount: 43, appStoreUrl: 'https://apps.apple.com/app/id1', minIOS: '' };
+  const r = applyFacts('<p><span DATA-FACT="macPackCount">999</span> <A Data-Fact-Href="appStoreUrl" HREF="https://old.example">x</A> <div DATA-FACT-REQUIRE="minIOS">y</div></p>', facts);
+  assert.deepEqual(r.changes.map((c) => `${c.fact} ${c.kind} ${c.found} -> ${c.expected}`), [
+    'appStoreUrl href https://old.example -> https://apps.apple.com/app/id1',
+    'minIOS hidden shown -> hidden',
+    'macPackCount text 999 -> 43',
+  ]);
+  assert.match(r.text, /<span DATA-FACT="macPackCount">43<\/span>/);
+  assert.match(r.text, /<A href="https:\/\/apps\.apple\.com\/app\/id1" Data-Fact-Href="appStoreUrl">/);
+  assert.match(r.text, /<div DATA-FACT-REQUIRE="minIOS" hidden>/);
+  assert.deepEqual(applyFacts(r.text, facts).changes, [], 'idempotent');
+  assert.deepEqual(applyFacts('<b DATA-FACT=macPackCount>1</b>', facts).errors.map((e) => e.message), ['fact binding attributes must be quoted']);
+  assert.deepEqual(applyFacts('<b x-data-fact="macPackCount">1</b>', facts).changes, [], 'a longer attribute name is not a binding');
+});

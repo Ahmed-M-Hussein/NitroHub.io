@@ -193,7 +193,7 @@ test('DEF-1: an external link with an unquoted href, or after an attribute conta
   }
 });
 
-test('DEF-2: a fact binding written with an upper-case attribute name is not silently skipped', { todo: 'DEF-2 (Low, US-2/US-4): DATA-FACT / DATA-FACT-HREF bindings are ignored by sync-facts --check' }, () => {
+test('DEF-2: a fact binding written with an upper-case attribute name is not silently skipped', () => {
   const s = site();
   insert(s, 'features.html', '<p>Mac packs: <span DATA-FACT="macPackCount">999</span></p>');
   const r = check(s);

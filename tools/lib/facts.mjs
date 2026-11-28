@@ -101,15 +101,16 @@ const escapeText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const escapeAttr = (s) => escapeText(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const unescape = (s) => String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const lineAt = (text, index) => text.slice(0, index).split('\n').length;
-// Attribute values may be double- or single-quoted (DEF-2).
+// Attribute values may be double- or single-quoted (DEF-2). Attribute names are matched
+// case-insensitively, as a browser reads them, so DATA-FACT is a binding too (Sprint 2 DEF-2).
 const QUOTED = `(?:"([^"]*)"|'([^']*)')`;
-const attr = (attrs, name) => { const m = attrs.match(new RegExp(`\\s${name}\\s*=\\s*${QUOTED}`)); return m ? (m[1] ?? m[2]) : undefined; };
-const hasBool = (attrs, name) => new RegExp(`\\s${name}(?=[\\s/]|$)(?!\\s*=)`).test(attrs);
+const attr = (attrs, name) => { const m = attrs.match(new RegExp(`\\s${name}\\s*=\\s*${QUOTED}`, 'i')); return m ? (m[1] ?? m[2]) : undefined; };
+const hasBool = (attrs, name) => new RegExp(`\\s${name}(?=[\\s/]|$)(?!\\s*=)`, 'i').test(attrs);
 const display = (value) => (isEmpty(value) ? '' : String(value));
 
 const OPEN_TAG = /<([a-zA-Z][a-zA-Z0-9-]*)(\s[^<>]*?)?(\/?)>/g;
-const TEXT_BINDING = /<([a-zA-Z][a-zA-Z0-9-]*)(\s[^<>]*?\bdata-fact\s*=\s*(["'])([A-Za-z0-9_]+)\3[^<>]*)>([^<]*)<\/\1>/g;
-const UNQUOTED_BINDING = /\sdata-fact(?:-href|-require)?\s*=\s*(?!["'])/;
+const TEXT_BINDING = /<([a-zA-Z][a-zA-Z0-9-]*)(\s(?:[^<>]*?\s)?data-fact\s*=\s*(["'])([A-Za-z0-9_]+)\3[^<>]*)>([^<]*)<\/\1>/gi;
+const UNQUOTED_BINDING = /\sdata-fact(?:-href|-require)?\s*=\s*(?!["'])/i;
 
 /**
  * Stamps facts into a page. Returns the new text, the facts used, unknown fact names, binding
@@ -127,7 +128,7 @@ export function applyFacts(text, facts) {
     if (!Object.hasOwn(facts, name)) { unknown.push({ fact: name, line: lineAt(text, index) }); return undefined; }
     return facts[name];
   };
-  const textAt = new RegExp(TEXT_BINDING.source, 'y');
+  const textAt = new RegExp(TEXT_BINDING.source, 'yi');
 
   // Pass 1: opening tags (href, hidden).
   let out = text.replace(OPEN_TAG, (whole, tag, attrs = '', selfClose, index) => {
@@ -150,16 +151,16 @@ export function applyFacts(text, facts) {
         if (e) { errors.push({ fact: hrefFact, line: lineAt(text, index), message: `data-fact-href "${hrefFact}" ${e}` }); value = ''; anyEmpty = true; }
       }
       const oldHref = attr(next, 'href');
-      next = next.replace(new RegExp(`\\shref\\s*=\\s*${QUOTED}`), '');
+      next = next.replace(new RegExp(`\\shref\\s*=\\s*${QUOTED}`, 'i'), '');
       // A replacer function, so "$&", "$'" or "$`" in a value are never expanded (SEC-2).
-      if (!isEmpty(value)) next = next.replace(new RegExp(`(\\sdata-fact-href\\s*=\\s*${QUOTED})`), (binding) => ` href="${escapeAttr(value)}"${binding}`);
+      if (!isEmpty(value)) next = next.replace(new RegExp(`(\\sdata-fact-href\\s*=\\s*${QUOTED})`, 'i'), (binding) => ` href="${escapeAttr(value)}"${binding}`);
       const newHref = isEmpty(value) ? undefined : String(value);
       if ((oldHref === undefined ? undefined : unescape(oldHref)) !== newHref) {
         changes.push({ fact: hrefFact, line: lineAt(text, index), kind: 'href', found: oldHref === undefined ? '(no href)' : unescape(oldHref), expected: newHref ?? '(no href)' });
       }
     }
     const wasHidden = hasBool(next, 'hidden');
-    if (wasHidden) next = next.replace(/\shidden(?=[\s/]|$)(?!\s*=)/, '');
+    if (wasHidden) next = next.replace(/\shidden(?=[\s/]|$)(?!\s*=)/i, '');
     if (anyEmpty) next += ' hidden';
     if (wasHidden !== anyEmpty) changes.push({ fact: names.join(', '), line: lineAt(text, index), kind: 'hidden', found: wasHidden ? 'hidden' : 'shown', expected: anyEmpty ? 'hidden' : 'shown' });
     return `<${tag}${next}${selfClose}>`;
