@@ -1,9 +1,9 @@
 {
-  "about": "Count claims that cannot be bound with a data-fact element (DEF-3, US-4). Use this only where markup is impossible, such as inside a Mermaid diagram. An entry matches a claim in its file whose wording ends with \"match\". With \"fact\", the claim passes only while its number equals that fact, so it still cannot drift. Without \"fact\", the text is not a count claim at all and the reason says why.",
+  "about": "Count claims that cannot be bound with a data-fact element (DEF-3, US-4). Use this only where markup is impossible, such as inside a Mermaid diagram. An entry matches only the whole line it was written for (trimmed, exact, case-sensitive), never a part of another sentence (DEF-4). With \"fact\", write the number as {n}: the line passes only while its number equals that fact, and the sync rewrites only that number. Without \"fact\", \"match\" is the exact line, number included, and the reason says why it is not a count claim.",
   "entries": [
-    { "file": "docs/feature-guide.md", "match": "tile types", "fact": "tileTypeCount", "reason": "Mermaid mindmap node: the diagram cannot hold a data-fact element. Checked against tileTypeCount." },
-    { "file": "docs/feature-guide.md", "match": "providers", "fact": "aiProviderCount", "reason": "Mermaid mindmap node: the diagram cannot hold a data-fact element. Checked against aiProviderCount." },
-    { "file": "docs/feature-guide.md", "match": "computers", "fact": "maxComputers", "reason": "Mermaid mindmap node (\"Up to 4 computers\"): the diagram cannot hold a data-fact element. Checked against maxComputers." },
-    { "file": "docs/feature-guide.md", "match": "two agents", "reason": "Not a count claim: a tour step that asks the reader to enable file transfer on two of their agents." }
+    { "file": "docs/feature-guide.md", "match": "{n} tile types", "fact": "tileTypeCount", "reason": "Mermaid mindmap node: the diagram cannot hold a data-fact element. Checked against tileTypeCount." },
+    { "file": "docs/feature-guide.md", "match": "{n} providers", "fact": "aiProviderCount", "reason": "Mermaid mindmap node: the diagram cannot hold a data-fact element. Checked against aiProviderCount." },
+    { "file": "docs/feature-guide.md", "match": "Up to {n} computers", "fact": "maxComputers", "reason": "Mermaid mindmap node: the diagram cannot hold a data-fact element. Checked against maxComputers." },
+    { "file": "docs/feature-guide.md", "match": "11. **Share a file.** Enable file transfer on two agents, open Share, choose From and To, send, and confirm the SHA-256 check.", "reason": "Not a count claim: a tour step that asks the reader to enable file transfer on two of their agents." }
   ]
 }

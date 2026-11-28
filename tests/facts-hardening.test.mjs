@@ -92,7 +92,7 @@ test('DEF-3: count-claim variants are detected', () => {
 });
 
 test('DEF-3: the allowlist accepts a claim only while it matches its fact, and the sync rewrites it', () => {
-  const allowlist = { entries: [{ file: 'docs/feature-guide.md', match: 'tile types', fact: 'tileTypeCount', reason: 'diagram' }, { file: 'docs/feature-guide.md', match: 'two agents', reason: 'not a count' }] };
+  const allowlist = { entries: [{ file: 'docs/feature-guide.md', match: '{n} tile types', fact: 'tileTypeCount', reason: 'diagram' }, { file: 'docs/feature-guide.md', match: 'on two agents', reason: 'not a count' }] };
   const claims = findUnboundCounts('16 tile types\non two agents\n43 packs');
   const r = classifyCounts(claims, 'docs/feature-guide.md', allowlist, { tileTypeCount: 16 });
   assert.deepEqual([r.allowed.length, r.stale.length, r.unbound.map((c) => c.text)], [2, 0, ['43 packs']]);
@@ -108,6 +108,23 @@ test('DEF-3: the allowlist accepts a claim only while it matches its fact, and t
   assert.equal(syncFacts({ base: dir }).ok, true);
   assert.match(readFileSync(join(dir, 'docs', 'feature-guide.md'), 'utf8'), /^ {4}17 tile types$/m);
   assert.equal(syncFacts({ base: dir, check: true }).ok, true);
+});
+
+test('DEF-4 (Sprint 2): allowlist entries match the whole line only, so the sync never rewrites another sentence', () => {
+  const allowlist = { entries: [{ file: 'docs/feature-guide.md', match: 'Up to {n} computers', fact: 'maxComputers', reason: 'diagram' }, { file: 'docs/feature-guide.md', match: 'on two agents', reason: 'not a count' }] };
+  const claims = findUnboundCounts('    Up to 2 computers\nSend one file to 2 computers at once.\nRun it on two agents today.\nup to 2 computers');
+  assert.deepEqual(claims.map((c) => c.template), ['Up to {n} computers', 'Send one file to {n} computers at once.', 'Run it on {n} agents today.', 'up to {n} computers']);
+  const r = classifyCounts(claims, 'docs/feature-guide.md', allowlist, { maxComputers: 4 });
+  assert.deepEqual(r.stale.map((c) => c.line), [1], 'only the exact line is pinned to the fact');
+  assert.deepEqual(r.unbound.map((c) => c.line), [2, 3, 4], 'suffix matches and case variants are not allowlisted');
+  assert.deepEqual(r.allowed, []);
+
+  const guide = '```mermaid\nmindmap\n  Up to 2 computers\n```\nTip: you can send one file to 2 computers at once.\n';
+  const dir = site({ 'docs/feature-guide.md': guide }, { maxComputers: 4 }, allowlist);
+  const check = syncFacts({ base: dir, check: true });
+  assert.match(check.messages.join('\n'), /feature-guide\.md:5: count claim not bound to a site fact: "2 computers"/);
+  assert.equal(syncFacts({ base: dir }).ok, false, 'the sync refuses to write while a claim is unbound');
+  assert.equal(readFileSync(join(dir, 'docs', 'feature-guide.md'), 'utf8'), guide, 'nothing was rewritten');
 });
 
 test('DEF-3: an unbound claim in the feature guide fails the facts check', () => {

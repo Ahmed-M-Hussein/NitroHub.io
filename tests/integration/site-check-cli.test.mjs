@@ -212,7 +212,7 @@ test('DEF-3: developer instructions are rejected in visitor text built by script
   }
 });
 
-test('DEF-4: the count-claim allowlist only covers the Mermaid nodes it was written for, so the sync never rewrites another sentence', { todo: 'DEF-4 (Low, US-4/DEF-3): allowlist entries match any claim in the file that ends with the keyword; sync-facts rewrites "2 computers" to "4 computers"' }, () => {
+test('DEF-4: the count-claim allowlist only covers the Mermaid nodes it was written for, so the sync never rewrites another sentence', () => {
   const s = site();
   s.edit('docs/feature-guide.md', (t) => `${t}\nTip: you can send one file to 2 computers at once.\n`);
   s.run('sync-facts.mjs');

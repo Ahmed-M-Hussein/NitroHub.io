@@ -184,8 +184,10 @@ const COUNT_CLAIM = new RegExp(`(?<![\\w.])(\\d+|${Object.keys(WORD_VALUE).join(
  * Finds number-plus-keyword claims ("43 Mac-compatible apps", "50+ packs", "up to four computers")
  * that are not inside a data-fact element, in HTML or Markdown. Scripts, styles and comments are
  * ignored; non-breaking spaces count as spaces (DEF-3).
- * Returns { line, index, text, count, digits } records: count is the number, and index and digits
- * locate the number in the input (offsets are preserved), so an allowlisted claim can be rewritten.
+ * Returns { line, index, text, count, digits, lineText, template } records: count is the number,
+ * and index and digits locate the number in the input (offsets are preserved), so an allowlisted
+ * claim can be rewritten. lineText is the trimmed source line that holds the claim; template is the
+ * same line with the number replaced by "{n}" (DEF-4: allowlist entries match whole lines).
  */
 export function findUnboundCounts(html) {
   const blank = (s) => s.replace(/[^\n]/g, ' ');
@@ -201,22 +203,35 @@ export function findUnboundCounts(html) {
   const found = [];
   for (const m of visible.matchAll(COUNT_CLAIM)) {
     const n = m[1].toLowerCase();
-    found.push({ line: lineAt(visible, m.index), index: m.index, text: m[0].replace(/\s+/g, ' '), count: /^\d+$/.test(n) ? Number(n) : WORD_VALUE[n], digits: m[1].length });
+    const start = html.lastIndexOf('\n', m.index - 1) + 1;
+    const nl = html.indexOf('\n', m.index);
+    const raw = html.slice(start, nl === -1 ? html.length : nl);
+    const col = m.index - start;
+    found.push({
+      line: lineAt(visible, m.index), index: m.index, text: m[0].replace(/\s+/g, ' '), count: /^\d+$/.test(n) ? Number(n) : WORD_VALUE[n], digits: m[1].length,
+      lineText: raw.trim(), template: `${raw.slice(0, col)}{n}${raw.slice(col + m[1].length)}`.trim(),
+    });
   }
   return found;
 }
 
 /**
  * Applies the count-claim allowlist (tools/count-claim-allowlist.json). A claim that cannot hold
- * markup (for example inside a Mermaid diagram) is allowed when an entry for its file matches the
- * end of its wording, and only while its number equals the named fact. An entry without a fact
- * marks wording that is not a count claim (its reason says why).
+ * markup (for example inside a Mermaid diagram) is allowed only when an entry for its file matches
+ * its whole source line exactly (trimmed, case-sensitive). DEF-4: matching the end of the wording
+ * let an entry cover unrelated sentences, which the sync then rewrote.
+ *   - An entry with a "fact" writes the number as "{n}" ("Up to {n} computers"), so the line still
+ *     matches when the number drifts. The claim passes only while its number equals the fact, and
+ *     the sync rewrites only that number on that line.
+ *   - An entry without a fact is the exact line, number included: wording that is not a count
+ *     claim (its reason says why).
  * Returns { allowed, stale, unbound }; stale records carry the expected value.
  */
 export function classifyCounts(claims, file, allowlist, facts) {
   const out = { allowed: [], stale: [], unbound: [] };
+  const matches = (e, c) => e.file === file && typeof e.match === 'string' && (e.fact ? c.template === e.match : c.lineText === e.match);
   for (const c of claims) {
-    const entry = (allowlist?.entries ?? []).find((e) => e.file === file && c.text.toLowerCase().endsWith(e.match.toLowerCase()));
+    const entry = (allowlist?.entries ?? []).find((e) => matches(e, c));
     if (!entry) out.unbound.push(c);
     else if (!entry.fact || Number(facts[entry.fact]) === c.count) out.allowed.push({ ...c, entry });
     else out.stale.push({ ...c, entry, expected: facts[entry.fact] });
