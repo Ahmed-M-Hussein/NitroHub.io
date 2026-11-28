@@ -6,7 +6,7 @@
   "checkedBy": "",
   "apps": { "mac": "", "windows": "", "ios": "", "android": "" },
   "results": [
-    { "pack": "gimp", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "gimp", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending", "note": "Import check (DEF-4): also try GIMP 2.10. Confirm the app is recognised (GIMP-2.10 on Mac, gimp-2.10.exe on Windows) and that the launcher tile, which opens the app named GIMP, starts it. If it does not, narrow the assumption to GIMP 3.0." },
     { "pack": "keynote", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
     { "pack": "logicpro", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
     { "pack": "pixelmatorpro", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },

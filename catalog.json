@@ -804,7 +804,9 @@
       ],
       "match": [
         "GIMP",
-        "GNU Image Manipulation Program"
+        "GNU Image Manipulation Program",
+        "GIMP-2.10",
+        "gimp-2.10.exe"
       ],
       "author": "NitroHub",
       "official": true,
