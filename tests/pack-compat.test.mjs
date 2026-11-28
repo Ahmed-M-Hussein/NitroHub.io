@@ -175,3 +175,22 @@ test('the Sprint 3 record lists every pack added since v0.2.0 (sprint/2 tip) wit
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.held, []);
 });
+
+test('the Sprint 4 record lists every pack added since the Sprint 3 catalogue (bf3a49b), all pending', () => {
+  const rec = JSON.parse(readFileSync(join(root, 'docs', '06-release', 'pack-compat-sprint-4.json'), 'utf8'));
+  const added = ['gimp', 'keynote', 'logicpro', 'pixelmatorpro', 'safari', 'xcode'];
+  assert.equal(rec.base, 'bf3a49b');
+  assert.deepEqual(rec.results.map((r) => r.pack).sort(), added);
+  for (const r of rec.results) for (const t of Object.keys(TARGETS)) assert.equal(r[t], 'pending', `${r.pack} ${t}`);
+  const changes = added.map((id) => ({ id, change: 'added', version: '1.0.0', needsImport: true }));
+  assert.deepEqual(checkCompatRecord(rec, changes).errors, []);
+  // Against git: the six additions need an import, the US-31 backfill is metadata only, and the
+  // release is held only because results are pending (no pack is missing from the record).
+  const r = run(['--base', 'bf3a49b', '--record', 'docs/06-release/pack-compat-sprint-4.json'], root);
+  assert.equal(r.code, 1);
+  assert.match(r.out.join('\n'), /Packs to import since bf3a49b: gimp \(added\), keynote \(added\), logicpro \(added\), pixelmatorpro \(added\), safari \(added\), xcode \(added\)\./);
+  assert.match(r.out.join('\n'), /50 packs changed metadata only/);
+  const problems = r.err.join('\n').split('\n').filter((l) => l.startsWith('- '));
+  assert.equal(problems.length, 24);
+  assert.ok(problems.every((l) => /not checked yet$/.test(l)), problems.join('\n'));
+});

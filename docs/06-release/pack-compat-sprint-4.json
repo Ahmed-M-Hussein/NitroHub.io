@@ -1,0 +1,16 @@
+{
+  "about": "US-32 compatibility record for the Sprint 4 catalogue release (packs added since the Sprint 3 catalogue, the sprint/3 tip bf3a49b). Results: pass, fail or pending. Every result is pending until the maintainer imports the packs in the released apps (docs/pack-release-checklist.md), so this release is held until then. The US-31 backfill changed only meta files of the 50 existing packs (no pack file changed), so they need no import. If the Sprint 3 catalogue release has not shipped when this one does, check against 95660b7 and use both records.",
+  "release": "catalogue-sprint-4",
+  "base": "bf3a49b",
+  "date": "",
+  "checkedBy": "",
+  "apps": { "mac": "", "windows": "", "ios": "", "android": "" },
+  "results": [
+    { "pack": "gimp", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "keynote", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "logicpro", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "pixelmatorpro", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "safari", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "xcode", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" }
+  ]
+}
