@@ -15,8 +15,28 @@
   const SHA = /^[0-9a-f]{64}$/;
   const ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
 
-  const label = (key) => ({ primary: "Ctrl/⌘", alt: "Alt/⌥", shift: "Shift" }[key] ?? key);
-  const keyText = (k) => [...k.mods.map(label), k.key.length === 1 ? k.key.toUpperCase() : k.key].join("+");
+  // Shortcut display (DEF-3): friendly key names, and the modifiers of the platforms the pack
+  // supports. A Mac-only pack shows ⌘ ⌥ ⇧ (and its macKeys when present); a Windows-only pack
+  // shows Ctrl Alt Shift; a pack for both shows Ctrl/⌘ Alt/⌥ Shift.
+  const MODS = {
+    mac: { primary: "⌘", alt: "⌥", shift: "⇧" },
+    windows: { primary: "Ctrl", alt: "Alt", shift: "Shift" },
+    both: { primary: "Ctrl/⌘", alt: "Alt/⌥", shift: "Shift" },
+  };
+  const KEY_NAMES = {
+    enter: "Enter", escape: "Esc", tab: "Tab", space: "Space", backspace: "Backspace", delete: "Delete",
+    up: "↑", down: "↓", left: "←", right: "→", home: "Home", end: "End", pageup: "Page Up", pagedown: "Page Down",
+    minus: "-", equal: "=", comma: ",", period: ".", slash: "/", backslash: "\\", semicolon: ";", quote: "'",
+    bracketleft: "[", bracketright: "]", grave: "`",
+  };
+  const keyName = (key) => KEY_NAMES[key] ?? (/^f\d+$/.test(key) ? key.toUpperCase() : key.length === 1 ? key.toUpperCase() : key);
+  const modsFor = (platforms) => platforms.length === 1 ? MODS[platforms[0]] ?? MODS.both : MODS.both;
+  const keyText = (item, platforms) => {
+    const macOnly = platforms.length === 1 && platforms[0] === "mac";
+    const k = macOnly && item.macKeys ? item.macKeys : item.keys;
+    const mods = modsFor(platforms);
+    return [...k.mods.map((m) => mods[m] ?? m), keyName(k.key)].join("+");
+  };
   const platformText = (p) => p.length === 2 ? "Mac and Windows" : p[0] === "mac" ? "Mac only" : "Windows only";
   const tint = (hex, i) => `color-mix(in srgb, ${hex} ${100 - (i % 4) * 9}%, #000)`;
 
@@ -82,14 +102,14 @@
     }
     card.append(buttons,output);host.append(card);
   }
-  function tiles(items, color, host) {
+  function tiles(items, color, host, platforms) {
     for(const [i,item]of items.entries()){
       const tile=el('div','mp-tile'+(item.type==='group'?' group':''));tile.style.background=tint(color,i);
       const icon=el('span','mp-control-icon',window.NitroHubPack.icons[item.icon]??'');icon.setAttribute('aria-hidden','true');tile.append(icon,el('span','',item.label));
       if(item.type==='group'){
-        const details=el('details'),summary=el('summary','',item.items.length+' controls');details.append(summary);const nested=el('div','mp-tiles');tiles(item.items,color,nested);details.append(nested);tile.append(details);
+        const details=el('details'),summary=el('summary','',item.items.length+' controls');details.append(summary);const nested=el('div','mp-tiles');tiles(item.items,color,nested,platforms);details.append(nested);tile.append(details);
       }else if(item.type==='control'||item.type==='slider')studioPreview(item,tile);
-      else tile.append(el('b','',item.type==='shortcut'?keyText(item.keys):item.type==='app'?'Launch application':item.type));
+      else tile.append(el('b','',item.type==='shortcut'?keyText(item,platforms):item.type==='app'?'Launch application':item.type));
       host.append(tile);
     }
   }
@@ -117,7 +137,7 @@
       const data = await res.json();
       window.NitroHubPack.validate(data);
       host.replaceChildren();
-      tiles(data.items, pack.color, host);
+      tiles(data.items, pack.color, host, pack.platforms);
     } catch (_) {
       host.replaceChildren(el("span", "mp-sub", "Preview unavailable."));
     }
