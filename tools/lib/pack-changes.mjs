@@ -8,7 +8,7 @@
 // Inputs are plain data so the rules can be unit-tested without git:
 //   base, head  Map<id, { pack: string|null, meta: object|null }> (pack text normalised to LF)
 
-import { ID, SEMVER, isDate, isFutureDate, compareSemver, plainTextError } from './pack-meta.mjs';
+import { ID, SEMVER, isDate, isFutureDate, compareSemver, plainTextError, quote as q, plain, keyPath } from './pack-meta.mjs';
 
 const json = (v) => JSON.stringify(v ?? null);
 
@@ -21,7 +21,7 @@ export function testedChanged(baseMeta, headMeta) {
 export function checkMaintainerOnly({ base, head, author, maintainers }) {
   const errors = [];
   const isMaintainer = Boolean(author) && maintainers.has(author);
-  const who = author ? `"${author}" is not in tools/maintainers.json` : 'the pull request author is unknown (pass --author)';
+  const who = author ? `${q(author)} is not in tools/maintainers.json` : 'the pull request author is unknown (pass --author)';
   for (const id of new Set([...base.keys(), ...head.keys()])) {
     const b = base.get(id)?.meta;
     const h = head.get(id)?.meta;
@@ -38,7 +38,7 @@ export function checkBaselineShrinks(baseBaseline, headBaseline) {
   const keys = (b) => new Set(Object.entries(b?.failures ?? {}).flatMap(([rule, ids]) => ids.map((id) => `${rule} ${id}`)));
   const before = keys(baseBaseline);
   return [...keys(headBaseline)].filter((k) => !before.has(k))
-    .map((k) => `tools/quality-baseline.json: new entry "${k}"; fix the pack instead (the baseline may only shrink)`);
+    .map((k) => `tools/quality-baseline.json: new entry ${q(k)}; fix the pack instead (the baseline may only shrink)`);
 }
 
 /**
@@ -57,14 +57,14 @@ export function validateChangelog(cl, now = new Date()) {
   cl.entries.forEach((e, i) => {
     const at = `packs/changelog.json entries[${i}]`;
     if (!e || typeof e !== 'object' || Array.isArray(e)) { errors.push(`${at} must be an object`); return; }
-    for (const k of Object.keys(e)) if (!['pack', 'version', 'date', 'type', 'note'].includes(k)) errors.push(`${at}.${k} is not a known field`);
+    for (const k of Object.keys(e)) if (!['pack', 'version', 'date', 'type', 'note'].includes(k)) errors.push(`${keyPath(at, k)} is not a known field`);
     if (typeof e.pack !== 'string' || !ID.test(e.pack)) errors.push(`${at}.pack must be a pack id`);
     if (typeof e.version !== 'string' || !SEMVER.test(e.version)) errors.push(`${at}.version must be a semantic version x.y.z`);
     if (!isDate(e.date)) errors.push(`${at}.date must be a date YYYY-MM-DD`);
     if (!CHANGE_TYPES.includes(e.type)) errors.push(`${at}.type must be added, changed or removed`);
     const textError = plainTextError(e.note, 300);
     if (textError) errors.push(`${at}.note ${textError}`);
-    const key = `${e.pack} ${e.version} ${e.type}`;
+    const key = `${plain(e.pack)} ${plain(e.version)} ${plain(e.type)}`;
     if (seen.has(key)) errors.push(`${at} repeats ${key}`);
     seen.add(key);
   });
@@ -86,7 +86,7 @@ export function validateExclusions(list, now = new Date()) {
   list.forEach((x, i) => {
     const at = `packs/changelog.json excluded[${i}]`;
     if (!x || typeof x !== 'object' || Array.isArray(x)) { errors.push(`${at} must be an object`); return; }
-    for (const k of Object.keys(x)) if (!EXCLUSION_FIELDS.includes(k)) errors.push(`${at}.${k} is not a known field`);
+    for (const k of Object.keys(x)) if (!EXCLUSION_FIELDS.includes(k)) errors.push(`${keyPath(at, k)} is not a known field`);
     const appError = plainTextError(x.app, 60);
     if (appError) errors.push(`${at}.app ${appError}`);
     if (typeof x.pack !== 'string' || !ID.test(x.pack)) errors.push(`${at}.pack must be the pack id the app would use`);
@@ -103,12 +103,30 @@ export function validateExclusions(list, now = new Date()) {
 
 const entriesOf = (cl) => (Array.isArray(cl?.entries) ? cl.entries : []);
 
-/** US-30: published history cannot be rewritten. */
-export function checkChangelogAppendOnly(baseChangelog, headChangelog) {
+const excludedOf = (cl) => (Array.isArray(cl?.excluded) ? cl.excluded : []);
+
+/**
+ * US-30: published history cannot be rewritten. SEC-11: the BR-21 "excluded" list is append-only
+ * too. An exclusion may only disappear in the pull request that publishes that pack (an app is
+ * either published or excluded, never both); it can never be edited. `published` holds the pack
+ * ids this change adds.
+ */
+export function checkChangelogAppendOnly(baseChangelog, headChangelog, published = new Set()) {
   const head = new Set(entriesOf(headChangelog).map(json));
-  return entriesOf(baseChangelog).filter((e) => !head.has(json(e)))
-    .map((e) => `packs/changelog.json: entry for ${e.pack} ${e.version} was changed or removed; the changelog is append-only`);
+  const errors = entriesOf(baseChangelog).filter((e) => !head.has(json(e)))
+    .map((e) => `packs/changelog.json: entry for ${plain(e?.pack)} ${plain(e?.version)} was changed or removed; the changelog is append-only`);
+  const headExcluded = new Set(excludedOf(headChangelog).map(json));
+  const headExcludedIds = new Set(excludedOf(headChangelog).map((x) => x?.pack));
+  for (const x of excludedOf(baseChangelog)) {
+    if (headExcluded.has(json(x))) continue;
+    if (!headExcludedIds.has(x?.pack) && published.has(x?.pack)) continue;
+    errors.push(`packs/changelog.json: excluded entry for ${q(x?.pack)} was changed or removed; the excluded list is append-only (an entry may only be removed by the pull request that publishes that pack)`);
+  }
+  return errors;
 }
+
+/** Pack ids that are in head but not in base (published by this change). */
+export const addedPacks = (base, head) => new Set([...head.keys()].filter((id) => head.get(id)?.pack && !base.get(id)?.pack));
 
 const displayChanged = (b, h) => DISPLAY_FIELDS.some((f) => json(b?.[f]) !== json(h?.[f]));
 
@@ -118,7 +136,7 @@ export function checkVersioning({ base, head, baseChangelog, headChangelog }) {
   const before = new Set(entriesOf(baseChangelog).map(json));
   const fresh = entriesOf(headChangelog).filter((e) => !before.has(json(e)));
   const note = (id, type, version) => fresh.some((e) => e.pack === id && e.type === type && (version === undefined || e.version === version));
-  const needNote = (id, type, version) => `${id}: add a changelog entry of type "${type}" to packs/changelog.json (pack "${id}"${version ? `, version "${version}"` : ''}, date, note)`;
+  const needNote = (id, type, version) => `${id}: add a changelog entry of type "${type}" to packs/changelog.json (pack "${id}"${version ? `, version ${q(version)}` : ''}, date, note)`;
 
   for (const id of [...new Set([...base.keys(), ...head.keys()])].sort()) {
     const b = base.get(id);
@@ -152,10 +170,10 @@ export function checkVersioning({ base, head, baseChangelog, headChangelog }) {
       continue;
     }
     const cmp = compareSemver(hv, bv);
-    if (cmp < 0) { errors.push(`${id}: version must not decrease (${bv} to ${hv})`); continue; }
-    if (changed && cmp === 0) errors.push(`${id}: version must increase (still ${hv})`);
+    if (cmp < 0) { errors.push(`${id}: version must not decrease (${plain(bv)} to ${plain(hv)})`); continue; }
+    if (changed && cmp === 0) errors.push(`${id}: version must increase (still ${plain(hv)})`);
     if (cmp > 0 || changed) {
-      if (!h.meta?.updated || (b.meta?.updated && h.meta.updated <= b.meta.updated)) errors.push(`${id}: updated date must be newer than ${b.meta?.updated ?? 'before'}`);
+      if (!h.meta?.updated || (b.meta?.updated && h.meta.updated <= b.meta.updated)) errors.push(`${id}: updated date must be newer than ${b.meta?.updated === undefined ? 'before' : plain(b.meta.updated)}`);
       if (cmp > 0 && !note(id, 'changed', hv)) errors.push(needNote(id, 'changed', hv));
     }
   }
@@ -168,7 +186,7 @@ export function checkPackChanges(input) {
     ...checkMaintainerOnly(input),
     ...checkBaselineShrinks(input.baseBaseline, input.headBaseline),
     ...(input.headChangelog ? validateChangelog(input.headChangelog) : []),
-    ...checkChangelogAppendOnly(input.baseChangelog, input.headChangelog),
+    ...checkChangelogAppendOnly(input.baseChangelog, input.headChangelog, addedPacks(input.base ?? new Map(), input.head ?? new Map())),
     ...checkVersioning(input),
   ];
 }

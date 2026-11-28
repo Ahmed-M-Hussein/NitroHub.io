@@ -21,7 +21,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
-import { ID, validateMeta, catalogFields } from './lib/pack-meta.mjs';
+import { ID, validateMeta, catalogFields, oneLine } from './lib/pack-meta.mjs';
 import { evaluateQuality, applyBaseline } from './lib/quality.mjs';
 import { validateChangelog } from './lib/pack-changes.mjs';
 import { pathKind, packsFolderProblems, optionalFileProblems } from './lib/regular-file.mjs';
@@ -137,11 +137,11 @@ export function run(args, base = root) {
   let result, gate;
   try {
     result = buildCatalog(base, { config });
-    if (result.errors.length) return { code: 1, out, err: [`Catalog invalid:\n- ${result.errors.join('\n- ')}`] };
+    if (result.errors.length) return { code: 1, out, err: [`Catalog invalid:\n- ${result.errors.map(oneLine).join('\n- ')}`] };
     gate = qualityGate(result.records, base, { release, config });
-  } catch (error) { return { code: 1, out, err: [`Catalog invalid: ${error.message}`] }; }
+  } catch (error) { return { code: 1, out, err: [`Catalog invalid: ${oneLine(error.message)}`] }; }
   const { packs } = result;
-  if (gate.errors.length) return { code: 1, out, err: [`Quality gate failed:\n- ${gate.errors.join('\n- ')}`] };
+  if (gate.errors.length) return { code: 1, out, err: [`Quality gate failed:\n- ${gate.errors.map(oneLine).join('\n- ')}`] };
   if (gate.tolerated.length) out.push(`Quality gate passed with ${gate.tolerated.length} known failure${gate.tolerated.length === 1 ? '' : 's'} in tools/quality-baseline.json (must be empty before Release 1).`);
   else out.push('Quality gate passed with an empty baseline.');
   if (validateOnly) { out.push(`Validated ${packs.length} packs.`); return { code: 0, out, err }; }

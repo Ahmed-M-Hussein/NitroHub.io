@@ -37,6 +37,22 @@ export function isDate(value) {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
 }
 
+// SEC-12: error messages print untrusted keys and values through these helpers, so a newline or
+// control character in a pull request's JSON is escaped and cannot start a new log line (for
+// example a GitHub Actions "::error::" workflow command).
+
+/** An untrusted value, JSON-quoted ("a\nb" stays on one line). */
+export const quote = (v) => JSON.stringify(v) ?? String(v);
+/** An id, version or path printed bare when it is a plain token, JSON-quoted otherwise. */
+export const plain = (v) => (typeof v === 'string' && /^[A-Za-z0-9._/-]{1,200}$/.test(v) ? v : quote(v));
+/** "<at>.<key>" for a plain key, "<at>[<JSON-quoted key>]" otherwise. */
+export const keyPath = (at, key) => (/^[A-Za-z_$][A-Za-z0-9_$-]{0,63}$/.test(key) ? `${at}.${key}` : `${at}[${JSON.stringify(key)}]`);
+/**
+ * Last line of defence for command-line output: escapes every control character (and the Unicode
+ * line and paragraph separators) in one message, so it always prints as a single log line.
+ */
+export const oneLine = (s) => String(s).replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+
 /** Days a date may lie ahead of the checking machine's UTC date (time zones, DEF-1). */
 export const FUTURE_TOLERANCE_DAYS = 1;
 
@@ -86,17 +102,17 @@ export function plainTextError(value, max) {
 export function sourceUrlError(value, allowlist) {
   if (typeof value !== 'string') return 'must be a URL string';
   let url;
-  try { url = new URL(value); } catch { return `"${value}" is not a valid URL`; }
-  if (url.protocol !== 'https:') return `"${value}" must use https`;
-  if (url.username || url.password) return `"${value}" must not contain credentials`;
-  if (url.port) return `"${value}" must not use a custom port`;
+  try { url = new URL(value); } catch { return `${quote(value)} is not a valid URL`; }
+  if (url.protocol !== 'https:') return `${quote(value)} must use https`;
+  if (url.username || url.password) return `${quote(value)} must not contain credentials`;
+  if (url.port) return `${quote(value)} must not use a custom port`;
   const host = url.hostname.toLowerCase();
   const ok = allowlist.some((entry) => {
     const slash = entry.indexOf('/');
     if (slash === -1) return host === entry.toLowerCase();
     return host === entry.slice(0, slash).toLowerCase() && url.pathname.startsWith(entry.slice(slash));
   });
-  return ok ? null : `"${value}" is not on the vendor source allowlist (packs/source-domains.json)`;
+  return ok ? null : `${quote(value)} is not on the vendor source allowlist (packs/source-domains.json)`;
 }
 
 /** The verification level the catalogue publishes. It is never raised without a tested record. */
@@ -116,11 +132,12 @@ export function verificationLevel(meta) {
  */
 export function validateMeta(id, m, ctx) {
   const errors = [];
-  const fail = (field, msg) => errors.push(`${id}: meta.${field} ${msg}`);
-  if (!isObject(m)) return [`${id}: meta file must be a JSON object`];
+  const who = plain(id);
+  const fail = (field, msg) => errors.push(`${who}: meta.${field} ${msg}`);
+  if (!isObject(m)) return [`${who}: meta file must be a JSON object`];
 
   const unknown = unknownKeys(m, [...BASE_FIELDS, ...OPTIONAL_FIELDS]);
-  for (const k of unknown) fail(k, 'is not a known meta field');
+  for (const k of unknown) errors.push(`${keyPath(`${who}: meta`, k)} is not a known meta field`);
 
   if (!CATEGORIES.includes(m.category)) fail('category', `must be one of: ${CATEGORIES.join(', ')}`);
   if (typeof m.name !== 'string' || !m.name || m.name.length > 60) fail('name', 'required (max 60)');
@@ -136,8 +153,8 @@ export function validateMeta(id, m, ctx) {
       if (m.tags.length > LIMITS.tags) fail('tags', `must have at most ${LIMITS.tags} tags`);
       if (new Set(m.tags).size !== m.tags.length) fail('tags', 'must not repeat a tag');
       for (const t of m.tags) {
-        if (typeof t !== 'string' || !TAG.test(t)) fail('tags', `"${t}" is not a tag slug (lowercase letters, digits and hyphens)`);
-        else if (!ctx.tags.has(t)) fail('tags', `"${t}" is not in packs/tags.json`);
+        if (typeof t !== 'string' || !TAG.test(t)) fail('tags', `${quote(t)} is not a tag slug (lowercase letters, digits and hyphens)`);
+        else if (!ctx.tags.has(t)) fail('tags', `${quote(t)} is not in packs/tags.json`);
       }
     }
   }
@@ -160,17 +177,17 @@ export function validateMeta(id, m, ctx) {
   if (m.macEquivalent !== undefined) {
     if (typeof m.macEquivalent !== 'string' || !ID.test(m.macEquivalent)) fail('macEquivalent', 'must be a pack id');
     else if (m.macEquivalent === id) fail('macEquivalent', 'must name a different pack');
-    else if (!ctx.macPacks.has(m.macEquivalent)) fail('macEquivalent', `"${m.macEquivalent}" is not a published pack with Mac support`);
+    else if (!ctx.macPacks.has(m.macEquivalent)) fail('macEquivalent', `${quote(m.macEquivalent)} is not a published pack with Mac support`);
   }
   if (m.minControlsJustification !== undefined) {
     const j = m.minControlsJustification;
     if (!isObject(j)) fail('minControlsJustification', 'must be an object with reason, approvedBy and date');
     else {
-      for (const k of unknownKeys(j, ['reason', 'approvedBy', 'date'])) fail(`minControlsJustification.${k}`, 'is not a known field');
+      for (const k of unknownKeys(j, ['reason', 'approvedBy', 'date'])) fail(keyPath('minControlsJustification', k), 'is not a known field');
       const e = plainTextError(j.reason, LIMITS.justification);
       if (e) fail('minControlsJustification.reason', e);
       if (typeof j.approvedBy !== 'string' || !LOGIN.test(j.approvedBy)) fail('minControlsJustification.approvedBy', 'must be a GitHub login');
-      else if (!ctx.maintainers.has(j.approvedBy)) fail('minControlsJustification.approvedBy', `"${j.approvedBy}" is not in tools/maintainers.json`);
+      else if (!ctx.maintainers.has(j.approvedBy)) fail('minControlsJustification.approvedBy', `${quote(j.approvedBy)} is not in tools/maintainers.json`);
       if (!isDate(j.date)) fail('minControlsJustification.date', 'must be a date YYYY-MM-DD');
     }
   }
@@ -181,7 +198,7 @@ export function validateMeta(id, m, ctx) {
 function validateVerification(m, platformsOk, fail) {
   const v = m.verification;
   if (!isObject(v)) { fail('verification', 'must be an object'); return; }
-  for (const k of unknownKeys(v, ['level', 'tested'])) fail(`verification.${k}`, 'is not a known field');
+  for (const k of unknownKeys(v, ['level', 'tested'])) fail(keyPath('verification', k), 'is not a known field');
   if (v.tested !== undefined) {
     if (!Array.isArray(v.tested)) fail('verification.tested', 'must be a list');
     else {
@@ -189,9 +206,9 @@ function validateVerification(m, platformsOk, fail) {
       v.tested.forEach((t, i) => {
         const f = `verification.tested[${i}]`;
         if (!isObject(t)) { fail(f, 'must be an object with platform, date and appVersion'); return; }
-        for (const k of unknownKeys(t, ['platform', 'date', 'appVersion'])) fail(`${f}.${k}`, 'is not a known field');
+        for (const k of unknownKeys(t, ['platform', 'date', 'appVersion'])) fail(keyPath(f, k), 'is not a known field');
         if (!PLATFORMS.includes(t.platform)) fail(`${f}.platform`, 'must be windows or mac');
-        else if (platformsOk && !m.platforms.includes(t.platform)) fail(`${f}.platform`, `"${t.platform}" is not one of the pack's platforms`);
+        else if (platformsOk && !m.platforms.includes(t.platform)) fail(`${f}.platform`, `${quote(t.platform)} is not one of the pack's platforms`);
         if (!isDate(t.date)) fail(`${f}.date`, 'must be a date YYYY-MM-DD');
         if (typeof t.appVersion !== 'string' || !APP_VERSION.test(t.appVersion)) fail(`${f}.appVersion`, 'must be an app version such as 1.8.0');
       });
@@ -201,7 +218,7 @@ function validateVerification(m, platformsOk, fail) {
     const derived = verificationLevel(m);
     if (v.level === LEVELS.untested) fail('verification.level', '"untested" is not used for marketplace packs (OI-7)');
     else if (!Object.values(LEVELS).includes(v.level)) fail('verification.level', `must be ${LEVELS.schemaValidated} or ${LEVELS.testedInApp}`);
-    else if (v.level !== derived) fail('verification.level', `"${v.level}" does not match the records; the level is derived (${derived}). Remove "level" or add a tested record`);
+    else if (v.level !== derived) fail('verification.level', `${quote(v.level)} does not match the records; the level is derived (${derived}). Remove "level" or add a tested record`);
   }
 }
 

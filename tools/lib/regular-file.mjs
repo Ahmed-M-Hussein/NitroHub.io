@@ -4,6 +4,7 @@
 // gate therefore checks every such path with lstat, which does not follow links.
 import { lstatSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { plain } from './pack-meta.mjs';
 
 /** 'file', 'directory', 'symlink', 'other' or 'missing'. Never follows a symbolic link. */
 export function pathKind(path) {
@@ -37,7 +38,7 @@ export function packsFolderProblems(base) {
   const out = [];
   for (const name of readdirSync(dir).sort()) {
     const k = pathKind(resolve(dir, name));
-    if (k !== 'file') out.push(notRegularMessage(`packs/${name}`, k));
+    if (k !== 'file') out.push(notRegularMessage(plain(`packs/${name}`), k));
   }
   return out;
 }

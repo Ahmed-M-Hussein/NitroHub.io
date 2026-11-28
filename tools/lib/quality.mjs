@@ -124,7 +124,7 @@ export function baselineKeys(baseline) {
 export function applyBaseline(failures, baseline, { release = false } = {}) {
   const errors = [];
   const keys = baselineKeys(baseline);
-  for (const rule of Object.keys(baseline?.failures ?? {})) if (!RULES[rule]) errors.push(`tools/quality-baseline.json: unknown rule "${rule}"`);
+  for (const rule of Object.keys(baseline?.failures ?? {})) if (!RULES[rule]) errors.push(`tools/quality-baseline.json: unknown rule ${JSON.stringify(rule)}`);
   const failing = new Set(failures.map((f) => `${f.rule}|${f.id}`));
   const tolerated = [];
   for (const f of failures) {

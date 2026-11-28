@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname, relative } from 'node:path';
 import { applyFacts, resolveFacts, releaseBlockers, findUnboundCounts, validateFacts, classifyCounts } from './lib/facts.mjs';
+import { oneLine } from './lib/pack-meta.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -82,9 +83,9 @@ export function syncFacts({ base = root, check = false } = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check');
   let result;
-  try { result = syncFacts({ check }); } catch (error) { console.error(`sync-facts: ${error.message}`); process.exit(1); }
-  for (const m of result.messages) (result.ok ? console.log : console.error)(m);
-  for (const b of result.blockers) console.warn(`Release blocker: ${b}`);
+  try { result = syncFacts({ check }); } catch (error) { console.error(`sync-facts: ${oneLine(error.message)}`); process.exit(1); }
+  for (const m of result.messages) (result.ok ? console.log : console.error)(oneLine(m));
+  for (const b of result.blockers) console.warn(`Release blocker: ${oneLine(b)}`);
   if (!result.ok) { console.error(check ? 'Site facts are out of date. Run: node tools/sync-facts.mjs' : 'Site facts have errors.'); process.exit(1); }
   console.log(check ? 'Site facts are up to date.' : 'Site facts synced.');
 }

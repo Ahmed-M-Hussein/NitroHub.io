@@ -10,9 +10,10 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
-import { packsAt, packsInTree } from './check-pack-changes.mjs';
+import { packsAt, packsInTree, refError } from './check-pack-changes.mjs';
 import { releaseChanges, checkCompatRecord, compatMarkdown } from './lib/pack-compat.mjs';
 import { pathKind, notRegularMessage } from './lib/regular-file.mjs';
+import { oneLine } from './lib/pack-meta.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const USAGE = 'Usage: node tools/check-pack-compat.mjs --base <git ref> --record <file> [--markdown]';
@@ -25,6 +26,8 @@ export function run(argv, cwd = process.cwd()) {
   const ref = value('--base');
   const file = value('--record');
   if (!ref || !file) return { code: 2, out, err: [USAGE] };
+  // SEC-13: a ref that starts with '-' would be read by git as an option.
+  if (refError(ref)) return { code: 2, out, err: [`${oneLine(refError(ref))}. ${USAGE}`] };
   const path = resolve(cwd, file);
   const kind = pathKind(path);
   if (kind === 'missing') return { code: 1, out, err: [`Release held: ${file} does not exist. Copy the template in docs/pack-release-checklist.md.`] };
@@ -34,19 +37,19 @@ export function run(argv, cwd = process.cwd()) {
   try {
     record = JSON.parse(readFileSync(path, 'utf8'));
     changes = releaseChanges(packsAt(cwd, ref), packsInTree(cwd));
-  } catch (error) { return { code: 1, out, err: [`Release held: ${error.message}`] }; }
+  } catch (error) { return { code: 1, out, err: [`Release held: ${oneLine(error.message)}`] }; }
   const result = checkCompatRecord(record, changes);
   const needed = changes.filter((c) => c.needsImport);
-  out.push(`Packs to import since ${ref}: ${needed.length ? needed.map((c) => `${c.id} (${c.change})`).join(', ') : 'none'}.`);
+  out.push(`Packs to import since ${oneLine(ref)}: ${needed.length ? needed.map((c) => `${c.id} (${c.change})`).join(', ') : 'none'}.`);
   const meta = changes.filter((c) => c.change === 'metadata').length;
   if (meta) out.push(`${meta} pack${meta === 1 ? '' : 's'} changed metadata only (no import needed; list one as a sample if you like).`);
   if (argv.includes('--markdown')) out.push('', compatMarkdown(record, changes));
   const problems = [...result.errors, ...result.held, ...result.pending];
   if (problems.length) {
     const why = result.held.length ? 'a pack failed to import; revert or fix it before release' : 'the compatibility record is not complete';
-    return { code: 1, out, err: [`Release held (${why}):\n- ${problems.join('\n- ')}`] };
+    return { code: 1, out, err: [`Release held (${why}):\n- ${problems.map(oneLine).join('\n- ')}`] };
   }
-  out.push(`Compatibility check passed for ${record.release}: ${result.passed.length} pack${result.passed.length === 1 ? '' : 's'} imported in all four apps.`);
+  out.push(`Compatibility check passed for ${oneLine(record.release)}: ${result.passed.length} pack${result.passed.length === 1 ? '' : 's'} imported in all four apps.`);
   return { code: 0, out, err };
 }
 

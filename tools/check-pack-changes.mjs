@@ -15,11 +15,23 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { checkPackChanges } from './lib/pack-changes.mjs';
+import { oneLine } from './lib/pack-meta.mjs';
 import { pathKind, notRegularMessage, packsFolderProblems, optionalFileProblems } from './lib/regular-file.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const lf = (s) => (s === null ? null : s.replace(/\r\n/g, '\n'));
 const PACK = /^packs\/([a-z0-9][a-z0-9-]{0,47})\.(nitrohub-pack|meta)\.json$/;
+
+/**
+ * SEC-13: a git ref given on the command line must not look like an option. Refs never start with
+ * '-', so refuse one instead of letting git parse it; --end-of-options is passed as well.
+ */
+export function refError(ref) {
+  if (typeof ref !== 'string' || !ref) return 'the git ref is missing';
+  if (ref.startsWith('-')) return `the git ref ${JSON.stringify(ref)} must not start with "-"`;
+  return null;
+}
+const checkRef = (ref) => { const e = refError(ref); if (e) throw new Error(e); };
 
 function git(base, args) {
   const r = spawnSync('git', args, { cwd: base, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -29,7 +41,8 @@ function git(base, args) {
 
 /** File text at a git ref, or null when the file does not exist there. */
 export function showAt(base, ref, path) {
-  const r = git(base, ['show', `${ref}:${path}`]);
+  checkRef(ref);
+  const r = git(base, ['show', '--end-of-options', `${ref}:${path}`]);
   return r.status === 0 ? lf(r.stdout) : null;
 }
 
@@ -53,7 +66,8 @@ function collect(paths, read, where) {
 
 /** Packs at a git ref. */
 export function packsAt(base, ref) {
-  const r = git(base, ['ls-tree', '-r', '--name-only', ref, '--', 'packs']);
+  checkRef(ref);
+  const r = git(base, ['ls-tree', '-r', '--name-only', '--end-of-options', ref, '--', 'packs']);
   if (r.status !== 0) throw new Error(`cannot read ${ref}: ${r.stderr.trim()}`);
   return collect(r.stdout.split('\n').filter(Boolean), (p) => showAt(base, ref, p), ref);
 }
@@ -113,10 +127,11 @@ export function parseArgs(argv, env = process.env) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { ref, author } = parseArgs(process.argv.slice(2));
   if (!ref) { console.error('Usage: node tools/check-pack-changes.mjs --base <git ref> [--author <login>]'); process.exit(2); }
+  if (refError(ref)) { console.error(`check-pack-changes: ${oneLine(refError(ref))}`); process.exit(2); }
   let result;
-  try { result = runCheck({ base: process.cwd(), ref, author }); } catch (error) { console.error(`check-pack-changes: ${error.message}`); process.exit(1); }
+  try { result = runCheck({ base: process.cwd(), ref, author }); } catch (error) { console.error(`check-pack-changes: ${oneLine(error.message)}`); process.exit(1); }
   if (process.env.GITHUB_ACTIONS === 'true' && process.argv.includes('--author')) result.warnings.unshift('--author is ignored in GitHub Actions; the author comes from PR_AUTHOR');
-  for (const w of result.warnings) console.warn(`Warning: ${w}`);
-  if (result.errors.length) { console.error(`Pack changes need attention:\n- ${result.errors.join('\n- ')}`); process.exit(1); }
-  console.log(`Pack changes against ${ref} are complete.`);
+  for (const w of result.warnings) console.warn(`Warning: ${oneLine(w)}`);
+  if (result.errors.length) { console.error(`Pack changes need attention:\n- ${result.errors.map(oneLine).join('\n- ')}`); process.exit(1); }
+  console.log(`Pack changes against ${oneLine(ref)} are complete.`);
 }

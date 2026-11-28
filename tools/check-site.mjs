@@ -16,6 +16,7 @@ import { resolve, dirname, relative } from 'node:path';
 import { findOldNameRefs, visibleOldName } from './lib/old-name.mjs';
 import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms, developerTermsInScript } from './lib/site-check.mjs';
 import { baselineKeys } from './lib/quality.mjs';
+import { oneLine } from './lib/pack-meta.mjs';
 import { syncFacts } from './sync-facts.mjs';
 import { syncLayout } from './sync-layout.mjs';
 
@@ -116,8 +117,8 @@ export function checkSite({ base = root, release = false } = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const release = process.argv.includes('--release');
   const { failures, warnings } = checkSite({ release });
-  for (const w of warnings) console.warn(`Warning: ${w}`);
-  for (const f of failures) console.error(f);
+  for (const w of warnings) console.warn(`Warning: ${oneLine(w)}`);
+  for (const f of failures) console.error(oneLine(f));
   if (failures.length) {
     console.error(`Site consistency check failed: ${failures.length} problem${failures.length === 1 ? '' : 's'}${release ? ' (release mode)' : ''}.`);
     process.exit(1);

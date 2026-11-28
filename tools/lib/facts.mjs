@@ -82,17 +82,17 @@ export const URL_FACT_PREFIXES = ['github.com/Ahmed-M-Hussein/', 'apps.apple.com
 export function urlFactError(value, prefixes = URL_FACT_PREFIXES) {
   if (typeof value !== 'string') return 'must be a URL string';
   let url;
-  try { url = new URL(value); } catch { return `"${value}" is not a valid URL`; }
-  if (url.protocol !== 'https:') return `"${value}" must use https`;
-  if (url.username || url.password) return `"${value}" must not contain credentials`;
-  if (url.port || /^https:\/\/[^/?#]*:\d*(?:[/?#]|$)/i.test(value)) return `"${value}" must not use an explicit port`;
+  try { url = new URL(value); } catch { return `${JSON.stringify(value)} is not a valid URL`; }
+  if (url.protocol !== 'https:') return `${JSON.stringify(value)} must use https`;
+  if (url.username || url.password) return `${JSON.stringify(value)} must not contain credentials`;
+  if (url.port || /^https:\/\/[^/?#]*:\d*(?:[/?#]|$)/i.test(value)) return `${JSON.stringify(value)} must not use an explicit port`;
   const host = url.hostname.toLowerCase();
   const path = url.pathname.toLowerCase();
   const ok = prefixes.some((p) => {
     const slash = p.indexOf('/');
     return host === p.slice(0, slash).toLowerCase() && path.startsWith(p.slice(slash).toLowerCase());
   });
-  return ok ? null : `"${value}" is not under an allowed host and path (allowed: ${prefixes.join(', ')})`;
+  return ok ? null : `${JSON.stringify(value)} is not under an allowed host and path (allowed: ${prefixes.join(', ')})`;
 }
 
 /**
@@ -148,7 +148,7 @@ export function applyFacts(text, facts) {
     const textFact = attr(attrs, 'data-fact');
     if (textFact) {
       textAt.lastIndex = index;
-      if (!textAt.test(text)) errors.push({ fact: textFact, line: lineAt(text, index), message: `data-fact "${textFact}" element must contain plain text only (no nested tags)` });
+      if (!textAt.test(text)) errors.push({ fact: textFact, line: lineAt(text, index), message: `data-fact ${JSON.stringify(textFact)} element must contain plain text only (no nested tags)` });
     }
     const names = [textFact, attr(attrs, 'data-fact-href'), ...(attr(attrs, 'data-fact-require') ?? '').split(/\s+/)].filter(Boolean);
     if (!names.length) return whole;
@@ -160,7 +160,7 @@ export function applyFacts(text, facts) {
       let value = facts[hrefFact];
       if (!isEmpty(value)) {
         const e = urlFactError(value);
-        if (e) { errors.push({ fact: hrefFact, line: lineAt(text, index), message: `data-fact-href "${hrefFact}" ${e}` }); value = ''; anyEmpty = true; }
+        if (e) { errors.push({ fact: hrefFact, line: lineAt(text, index), message: `data-fact-href ${JSON.stringify(hrefFact)} ${e}` }); value = ''; anyEmpty = true; }
       }
       const oldHref = attr(next, 'href');
       next = next.replace(new RegExp(`\\shref\\s*=\\s*${QUOTED}`, 'i'), '');

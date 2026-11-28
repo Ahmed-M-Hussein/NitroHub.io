@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import schema from '../pack-schema.js';
 import { pathKind, notRegularMessage, packsFolderProblems } from './lib/regular-file.mjs';
+import { quote, plain, oneLine } from './lib/pack-meta.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RECORD = 'docs/control-icon-coverage.json';
@@ -48,10 +49,10 @@ export function run(args, base = root) {
   const target = resolve(base, RECORD);
   const kind = pathKind(target);
   if (kind !== 'file' && kind !== 'missing') problems.push(notRegularMessage(RECORD, kind));
-  if (problems.length) return { code: 1, out: [], err: [`Icon coverage refused:\n- ${problems.join('\n- ')}`] };
+  if (problems.length) return { code: 1, out: [], err: [`Icon coverage refused:\n- ${problems.map(oneLine).join('\n- ')}`] };
   const entries = coverage(base);
   const missing = entries.filter((e) => e.result !== 'registered');
-  if (missing.length) return { code: 1, out: [], err: [`Unregistered control icons:\n- ${missing.map((e) => `${e.pack} ${e.path} "${e.label}" (${e.icon ?? 'no icon'})`).join('\n- ')}`] };
+  if (missing.length) return { code: 1, out: [], err: [`Unregistered control icons:\n- ${missing.map((e) => `${oneLine(e.pack)} ${oneLine(e.path)} ${quote(e.label)} (${e.icon === undefined ? 'no icon' : plain(e.icon)})`).join('\n- ')}`] };
   const next = coverageText(entries);
   const packs = new Set(entries.map((e) => e.pack)).size;
   if (args.includes('--check')) {
