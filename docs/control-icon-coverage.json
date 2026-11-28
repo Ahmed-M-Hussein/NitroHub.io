@@ -4347,6 +4347,195 @@
     "result": "registered"
   },
   {
+    "pack": "logicpro",
+    "path": "items[0]",
+    "label": "Logic Pro",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[1]",
+    "label": "Play / Stop",
+    "icon": "play-pause",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[2]",
+    "label": "Record",
+    "icon": "record",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[3]",
+    "label": "Go to beginning",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[4]",
+    "label": "Cycle",
+    "icon": "repeat",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[5]",
+    "label": "Metronome",
+    "icon": "note",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[6]",
+    "label": "Capture as recording",
+    "icon": "record",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[7]",
+    "label": "Split at playhead",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[8]",
+    "label": "Join regions",
+    "icon": "merge",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[9]",
+    "label": "Quantize",
+    "icon": "align",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[10]",
+    "label": "New tracks",
+    "icon": "new-file",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[11]",
+    "label": "Bounce project",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[12]",
+    "label": "Windows",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[12].items[0]",
+    "label": "Mixer",
+    "icon": "volume",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[12].items[1]",
+    "label": "Library",
+    "icon": "list",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[12].items[2]",
+    "label": "Inspector",
+    "icon": "settings",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[12].items[3]",
+    "label": "Editors",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[12].items[4]",
+    "label": "Piano Roll",
+    "icon": "note",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[12].items[5]",
+    "label": "Automation",
+    "icon": "chart",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[13]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[14]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[15]",
+    "label": "Move playhead by bar",
+    "icon": "scrub",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[15].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[15].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[16]",
+    "label": "Horizontal zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[16].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "logicpro",
+    "path": "items[16].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
     "pack": "notepadpp",
     "path": "items[0]",
     "label": "Notepad++",
@@ -7963,6 +8152,167 @@
     "path": "items[12]",
     "label": "Scroll focused view",
     "icon": "scroll",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[0]",
+    "label": "Xcode",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[1]",
+    "label": "Build",
+    "icon": "build",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[2]",
+    "label": "Run",
+    "icon": "run",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[3]",
+    "label": "Test",
+    "icon": "test",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[4]",
+    "label": "Stop",
+    "icon": "stop",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[5]",
+    "label": "Clean build folder",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[6]",
+    "label": "Open quickly",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[7]",
+    "label": "Find in project",
+    "icon": "search",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[8]",
+    "label": "Comment selection",
+    "icon": "comment",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[9]",
+    "label": "Toggle breakpoint at line",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[10]",
+    "label": "Debugger",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[10].items[0]",
+    "label": "Step over",
+    "icon": "step",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[10].items[1]",
+    "label": "Step into",
+    "icon": "step",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[10].items[2]",
+    "label": "Step out",
+    "icon": "step",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[10].items[3]",
+    "label": "Activate breakpoints",
+    "icon": "debug",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[11]",
+    "label": "Areas",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[11].items[0]",
+    "label": "Navigator",
+    "icon": "list",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[11].items[1]",
+    "label": "Inspectors",
+    "icon": "settings",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[11].items[2]",
+    "label": "Debug area",
+    "icon": "terminal",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[12]",
+    "label": "Fold / unfold code",
+    "icon": "code",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[12].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[12].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "xcode",
+    "path": "items[13]",
+    "label": "Save",
+    "icon": "save",
     "result": "registered"
   },
   {

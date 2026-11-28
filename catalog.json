@@ -1048,6 +1048,42 @@
       }
     },
     {
+      "id": "logicpro",
+      "name": "Logic Pro",
+      "category": "Audio and music",
+      "description": "Record and arrange in Logic Pro on Mac: play, record, cycle, metronome, capture, split, join, quantize, new tracks, bounce, the main windows, bar steps and zoom. Needs Logic Pro focused.",
+      "color": "#2B2B2E",
+      "icon": "palette",
+      "platforms": [
+        "mac"
+      ],
+      "match": [
+        "Logic Pro",
+        "Logic Pro X"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 23,
+      "formatVersion": 2,
+      "file": "packs/logicpro.nitrohub-pack.json",
+      "sha256": "6ef747f142fdc68f6212c2c9634f95f21b8bfd17317528dbb13ec4cc54188214",
+      "tags": [
+        "music-production",
+        "recording"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "sources": [
+        "https://support.apple.com/guide/logicpro/global-commands-lgcp02bf31b6/mac",
+        "https://support.apple.com/guide/logicpro/various-windows-lgcp665bbccc/mac"
+      ],
+      "assumptions": "Logic Pro 10.7 or later on macOS with the default key command set (US keyboard); Logic Pro must be the focused app with a project open. Single-key commands do not work while Musical Typing is open. Actions whose default key commands need the Control key are left out because packs cannot send Control on Mac.",
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
       "id": "notepadpp",
       "name": "Notepad++",
       "category": "Development",
@@ -2078,6 +2114,40 @@
         "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
       ],
       "assumptions": "Windows Word desktop keymap. Mac font-size and review shortcuts differ. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
+      "id": "xcode",
+      "name": "Xcode",
+      "category": "Development",
+      "description": "Build, run, test and debug in Xcode on Mac: stop, clean, open quickly, find in project, comments, breakpoints, stepping, navigator, inspectors, debug area and code folding. Needs Xcode focused.",
+      "color": "#147EFB",
+      "icon": "code",
+      "platforms": [
+        "mac"
+      ],
+      "match": [
+        "Xcode"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 21,
+      "formatVersion": 2,
+      "file": "packs/xcode.nitrohub-pack.json",
+      "sha256": "3bbe11ad6d10bca9e165ad061472f508255dadad5870d024bf997f53e6925ec9",
+      "tags": [
+        "coding",
+        "keyboard-heavy"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "sources": [
+        "https://developer.apple.com/library/archive/documentation/IDEs/Conceptual/xcode_help-command_shortcuts/MenuCommands/MenuCommands014.html"
+      ],
+      "assumptions": "Xcode 15 or later on macOS with the Default key bindings set; Xcode must be the focused app with a project open. The source is Apple's archived Xcode shortcut reference, which predates current Xcode, so only long-stable bindings are used. Step over, into and out use F6 to F8, which may need the Fn key. Control-key shortcuts, such as jump to definition, are left out because packs cannot send Control on Mac.",
       "verification": {
         "level": "schema-validated"
       }

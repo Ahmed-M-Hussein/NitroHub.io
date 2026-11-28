@@ -490,6 +490,22 @@
     "unsupported": "No absolute slider values for develop settings."
   },
   {
+    "id": "logicpro",
+    "platforms": [
+      "mac"
+    ],
+    "source": "https://support.apple.com/guide/logicpro/global-commands-lgcp02bf31b6/mac",
+    "notes": "Logic Pro default key command set on macOS; a project must be open and focused. Key commands that need the Control key are left out because the format cannot send Control.",
+    "changes": [
+      "New pack (US-70, Sprint 4)"
+    ],
+    "before": 0,
+    "after": 23,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No Control-key key commands; no absolute playhead position or fader values."
+  },
+  {
     "id": "notepadpp",
     "platforms": [
       "windows"
@@ -980,6 +996,22 @@
     "iconCoverage": "100% explicit registered icons",
     "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "xcode",
+    "platforms": [
+      "mac"
+    ],
+    "source": "https://developer.apple.com/library/archive/documentation/IDEs/Conceptual/xcode_help-command_shortcuts/MenuCommands/MenuCommands014.html",
+    "notes": "Xcode Default key bindings on macOS; a project must be open and focused. The source is the archived Xcode shortcut reference, so only long-stable bindings are used. Control-key shortcuts (jump to definition, re-indent) are left out.",
+    "changes": [
+      "New pack (US-70, Sprint 4)"
+    ],
+    "before": 0,
+    "after": 19,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No Control-key shortcuts; no scheme or destination selection."
   },
   {
     "id": "zoom",

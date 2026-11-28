@@ -63,6 +63,20 @@
       "date": "2026-11-29",
       "type": "added",
       "note": "Added Keynote for Mac: play slideshow, slides, text and paste styles, grouping, comments and slideshow navigation."
+    },
+    {
+      "pack": "xcode",
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "type": "added",
+      "note": "Added Xcode for Mac: build, run, test, stop, clean, open quickly, find in project, comments, breakpoints, stepping, editor areas and code folding."
+    },
+    {
+      "pack": "logicpro",
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "type": "added",
+      "note": "Added Logic Pro for Mac: transport, record, cycle, metronome, capture, split, join, quantize, new tracks, bounce, windows, bar steps and zoom."
     }
   ],
   "excluded": [

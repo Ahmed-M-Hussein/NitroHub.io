@@ -1,0 +1,26 @@
+{
+  "name": "Xcode",
+  "category": "Development",
+  "description": "Build, run, test and debug in Xcode on Mac: stop, clean, open quickly, find in project, comments, breakpoints, stepping, navigator, inspectors, debug area and code folding. Needs Xcode focused.",
+  "color": "#147EFB",
+  "icon": "code",
+  "platforms": [
+    "mac"
+  ],
+  "match": [
+    "Xcode"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "coding",
+    "keyboard-heavy"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "sources": [
+    "https://developer.apple.com/library/archive/documentation/IDEs/Conceptual/xcode_help-command_shortcuts/MenuCommands/MenuCommands014.html"
+  ],
+  "assumptions": "Xcode 15 or later on macOS with the Default key bindings set; Xcode must be the focused app with a project open. The source is Apple's archived Xcode shortcut reference, which predates current Xcode, so only long-stable bindings are used. Step over, into and out use F6 to F8, which may need the Fn key. Control-key shortcuts, such as jump to definition, are left out because packs cannot send Control on Mac."
+}

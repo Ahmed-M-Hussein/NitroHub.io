@@ -1,0 +1,267 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Logic Pro",
+  "items": [
+    {
+      "type": "app",
+      "label": "Logic Pro",
+      "appName": "Logic Pro",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Play / Stop",
+      "keys": {
+        "mods": [],
+        "key": "space"
+      },
+      "icon": "play-pause"
+    },
+    {
+      "type": "shortcut",
+      "label": "Record",
+      "keys": {
+        "mods": [],
+        "key": "r"
+      },
+      "icon": "record"
+    },
+    {
+      "type": "shortcut",
+      "label": "Go to beginning",
+      "keys": {
+        "mods": [],
+        "key": "enter"
+      },
+      "icon": "previous"
+    },
+    {
+      "type": "shortcut",
+      "label": "Cycle",
+      "keys": {
+        "mods": [],
+        "key": "c"
+      },
+      "icon": "repeat"
+    },
+    {
+      "type": "shortcut",
+      "label": "Metronome",
+      "keys": {
+        "mods": [],
+        "key": "k"
+      },
+      "icon": "note"
+    },
+    {
+      "type": "shortcut",
+      "label": "Capture as recording",
+      "keys": {
+        "mods": [
+          "shift"
+        ],
+        "key": "r"
+      },
+      "icon": "record"
+    },
+    {
+      "type": "shortcut",
+      "label": "Split at playhead",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "t"
+      },
+      "icon": "split"
+    },
+    {
+      "type": "shortcut",
+      "label": "Join regions",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "j"
+      },
+      "icon": "merge"
+    },
+    {
+      "type": "shortcut",
+      "label": "Quantize",
+      "keys": {
+        "mods": [],
+        "key": "q"
+      },
+      "icon": "align"
+    },
+    {
+      "type": "shortcut",
+      "label": "New tracks",
+      "keys": {
+        "mods": [
+          "primary",
+          "alt"
+        ],
+        "key": "n"
+      },
+      "icon": "new-file"
+    },
+    {
+      "type": "shortcut",
+      "label": "Bounce project",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "b"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "group",
+      "label": "Windows",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Mixer",
+          "keys": {
+            "mods": [],
+            "key": "x"
+          },
+          "icon": "volume"
+        },
+        {
+          "type": "shortcut",
+          "label": "Library",
+          "keys": {
+            "mods": [],
+            "key": "y"
+          },
+          "icon": "list"
+        },
+        {
+          "type": "shortcut",
+          "label": "Inspector",
+          "keys": {
+            "mods": [],
+            "key": "i"
+          },
+          "icon": "settings"
+        },
+        {
+          "type": "shortcut",
+          "label": "Editors",
+          "keys": {
+            "mods": [],
+            "key": "e"
+          },
+          "icon": "brush"
+        },
+        {
+          "type": "shortcut",
+          "label": "Piano Roll",
+          "keys": {
+            "mods": [],
+            "key": "p"
+          },
+          "icon": "note"
+        },
+        {
+          "type": "shortcut",
+          "label": "Automation",
+          "keys": {
+            "mods": [],
+            "key": "a"
+          },
+          "icon": "chart"
+        }
+      ],
+      "icon": "layers"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Redo",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "z"
+      },
+      "icon": "redo"
+    },
+    {
+      "type": "control",
+      "label": "Move playhead by bar",
+      "icon": "scrub",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "comma"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "period"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Horizontal zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "left"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "right"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -23,6 +23,8 @@ const schema = require('../pack-schema.js');
 const PUBLISHED = {
   safari: { name: 'Safari', category: 'Browsers', story: 'US-68', host: 'support.apple.com' },
   keynote: { name: 'Keynote', category: 'Office and documents', story: 'US-68', host: 'support.apple.com' },
+  xcode: { name: 'Xcode', category: 'Development', story: 'US-70', host: 'developer.apple.com' },
+  logicpro: { name: 'Logic Pro', category: 'Audio and music', story: 'US-70', host: 'support.apple.com' },
 };
 
 const json = (f) => JSON.parse(read(f));
@@ -109,4 +111,52 @@ test('US-68: Keynote states that slideshow keys only work while the slideshow pl
   assert.match(json('packs/keynote.meta.json').assumptions, /only while the slideshow is playing/);
   const show = json('packs/keynote.nitrohub-pack.json').items.find((i) => i.label === 'Play slideshow');
   assert.deepEqual(show.keys, { mods: ['primary', 'alt'], key: 'p' });
+});
+
+// ---------------------------------------------------------------- US-70
+
+test('US-70 Scenario: Published (Xcode in "Development" and Logic Pro in "Audio and music", both meeting the gate)', () => {
+  const c = catalog();
+  assert.equal(c.get('xcode').category, 'Development');
+  assert.equal(c.get('logicpro').category, 'Audio and music');
+  for (const id of ['xcode', 'logicpro']) {
+    assert.ok(meaningfulControls(json(`packs/${id}.nitrohub-pack.json`)) >= 8, id);
+    assert.equal(json(`packs/${id}.meta.json`).minControlsJustification, undefined, `${id} needs no justification`);
+  }
+  // The gate passes on the committed catalogue with no baseline entry for either pack.
+  const baseline = Object.values(json('tools/quality-baseline.json').failures).flat();
+  assert.equal(baseline.includes('xcode') || baseline.includes('logicpro'), false);
+});
+
+test('US-70 Scenario: Thin result (Logic Pro leaves out Control-key actions and still reaches 8 meaningful controls)', () => {
+  const pack = json('packs/logicpro.nitrohub-pack.json');
+  // The format's only modifiers are primary (Command), alt (Option) and shift, so no binding sends Control.
+  for (const item of walk(pack.items)) for (const keys of [item.keys, item.macKeys].filter(Boolean)) assert.ok(keys.mods.every((m) => ['primary', 'alt', 'shift'].includes(m)), item.label);
+  assert.match(json('packs/logicpro.meta.json').assumptions, /need the Control key are left out/);
+  assert.ok(meaningfulControls(pack) >= 8);
+  // Were the pack thin, a draft with 7 meaningful controls fails until it carries an approved justification.
+  const site = makePackSite();
+  site.pack('logicpro', (p) => ({ ...p, items: p.items.slice(0, 7) }));
+  assert.match(run(['--validate'], site.dir).err.join('\n'), /logicpro: below 8 meaningful controls \(7 of 8/);
+  site.meta('logicpro', (m) => ({ ...m, minControlsJustification: { reason: 'Logic Pro needs Control for many key commands (C3).', approvedBy: 'Ahmed-M-Hussein', date: '2026-11-29' } }));
+  assert.equal(run(['--validate'], site.dir).code, 0);
+});
+
+test('US-70: Xcode uses the long-stable bindings and states the age of its archived source', () => {
+  const items = walk(json('packs/xcode.nitrohub-pack.json').items);
+  const keys = (label) => items.find((i) => i.label === label).keys;
+  assert.deepEqual(keys('Build'), { mods: ['primary'], key: 'b' });
+  assert.deepEqual(keys('Run'), { mods: ['primary'], key: 'r' });
+  assert.deepEqual(keys('Test'), { mods: ['primary'], key: 'u' });
+  assert.deepEqual(keys('Clean build folder'), { mods: ['primary', 'shift'], key: 'k' });
+  assert.deepEqual(keys('Stop'), { mods: ['primary'], key: 'period' });
+  const a = json('packs/xcode.meta.json').assumptions;
+  assert.match(a, /archived Xcode shortcut reference/);
+  assert.match(a, /Fn key/);
+  assert.ok(json('packs/source-domains.json').allowed.includes('developer.apple.com'));
+});
+
+test('BR-31: wave 2 so far (Sprint 4) is 4 of 4 published, none dropped', () => {
+  const c = catalog();
+  assert.deepEqual(['safari', 'keynote', 'xcode', 'logicpro'].filter((id) => c.has(id)), ['safari', 'keynote', 'xcode', 'logicpro']);
 });

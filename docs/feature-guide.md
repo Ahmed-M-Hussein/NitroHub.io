@@ -243,7 +243,7 @@ Widgets on the Home page include weather, media, metrics and terminal widgets.
 | Option | Details |
 |---|---|
 | Starter packs | **Gaming + Streaming**, **Gaming**, **Streaming**. Create a profile or add a group, selecting only the controls you want. Installed copies are independent of the catalog. |
-| App shortcut packs | <span data-fact="packCount">59</span> official packs in the [pack marketplace](../marketplace.html), <span data-fact="macPackCount">35</span> of them with Mac support. They cover apps such as Microsoft Office, browsers, Discord, Zoom, JetBrains IDEs, Cursor, ChatGPT, Claude, Steam, OBS, Spotify, Figma, Blender, Audacity, Obsidian, Notion and Adobe apps. [Official packs](#official-packs) lists every pack with its platforms. |
+| App shortcut packs | <span data-fact="packCount">61</span> official packs in the [pack marketplace](../marketplace.html), <span data-fact="macPackCount">37</span> of them with Mac support. They cover apps such as Microsoft Office, browsers, Discord, Zoom, JetBrains IDEs, Cursor, ChatGPT, Claude, Steam, OBS, Spotify, Figma, Blender, Audacity, Obsidian, Notion and Adobe apps. [Official packs](#official-packs) lists every pack with its platforms. |
 | Video and photo packs | Final Cut Pro, Premiere Pro, DaVinci Resolve, iMovie, After Effects, Lightroom Classic, Affinity Photo, Pixelmator Pro, GIMP, Photoshop, with jog dials for frame step, shuttle, brush size, zoom and undo history. |
 | Portable packs | `format: "nitrohub-pack"`, `version: 1` JSON with a strict safe-field whitelist. Import creates new IDs and resolves executable targets locally. |
 | Backup | Full profile backup and restore (separate from portable packs). |
@@ -284,6 +284,7 @@ Every official pack in the [pack marketplace](../marketplace.html), with the pla
 | iMovie | Mac |
 | JetBrains IDEs | Windows |
 | Keynote | Mac |
+| Logic Pro | Mac |
 | Microsoft Edge | Windows |
 | Microsoft Excel | Windows |
 | Microsoft Outlook | Windows |
@@ -314,6 +315,7 @@ Every official pack in the [pack marketplace](../marketplace.html), with the pla
 | Windows Settings | Windows |
 | Windows Terminal | Windows |
 | Xbox Game Bar | Windows |
+| Xcode | Mac |
 | Zoom | Windows |
 <!-- pack-list:end -->
 

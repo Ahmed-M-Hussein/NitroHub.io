@@ -12,11 +12,11 @@ after(removePackSites);
 /** BR-18 as approved: category -> packs. Bracketed BRD entries are added when their packs ship. */
 const BR18 = {
   'AI assistants': ['chatgpt', 'claude'],
-  'Audio and music': ['ableton', 'flstudio', 'audacity'],
+  'Audio and music': ['ableton', 'flstudio', 'audacity', 'logicpro'],
   Browsers: ['chrome', 'edge', 'firefox', 'safari'],
   Communication: ['discord', 'slack', 'teams', 'whatsapp', 'zoom'],
   'Design and photo': ['photoshop', 'illustrator', 'figma', 'canva', 'lightroomclassic', 'affinityphoto', 'pixelmatorpro', 'gimp'],
-  Development: ['androidstudio', 'cursor', 'docker', 'githubdesktop', 'jetbrains', 'notepadpp', 'postman', 'sublime', 'visualstudio', 'vscode', 'terminal'],
+  Development: ['androidstudio', 'cursor', 'docker', 'githubdesktop', 'jetbrains', 'notepadpp', 'postman', 'sublime', 'visualstudio', 'vscode', 'terminal', 'xcode'],
   'Game development and 3D': ['unity', 'unreal', 'blender'],
   Gaming: ['steam', 'gamebar'],
   'Notes and tasks': ['notion', 'obsidian', 'todoist'],

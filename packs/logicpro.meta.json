@@ -1,0 +1,28 @@
+{
+  "name": "Logic Pro",
+  "category": "Audio and music",
+  "description": "Record and arrange in Logic Pro on Mac: play, record, cycle, metronome, capture, split, join, quantize, new tracks, bounce, the main windows, bar steps and zoom. Needs Logic Pro focused.",
+  "color": "#2B2B2E",
+  "icon": "palette",
+  "platforms": [
+    "mac"
+  ],
+  "match": [
+    "Logic Pro",
+    "Logic Pro X"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "music-production",
+    "recording"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "sources": [
+    "https://support.apple.com/guide/logicpro/global-commands-lgcp02bf31b6/mac",
+    "https://support.apple.com/guide/logicpro/various-windows-lgcp665bbccc/mac"
+  ],
+  "assumptions": "Logic Pro 10.7 or later on macOS with the default key command set (US keyboard); Logic Pro must be the focused app with a project open. Single-key commands do not work while Musical Typing is open. Actions whose default key commands need the Control key are left out because packs cannot send Control on Mac."
+}

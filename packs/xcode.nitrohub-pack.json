@@ -1,0 +1,246 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Xcode",
+  "items": [
+    {
+      "type": "app",
+      "label": "Xcode",
+      "appName": "Xcode",
+      "icon": "launch"
+    },
+    {
+      "type": "shortcut",
+      "label": "Build",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "b"
+      },
+      "icon": "build"
+    },
+    {
+      "type": "shortcut",
+      "label": "Run",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "r"
+      },
+      "icon": "run"
+    },
+    {
+      "type": "shortcut",
+      "label": "Test",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "u"
+      },
+      "icon": "test"
+    },
+    {
+      "type": "shortcut",
+      "label": "Stop",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "period"
+      },
+      "icon": "stop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Clean build folder",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "k"
+      },
+      "icon": "delete"
+    },
+    {
+      "type": "shortcut",
+      "label": "Open quickly",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "o"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Find in project",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "f"
+      },
+      "icon": "search"
+    },
+    {
+      "type": "shortcut",
+      "label": "Comment selection",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "slash"
+      },
+      "icon": "comment"
+    },
+    {
+      "type": "shortcut",
+      "label": "Toggle breakpoint at line",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "backslash"
+      },
+      "icon": "debug"
+    },
+    {
+      "type": "group",
+      "label": "Debugger",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Step over",
+          "keys": {
+            "mods": [],
+            "key": "f6"
+          },
+          "icon": "step"
+        },
+        {
+          "type": "shortcut",
+          "label": "Step into",
+          "keys": {
+            "mods": [],
+            "key": "f7"
+          },
+          "icon": "step"
+        },
+        {
+          "type": "shortcut",
+          "label": "Step out",
+          "keys": {
+            "mods": [],
+            "key": "f8"
+          },
+          "icon": "step"
+        },
+        {
+          "type": "shortcut",
+          "label": "Activate breakpoints",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "y"
+          },
+          "icon": "debug"
+        }
+      ],
+      "icon": "debug"
+    },
+    {
+      "type": "group",
+      "label": "Areas",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Navigator",
+          "keys": {
+            "mods": [
+              "primary"
+            ],
+            "key": "0"
+          },
+          "icon": "list"
+        },
+        {
+          "type": "shortcut",
+          "label": "Inspectors",
+          "keys": {
+            "mods": [
+              "primary",
+              "alt"
+            ],
+            "key": "0"
+          },
+          "icon": "settings"
+        },
+        {
+          "type": "shortcut",
+          "label": "Debug area",
+          "keys": {
+            "mods": [
+              "primary",
+              "shift"
+            ],
+            "key": "y"
+          },
+          "icon": "terminal"
+        }
+      ],
+      "icon": "layers"
+    },
+    {
+      "type": "control",
+      "label": "Fold / unfold code",
+      "icon": "code",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "alt"
+              ],
+              "key": "left"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary",
+                "alt"
+              ],
+              "key": "right"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    }
+  ]
+}
