@@ -9,6 +9,8 @@
 // its href), so the site never shows placeholder text or a broken link. Re-running the sync after
 // the value is set removes `hidden` again.
 
+import { markupOnly } from './site-check.mjs';
+
 /** Facts computed from catalog.json. They must never be typed into site-facts.json. */
 export const DERIVED_FACTS = ['packCount', 'macPackCount', 'windowsPackCount'];
 
@@ -191,15 +193,15 @@ const COUNT_CLAIM = new RegExp(`(?<![\\w.])(\\d+|${Object.keys(WORD_VALUE).join(
  */
 export function findUnboundCounts(html) {
   const blank = (s) => s.replace(/[^\n]/g, ' ');
-  const visible = html
-    .replace(/&nbsp;|&#160;|&#x0*a0;| /gi, (m) => ' '.repeat(m.length)) // keeps offsets
-    .replace(/<script\b[\s\S]*?<\/script>/gi, blank)
-    .replace(/<style\b[\s\S]*?<\/style>/gi, blank)
-    .replace(/<!--[\s\S]*?-->/g, blank)
+  const withSpaces = html
+    .replace(/&nbsp;|&#160;|&#x0*a0;| /gi, (m) => ' '.repeat(m.length)); // keeps offsets
+  // Scripts, styles and comments are blanked in one linear pass, and the tag patterns stop at the
+  // next "<", so no pattern rescans the rest of the file on unterminated input (SEC-4).
+  const visible = markupOnly(withSpaces)
     .replace(TEXT_BINDING, (whole) => blank(whole).replace(/^ {4}/, 'FACT'))
     // Inline tags can sit inside a claim; any other tag ends the sentence fragment.
-    .replace(/<\/?(a|span|b|strong|em|i|small|abbr|time)\b[^>]*>/gi, blank)
-    .replace(/<[^>]*>/g, (tag) => '|' + blank(tag).slice(1));
+    .replace(/<\/?(a|span|b|strong|em|i|small|abbr|time)\b[^<>]*>/gi, blank)
+    .replace(/<[^<>]*>/g, (tag) => '|' + blank(tag).slice(1));
   const found = [];
   for (const m of visible.matchAll(COUNT_CLAIM)) {
     const n = m[1].toLowerCase();

@@ -4,7 +4,8 @@
 //   - shared navigation and footer are current (sync-layout --check)
 //   - relative links and #anchors resolve; no script links
 //   - external links carry rel="noopener" (NFR-4)
-//   - no developer instructions (git clone, dotnet, npm install) on visitor pages (D-15, BR-6)
+//   - no developer instructions (git clone, dotnet, npm install) on visitor pages, including the
+//     visitor text built by scripts (data.js and the i18n dictionaries) (D-15, BR-6, DEF-3)
 //   - release blockers: missing release facts and a non-empty quality baseline. Warnings normally;
 //     failures with --release.
 // Usage: node tools/check-site.mjs [--release]
@@ -12,13 +13,15 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname, relative } from 'node:path';
 import { findOldNameRefs, visibleOldName } from './lib/old-name.mjs';
-import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms } from './lib/site-check.mjs';
+import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms, developerTermsInScript } from './lib/site-check.mjs';
 import { baselineKeys } from './lib/quality.mjs';
 import { syncFacts } from './sync-facts.mjs';
 import { syncLayout } from './sync-layout.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const GUIDE = 'docs/feature-guide.md';
+/** Scripts whose strings are visitor-facing copy (feature cards, FAQ, every FR and AR string). */
+export const SCRIPT_COPY = ['data.js', 'i18n.js', 'i18n-features.js'];
 
 /** Published files: root pages, scripts, data and styles, plus the feature guide. */
 export function siteFiles(base = root) {
@@ -72,6 +75,10 @@ export function checkSite({ base = root, release = false } = {}) {
     if (markdown) continue;
     for (const l of linksWithoutNoopener(text)) failures.push(`${f}:${l.line}: external link ${l.href} needs rel="noopener"`);
     for (const d of developerTerms(text)) failures.push(`${f}:${d.line}: developer instruction "${d.term}" on a visitor page (D-15)`);
+  }
+
+  for (const f of SCRIPT_COPY.filter((s) => files.includes(s))) {
+    for (const d of developerTermsInScript(read(f))) failures.push(`${f}:${d.line}: developer instruction "${d.term}" in visitor text built by a script (D-15)`);
   }
 
   // Release blockers (warnings unless --release).

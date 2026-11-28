@@ -185,7 +185,7 @@ test('PRE-1: packs and catalog.json are checked out with LF and every catalogue 
 
 // ---------------------------------------------------------------- Open Sprint 2 defects
 
-test('DEF-1: an external link with an unquoted href, or after an attribute containing ">", still needs rel="noopener"', { todo: 'DEF-1 (Low, US-4): unquoted attribute values and ">" inside attribute values bypass the noopener and link rules' }, () => {
+test('DEF-1: an external link with an unquoted href, or after an attribute containing ">", still needs rel="noopener"', () => {
   for (const html of ['<p><a href=https://example.com>Example</a></p>', '<p><a title="a > b" href="https://example.com">Example</a></p>', '<p><a href=nope.html>Broken</a></p>']) {
     const s = site();
     insert(s, 'features.html', html);
@@ -200,7 +200,7 @@ test('DEF-2: a fact binding written with an upper-case attribute name is not sil
   assert.equal(r.code, 1, `stale 999 passed: ${r.all}`);
 });
 
-test('DEF-3: developer instructions are rejected in visitor text built by scripts and across inline markup', { todo: 'DEF-3 (Low, US-4): data.js / i18n dictionaries and "git&nbsp;clone" or "git <b>clone</b>" are not checked' }, () => {
+test('DEF-3: developer instructions are rejected in visitor text built by scripts and across inline markup', () => {
   for (const [file, edit] of [
     ['features.html', (h) => h.replace('</main>', '<p>Run git&nbsp;clone to start</p></main>')],
     ['features.html', (h) => h.replace('</main>', '<p>Run git <b>clone</b> to start</p></main>')],

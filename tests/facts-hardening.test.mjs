@@ -133,3 +133,11 @@ test('DEF-3: an unbound claim in the feature guide fails the facts check', () =>
   assert.equal(r.ok, false);
   assert.match(r.messages.join(), /docs\/feature-guide\.md:1: count claim not bound to a site fact: "43 Mac-compatible"/);
 });
+
+test('SEC-4 (Sprint 2): findUnboundCounts stays linear on unterminated input (timing bound)', () => {
+  const start = performance.now();
+  for (const text of ['<script'.repeat(50000), '<style'.repeat(50000), '<!--'.repeat(50000), '<'.repeat(50000), '<a x'.repeat(50000)]) findUnboundCounts(text);
+  const ms = performance.now() - start;
+  assert.ok(ms < 3000, `findUnboundCounts took ${Math.round(ms)} ms`);
+  assert.deepEqual(findUnboundCounts('<script>3 packs</script>4 packs<script>5 packs').map((c) => c.text), ['4 packs', '5 packs'], 'an unterminated script is left as written, as before');
+});

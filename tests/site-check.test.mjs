@@ -1,7 +1,7 @@
 // US-4: automated site-consistency check in CI.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms, visibleText } from '../tools/lib/site-check.mjs';
+import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms, visibleText, developerTermsInScript, parseTags, markupOnly, blankBlocks } from '../tools/lib/site-check.mjs';
 import { checkSite, siteFiles } from '../tools/check-site.mjs';
 import { read } from './helpers.mjs';
 import { makeSite, repo } from './integration/site-copy.mjs';
@@ -117,4 +117,55 @@ test('the CI workflow runs the site-consistency check on pull requests', () => {
   assert.match(yml, /node tools\/check-site\.mjs/);
   assert.match(yml, /timeout-minutes: 10/);
   assert.match(yml, /'docs\/\*\*'/);
+});
+
+// ---------------------------------------------------------------- Sprint 2 fix loop 1
+
+test('DEF-1: unquoted values and ">" inside quoted values are parsed like a browser', () => {
+  const html = [
+    '<a href=https://a.example>a</a>',
+    '<a title="a > b" href="https://b.example">b</a>',
+    "<a data-x='>' HREF=https://c.example REL=noopener>c</a>",
+    '<a href=nope.html>d</a><a title="x>y" href="z.html">e</a>',
+    '<a href="https://d.example" rel=noopener>f</a>',
+  ].join('\n');
+  assert.deepEqual(linksWithoutNoopener(html), [{ line: 1, href: 'https://a.example' }, { line: 2, href: 'https://b.example' }]);
+  assert.deepEqual(relativeLinks(html).map((l) => `${l.line} ${l.target}`), ['4 nope.html', '4 z.html']);
+  assert.deepEqual([...anchorsIn('<p title="a>b" id=x></p><a NAME=y>')], ['x', 'y']);
+  assert.deepEqual(parseTags('<a b="1" b="2" c>').map((t) => [...t.attrs]), [[['b', '1'], ['c', '']]], 'first attribute wins');
+});
+
+test('DEF-3: developer terms across &nbsp;, inline tags and in script-built copy', () => {
+  const terms = (html) => developerTerms(html).map((d) => `${d.line} ${d.term}`);
+  assert.deepEqual(terms('<p>Run git&nbsp;clone</p>'), ['1 git clone']);
+  assert.deepEqual(terms('<p>Run git <b>clone</b></p>\n<p>npm<span> install</span></p>'), ['1 git clone', '2 npm install']);
+  assert.deepEqual(terms('<p>Run<b>git clone</b></p>'), ['1 git clone'], 'a tag before the term is a boundary too');
+  assert.deepEqual(terms('<p>git</p><p>clone</p><p>legit cloned</p>'), [], 'block tags split words; no partial words');
+  const js = [
+    '// npm install is fine in a comment',
+    'const a = ["Faites git clone.", \'Run <b>npm</b> install\'];',
+    '/* dotnet */ const b = `multi',
+    'line dotnet`;',
+    'const c = "git\\u00a0clone";',
+  ].join('\n');
+  assert.deepEqual(developerTermsInScript(js).map((d) => `${d.line} ${d.term}`), ['2 git clone', '2 npm install', '4 dotnet', '5 git clone']);
+});
+
+test('SEC-4: the scanners stay linear on unterminated input (timing bound)', () => {
+  const big = 50000;
+  const inputs = ['<script'.repeat(big), '<style'.repeat(big), '<!--'.repeat(big), '](' .repeat(big), '<a title="'.repeat(big), '<a b=c '.repeat(big), '```'.repeat(big) + 'x'];
+  const start = performance.now();
+  for (const text of inputs) {
+    markupOnly(text);
+    visibleText(text, { joinInline: true });
+    linksWithoutNoopener(text);
+    relativeLinks(text, { markdown: true });
+    developerTerms(text);
+    developerTermsInScript(`"${text}` + '/*'.repeat(big));
+  }
+  const ms = performance.now() - start;
+  // The quadratic versions took 4.7 to 7.7 s for one input of this size; linear code takes well
+  // under a second for all of them, even on a slow CI runner.
+  assert.ok(ms < 3000, `scanners took ${Math.round(ms)} ms`);
+  assert.equal(blankBlocks('a<script>x</script>b<script>y', /<script\b/i, '</script>'), 'a                  b<script>y');
 });
