@@ -191,3 +191,66 @@ node tools/check-pack-compat.mjs --base 95660b7 --record docs/06-release/pack-co
 2. Can you confirm or replace the Apple (Final Cut Pro, iMovie) and Affinity chapter URLs?
 3. Affinity Photo 2 is targeted. Should a pack for the new all-in-one Affinity app follow later?
 4. US-32: which app versions count as "latest released" for the Sprint 3 check (D2)?
+
+## Fix loop 1
+
+The fixes for the Low and Info items from the QA report (`docs/04-testing/sprint-3-test-report.md`, PASS) and the security report (`docs/05-security/sprint-3-security-report.md`, APPROVED). Branch `sprint/3`. Nothing was pushed.
+
+### Commits
+
+| Commit | Item | Summary |
+|---|---|---|
+| `d867981` | DEF-3 | Marketplace detail dialog: friendly key names, and modifiers that match the pack's platforms |
+| `472f5d5` | DEF-2 | Final Cut Pro, iMovie and Affinity Photo cite the keyboard-shortcut chapter |
+| `06197f5` | DEF-1 | Reject future `added`, `updated` and exclusion dates |
+| `ffcdcd6` | SEC-10 | `icon-coverage.mjs` reads and writes only regular files |
+| `b7d1174` | SEC-11, SEC-12, SEC-13 | Gate hardening: an append-only `excluded` list, escaped log output, and no option-like `--base` refs |
+| `46a8c5a` | QA observation 2 | Clearer icons for After Effects "Shape" and Affinity Photo "Erase brush" |
+
+SEC-11, SEC-12 and SEC-13 share one commit because they change the same lines in `tools/check-pack-changes.mjs`, `tools/check-pack-compat.mjs` and `tools/lib/pack-changes.mjs`.
+
+### What changed
+
+- **DEF-2.** The three meta files now cite:
+  - https://support.apple.com/guide/final-cut-pro/keyboard-shortcuts-ver90ba5929/mac
+  - https://support.apple.com/guide/imovie/keyboard-shortcuts-movd9d8f91e8/mac
+  - https://affinity.help/photo2/en-US.lproj/pages/Workspace/shortcuts.html
+
+  The orchestrator verified these URLs. `support.apple.com` and `affinity.help` are exact-host entries in `packs/source-domains.json`, so any path on those hosts is accepted and the allowlist did not change. A test checks the three URLs against the real allowlist. `docs/control-pack-review.md` and `.json` and `catalog.json` were updated to match.
+
+  **Versions.** The packs stay at 1.0.0. The US-30 rules in `check-pack-changes` compare against the base branch (`main`). None of the five wave 1 packs is on `main`, so for the gate each one is a new pack that needs only a version, an `added` date and an "added" change note, and all three are present. A bump to 1.0.1 is needed only after a pack has been published. `node tools/check-pack-changes.mjs --base main` passes. The US-32 compatibility record lists them as `added` at 1.0.0, and that also does not change.
+- **DEF-1.** `isFutureDate(value, now)` (`tools/lib/pack-meta.mjs`) treats a date as in the future when it is later than today (UTC) plus one day. The one day allows for time zones. `validateMeta` rejects a future `added` or `updated` ("must not be in the future"). `validateExclusions` and `validateChangelog` reject a future exclusion `date`. "Today" can be injected for tests (`ctx.now`, and a `now` argument). Test fixtures that used December 2026 for `added`/`updated` now use November 2026 dates. Changelog entry dates and "Tested in app" dates are not checked, because the task did not ask for them.
+- **DEF-3.** In `marketplace.js`, `keyText(item, platforms)` maps key tokens to readable names ("[", "]", "'", "\\", ";", "`", "-", "=", ",", ".", "/", Esc, Page Up, ↑ and so on; F-keys in capitals). It shows the modifiers of the pack's platforms:
+  - Mac only: ⌘ ⌥ ⇧, using `macKeys` when present
+  - Windows only: Ctrl, Alt, Shift
+  - Both platforms: Ctrl/⌘, Alt/⌥, Shift
+
+  The fix is central, so every pack benefits, Photoshop included. The text is still set with `textContent`. `pack-schema.js` did not change (OI-9).
+- **SEC-10.** `icon-coverage.mjs` calls `packsFolderProblems` before it reads any pack. The record path must be a regular file or missing, otherwise the tool refuses it with `notRegularMessage` (exit 1). `coverage()` also throws on a link or folder under `packs/`.
+- **SEC-11.** `checkChangelogAppendOnly` compares the `excluded` list with the base as well. An entry cannot be edited. It can be removed only by the pull request that publishes that pack id (`addedPacks(base, head)`). Without that exception, publishing an excluded app would be impossible, because `build-catalog` rejects an id that is both published and excluded.
+- **SEC-12.** New helpers in `tools/lib/pack-meta.mjs`:
+  - `quote` (JSON.stringify)
+  - `plain` (a token such as an id or version prints as it is; anything else is JSON-quoted)
+  - `keyPath` (`at.key` for a plain key, otherwise `at["<JSON-quoted key>"]`)
+  - `oneLine` (escapes control characters and U+2028/U+2029)
+
+  Every "is not a known field" message now uses them, in `pack-changes.mjs`, `pack-compat.mjs` (including the `--markdown` table cells) and `pack-meta.mjs`. So do the echoed values: tags, sources, author, versions, platform, level, the baseline rule (`quality.mjs`), the `facts.mjs` URLs and fact names, and `packs/<name>` in `regular-file.mjs`. As a second layer, every error and warning line printed by `build-catalog`, `check-pack-changes`, `check-pack-compat`, `icon-coverage`, `check-site` and `sync-facts` goes through `oneLine`. Messages for normal input are unchanged.
+- **SEC-13.** `refError(ref)` refuses a missing ref or one that starts with "-". `check-pack-compat` exits 2 with the usage line, and `check-pack-changes` exits 2. `packsAt` and `showAt` throw on such a ref, and git also gets `--end-of-options` before the ref (`ls-tree`, `show`).
+- **Icons.** After Effects "Shape" now uses `select` (▱), the icon the Figma and Illustrator shape tools use. Affinity Photo "Erase brush" now uses `brush`, as the Photoshop "Eraser" does. Both packs are unreleased and stay at 1.0.0. `catalog.json` and `docs/control-icon-coverage.json` were regenerated, and `icon-coverage --check` passes.
+
+### Tests and checks (fix loop 1)
+
+| Command | Result |
+|---|---|
+| `node --test "tests/*.test.mjs" "tests/integration/*.test.mjs"` | 290 tests: 287 pass, 0 fail, 3 skipped (the file-symlink tests: the two existing ones plus the new SEC-10 one; Windows does not let this user create file symlinks. The directory-junction variants run) |
+| `node --test "tests/e2e/*.test.mjs"` (headless Edge, bounded waits) | 33 tests: 33 pass |
+| `build-catalog --check` and `--validate`, `icon-coverage --check`, `check-site`, `sync-facts --check`, `sync-layout --check`, `check-pack-changes --base main` | All exit 0 |
+| `check-pack-compat --base 95660b7 --record docs/06-release/pack-compat-sprint-3.json` | Exit 1, by design: the record is still `pending` (SEC-14) |
+
+New tests: `tests/sprint3-fixes.test.mjs` (DEF-1, DEF-2, SEC-10 to SEC-13) and `tests/e2e/key-labels.test.mjs` (DEF-3; it also checks every pack in the catalogue for raw key tokens).
+
+### Still open
+
+- SEC-14: the maintainer must record `pass` on all four apps before the merge to `main`.
+- The section 7 item 3 and section 8 question 2 about the Apple and Affinity URLs are resolved by DEF-2.
+- Changelog entry dates and "Tested in app" dates are still not checked against the clock (not in scope).
