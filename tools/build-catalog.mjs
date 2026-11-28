@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { ID, validateMeta, catalogFields } from './lib/pack-meta.mjs';
 import { evaluateQuality, applyBaseline } from './lib/quality.mjs';
+import { validateChangelog } from './lib/pack-changes.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -62,6 +63,11 @@ export function buildCatalog(base = root) {
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.meta.json'))) {
     const id = f.replace('.meta.json', '');
     if (!files.includes(`${id}.nitrohub-pack.json`)) fail(id, 'meta file has no matching pack file');
+  }
+
+  const changelogPath = resolve(dir, 'changelog.json');
+  if (existsSync(changelogPath)) {
+    try { errors.push(...validateChangelog(readJson(changelogPath))); } catch (error) { errors.push(`packs/changelog.json is not valid JSON (${error.message})`); }
   }
 
   const macPacks = new Set(raw.filter((r) => Array.isArray(r.meta.platforms) && r.meta.platforms.includes('mac')).map((r) => r.id));

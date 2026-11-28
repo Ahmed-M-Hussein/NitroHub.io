@@ -64,6 +64,21 @@ The level is derived and never raised automatically: a hand-written `level` that
 
 The "Validate packs" workflow runs `node tools/check-pack-changes.mjs --base origin/<base branch>` with the pull request author. Adding, changing or removing a `tested` record, or a `minControlsJustification`, fails with "only a maintainer can record Tested in app" unless the author is in `tools/maintainers.json` on the base branch. Run it locally with `--author <your login>`.
 
+## Versions and change notes
+
+Every change to a published pack raises its version (BR-23). The same pull request check compares each pack with the base branch:
+
+- **Changed pack** (the pack file, or a visitor-facing meta field: name, category, description, colour, icon, platforms, match, author, official, tags, sources, assumptions, platformNote, macEquivalent): `version` must increase ("version must increase"), `updated` must be newer, and `packs/changelog.json` needs an entry `{ "pack", "version", "date", "type": "changed", "note" }` for the new version.
+- **New pack:** needs `version`, `added` and a `"type": "added"` entry.
+- **Removed pack:** needs a `"type": "removed"` entry.
+- Versions never decrease or disappear. `packs/changelog.json` is append-only: existing entries are never edited or removed.
+- Recording the first version of an existing pack (the US-31 backfill) needs no change note, unless the pack file changes in the same pull request.
+- Changing `added`, `updated`, `verification` or `minControlsJustification` alone is not a pack change.
+
+```json
+{ "pack": "zoom", "version": "1.1.0", "date": "2026-12-01", "type": "changed", "note": "Added Raise hand and Start video." }
+```
+
 
 ## Original version 1 submission reference
 

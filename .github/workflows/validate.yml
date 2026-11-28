@@ -20,7 +20,7 @@ jobs:
           node-version: 22
       - name: Validate every pack and run the catalogue quality gate
         run: node tools/build-catalog.mjs --validate
-      - name: Compare with the base branch (Tested in app, baseline ratchet)
+      - name: Compare with the base branch (version bumps, change notes, Tested in app, baseline ratchet)
         # Values from the event are passed through env, never interpolated into the script.
         env:
           BASE_REF: ${{ github.base_ref }}
