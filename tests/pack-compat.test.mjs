@@ -163,3 +163,15 @@ test('CLI entry point: prints results and sets the exit code (child process)', (
   assert.equal(usage.status, 2);
   assert.match(usage.stderr, /Usage: node tools\/check-pack-compat\.mjs/);
 });
+
+test('the Sprint 3 record lists every pack added since v0.2.0 (sprint/2 tip) with a result for all four apps', () => {
+  const rec = JSON.parse(readFileSync(join(root, 'docs', '06-release', 'pack-compat-sprint-3.json'), 'utf8'));
+  const added = ['affinityphoto', 'aftereffects', 'finalcutpro', 'imovie', 'lightroomclassic'];
+  assert.deepEqual(rec.results.map((r) => r.pack).sort(), added);
+  for (const r of rec.results) for (const t of Object.keys(TARGETS)) assert.ok(['pass', 'fail', 'pending'].includes(r[t]), `${r.pack} ${t}`);
+  // Checked against the five additions: the record is well-formed; pending results hold the release.
+  const changes = added.map((id) => ({ id, change: 'added', version: '1.0.0', needsImport: true }));
+  const result = checkCompatRecord(rec, changes);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.held, []);
+});
