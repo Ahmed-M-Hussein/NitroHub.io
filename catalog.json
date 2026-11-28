@@ -85,7 +85,7 @@
       "items": 28,
       "formatVersion": 2,
       "file": "packs/affinityphoto.nitrohub-pack.json",
-      "sha256": "acc680960d2fc4660ef6d2b5d46d30461aaf76004e172683e6e771d7cda720ce",
+      "sha256": "3c7000541d2b5968bef8253d795deb8309ae0831cd8a44fe336e8c3ee1c18b5d",
       "tags": [
         "photo-editing",
         "design"
@@ -123,7 +123,7 @@
       "items": 42,
       "formatVersion": 2,
       "file": "packs/aftereffects.nitrohub-pack.json",
-      "sha256": "41c8478bf32e349cce17874f689ea5978262fa2f0a89e1d34fc931754323cc44",
+      "sha256": "44117eb473187ffeccca49fd4a13c3cb21d5d436c602f671ff7ab092ff39df33",
       "tags": [
         "motion-graphics",
         "animation",

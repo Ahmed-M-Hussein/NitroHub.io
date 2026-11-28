@@ -255,7 +255,7 @@
     "pack": "affinityphoto",
     "path": "items[1].items[2]",
     "label": "Erase brush",
-    "icon": "delete",
+    "icon": "brush",
     "result": "registered"
   },
   {
@@ -507,7 +507,7 @@
     "pack": "aftereffects",
     "path": "items[2].items[5]",
     "label": "Shape",
-    "icon": "crop",
+    "icon": "select",
     "result": "registered"
   },
   {
