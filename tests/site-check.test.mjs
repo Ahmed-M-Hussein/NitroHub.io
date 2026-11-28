@@ -5,7 +5,7 @@ import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerT
 import { checkSite, siteFiles, videoSources, VIDEO_TEXT } from '../tools/check-site.mjs';
 import { read } from './helpers.mjs';
 import { makeSite, repo } from './integration/site-copy.mjs';
-import { cpSync } from 'node:fs';
+import { cpSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const sites = [];
@@ -181,6 +181,7 @@ test('DEF-5: the old-name check scans the text sources of docs/video-production,
 
   s.edit('docs/video-production/MotionFilm.cs', (t) => t.replace('ahmed-m-hussein.github.io/NitroHub.io/', 'ahmed-m-hussein.github.io/NitroDeck.io/'));
   s.edit('docs/video-production/build-film.ps1', (t) => t.replace("'NitroHub.io/'", "'NitroDeck.io/'"));
+  mkdirSync(s.path('docs/video-production/__pycache__'), { recursive: true }); // untracked since 161b150, so absent in a fresh checkout
   s.write('docs/video-production/__pycache__/fake.cpython-315.pyc', 'NitroDeck binary');
   const text = checkSite({ base: s.dir }).failures.join('\n');
   assert.match(text, /docs\/video-production\/MotionFilm\.cs:\d+: old name "ahmed-m-hussein\.github\.io\/NitroDeck\.io\/" is not on tools\/old-name-allowlist\.json/);

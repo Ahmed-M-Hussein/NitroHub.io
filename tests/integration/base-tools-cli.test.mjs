@@ -98,7 +98,7 @@ test('build-catalog --root: usage and a missing tree are reported', () => {
 
 // ---------------------------------------------------------------- workflow and repository files
 
-const wf = (name) => readFileSync(join(repo, '.github', 'workflows', name), 'utf8');
+const wf = (name) => readFileSync(join(repo, '.github', 'workflows', name), 'utf8').replace(/\r\n/g, '\n'); // CRLF in a Windows checkout (core.autocrlf)
 
 test('SEC-1: validate.yml runs the base branch tools on pull_request, never pull_request_target', () => {
   const yml = wf('validate.yml').replace(/^\s*#.*$/gm, ''); // comments may name what is avoided
