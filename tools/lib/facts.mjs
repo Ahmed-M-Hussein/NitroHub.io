@@ -67,20 +67,32 @@ export function releaseBlockers(facts) {
 }
 
 /**
- * Hosts a URL fact may point to (SEC-1). Store, release and repository links only. Adding a host
- * here is a code change that gets reviewed, not a data change.
+ * Where a URL fact may point (SEC-1, Sprint 2 SEC-6): a host plus a path prefix. Store, release,
+ * repository and live-site links of this project only, so a fact cannot point to another GitHub
+ * user's repository or releases. Adding a prefix here is a code change that gets reviewed, not a
+ * data change. Paths are compared case-insensitively (GitHub logins are case-insensitive).
  */
-export const URL_FACT_HOSTS = ['github.com', 'apps.apple.com', 'play.google.com', 'ahmed-m-hussein.github.io'];
+export const URL_FACT_PREFIXES = ['github.com/Ahmed-M-Hussein/', 'apps.apple.com/', 'play.google.com/', 'ahmed-m-hussein.github.io/'];
 
-/** Why a URL fact value is unsafe, or null when it is a valid https link to an allowed host. */
-export function urlFactError(value, hosts = URL_FACT_HOSTS) {
+/**
+ * Why a URL fact value is unsafe, or null when it is a valid https link under an allowed prefix.
+ * Credentials and explicit ports are rejected. The path is checked after URL normalisation, so
+ * "/Ahmed-M-Hussein/../other" does not pass.
+ */
+export function urlFactError(value, prefixes = URL_FACT_PREFIXES) {
   if (typeof value !== 'string') return 'must be a URL string';
   let url;
   try { url = new URL(value); } catch { return `"${value}" is not a valid URL`; }
   if (url.protocol !== 'https:') return `"${value}" must use https`;
   if (url.username || url.password) return `"${value}" must not contain credentials`;
-  if (!hosts.includes(url.hostname.toLowerCase())) return `"${value}" host ${url.hostname} is not allowed (allowed: ${hosts.join(', ')})`;
-  return null;
+  if (url.port || /^https:\/\/[^/?#]*:\d*(?:[/?#]|$)/i.test(value)) return `"${value}" must not use an explicit port`;
+  const host = url.hostname.toLowerCase();
+  const path = url.pathname.toLowerCase();
+  const ok = prefixes.some((p) => {
+    const slash = p.indexOf('/');
+    return host === p.slice(0, slash).toLowerCase() && path.startsWith(p.slice(slash).toLowerCase());
+  });
+  return ok ? null : `"${value}" is not under an allowed host and path (allowed: ${prefixes.join(', ')})`;
 }
 
 /**

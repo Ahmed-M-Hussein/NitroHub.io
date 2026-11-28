@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { applyFacts, urlFactError, validateFacts, findUnboundCounts, classifyCounts, URL_FACT_HOSTS } from '../tools/lib/facts.mjs';
+import { applyFacts, urlFactError, validateFacts, findUnboundCounts, classifyCounts, URL_FACT_PREFIXES } from '../tools/lib/facts.mjs';
 import { syncFacts } from '../tools/sync-facts.mjs';
 
 function site(files, facts, allowlist) {
@@ -23,10 +23,27 @@ test('SEC-1: URL facts must be https links to an allowed host', () => {
   assert.equal(urlFactError('https://github.com/Ahmed-M-Hussein/NitroDeck/releases'), null);
   for (const [value, re] of [
     ['javascript:alert(1)', /must use https/], ['data:text/html,x', /must use https/], ['http://github.com/x', /must use https/],
-    ['htps://github.com', /must use https/], ['https://evil.example/x', /host evil\.example is not allowed/],
+    ['htps://github.com', /must use https/], ['https://evil.example/x', /not under an allowed host and path/],
     ['https://user:pw@github.com/', /credentials/], ['not a url', /not a valid URL/], [42, /URL string/],
   ]) assert.match(urlFactError(value), re, String(value));
-  assert.deepEqual(URL_FACT_HOSTS.includes('play.google.com'), true);
+  assert.deepEqual(URL_FACT_PREFIXES.includes('play.google.com/'), true);
+});
+
+test('SEC-6 (Sprint 2): URL facts are limited to this project\'s host and path prefixes, without ports', () => {
+  for (const ok of [
+    'https://github.com/Ahmed-M-Hussein/NitroHub.io', 'https://github.com/ahmed-m-hussein/NitroDeck/releases',
+    'https://ahmed-m-hussein.github.io/NitroHub.io/', 'https://apps.apple.com/app/id1', 'https://play.google.com/store/apps/details?id=x',
+    'https://GitHub.com/Ahmed-M-Hussein/x',
+  ]) assert.equal(urlFactError(ok), null, ok);
+  for (const [value, re] of [
+    ['https://github.com/someone-else/NitroHub/releases', /not under an allowed host and path/],
+    ['https://github.com/Ahmed-M-Hussein-evil/x', /not under an allowed host and path/],
+    ['https://github.com/Ahmed-M-Hussein/../evil/x', /not under an allowed host and path/],
+    ['https://github.com/Ahmed-M-Hussein', /not under an allowed host and path/],
+    ['https://github.com:8443/Ahmed-M-Hussein/x', /explicit port/],
+    ['https://github.com:443/Ahmed-M-Hussein/x', /explicit port/],
+    ['https://other.github.io/x', /not under an allowed host and path/],
+  ]) assert.match(urlFactError(value), re, value);
 });
 
 test('SEC-1: validateFacts checks every non-empty *Url fact; sync and --check refuse and write nothing', () => {
@@ -50,7 +67,7 @@ test('SEC-1: an href binding to a fact that is not a safe URL is hidden and repo
 
 test('SEC-2: $-patterns in a URL value are written literally, never expanded', () => {
   for (const tail of ["$'", '$`', '$&', '$1', '$$']) {
-    const value = `https://github.com/a?q=${tail}`;
+    const value = `https://github.com/Ahmed-M-Hussein/a?q=${tail}`;
     const out = applyFacts('<a data-fact-href="u" rel="noopener" onfocus="x">Go</a>', { u: value });
     const expected = value.replace(/&/g, '&amp;').replace(/'/g, '&#39;');
     assert.equal(out.text, `<a href="${expected}" data-fact-href="u" rel="noopener" onfocus="x">Go</a>`, tail);
@@ -73,8 +90,8 @@ test('DEF-2: single-quoted bindings are stamped and checked like double-quoted o
   const empty = applyFacts("<a data-fact-href='appStoreUrl' href='https://old.example'>App Store</a>", { appStoreUrl: '' });
   assert.equal(empty.text, "<a data-fact-href='appStoreUrl' hidden>App Store</a>");
   assert.deepEqual(empty.changes.map((c) => c.kind), ['href', 'hidden']);
-  const set = applyFacts("<a data-fact-href='u'>x</a><span data-fact='n'>1</span>", { u: 'https://github.com/', n: 3 });
-  assert.equal(set.text, "<a href=\"https://github.com/\" data-fact-href='u'>x</a><span data-fact='n'>3</span>");
+  const set = applyFacts("<a data-fact-href='u'>x</a><span data-fact='n'>1</span>", { u: 'https://github.com/Ahmed-M-Hussein/', n: 3 });
+  assert.equal(set.text, "<a href=\"https://github.com/Ahmed-M-Hussein/\" data-fact-href='u'>x</a><span data-fact='n'>3</span>");
   assert.deepEqual(set.errors, []);
 });
 

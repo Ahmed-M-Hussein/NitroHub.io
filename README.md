@@ -17,7 +17,7 @@ Counts, versions and download links live in `site-facts.json`; pack counts are d
 - `node tools/check-site.mjs` is the site-consistency check that CI runs on every pull request: old name, facts, layout, relative links and anchors, `rel="noopener"` on external links, and no developer instructions on visitor pages. Release blockers are warnings; `--release` turns them into failures.
 - `node --test "tests/**/*.test.mjs"` runs the unit tests (Node 22 or later, no install step).
 
-A fact left empty hides the element bound to it and is reported as a release blocker. URL facts (names ending in `Url`) must be `https` links to an allowed host. Bindings must be quoted and hold plain text. A count claim such as "50 packs" must be bound to a fact; where markup is impossible (a Mermaid diagram), list it in `tools/count-claim-allowlist.json` with the fact it must equal. See [ADR-001](docs/03-development/adr-001-build-time-stamping.md).
+A fact left empty hides the element bound to it and is reported as a release blocker. URL facts (names ending in `Url`) must be `https` links, without a port, under an allowed host and path prefix (`URL_FACT_PREFIXES` in `tools/lib/facts.mjs`: `github.com/Ahmed-M-Hussein/`, `apps.apple.com/`, `play.google.com/`, `ahmed-m-hussein.github.io/`). Bindings must be quoted and hold plain text; attribute names are read in any case. A count claim such as "50 packs" must be bound to a fact; where markup is impossible (a Mermaid diagram), list its whole line in `tools/count-claim-allowlist.json`, with the number written as `{n}` and the fact it must equal. See [ADR-001](docs/03-development/adr-001-build-time-stamping.md).
 
 ## Packs marketplace
 
