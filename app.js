@@ -13,11 +13,7 @@
   }
   theme(saved === "light" || saved === "dark" ? saved : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
   themeButton.addEventListener("click", () => theme(root.dataset.theme === "dark" ? "light" : "dark"));
-  const burger = $("#burger");
-  function closeMenu() { $("#navlinks").classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
-  burger.addEventListener("click", () => burger.setAttribute("aria-expanded", String($("#navlinks").classList.toggle("open"))));
-  document.querySelectorAll("#navlinks a").forEach(link => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+  // The navigation menu is handled by layout.js on every page (US-5).
   function scrollState() {
     const height = root.scrollHeight - innerHeight;
     $("#nav").classList.toggle("stuck", scrollY > 20);

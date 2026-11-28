@@ -243,7 +243,7 @@ Widgets on the Home page include weather, media, metrics and terminal widgets.
 | Option | Details |
 |---|---|
 | Starter packs | **Gaming + Streaming**, **Gaming**, **Streaming**. Create a profile or add a group, selecting only the controls you want. Installed copies are independent of the catalog. |
-| App shortcut packs | 24 original Mac packs plus 33 added packs: 43 Mac-compatible apps in all, including Microsoft Office, browsers, Discord, Zoom, JetBrains IDEs, Cursor, ChatGPT, Claude, Steam, OBS, Spotify, Figma, Blender, Audacity, Obsidian, Notion and Adobe apps. |
+| App shortcut packs | <span data-fact="packCount">50</span> official packs in the [pack marketplace](../marketplace.html), <span data-fact="macPackCount">26</span> of them with Mac support. They cover apps such as Microsoft Office, browsers, Discord, Zoom, JetBrains IDEs, Cursor, ChatGPT, Claude, Steam, OBS, Spotify, Figma, Blender, Audacity, Obsidian, Notion and Adobe apps; the marketplace shows the platforms of each pack. |
 | Video and photo packs | Final Cut Pro, Premiere Pro, DaVinci Resolve, iMovie, After Effects, CapCut, Lightroom Classic, Affinity Photo, Pixelmator Pro, GIMP, Photoshop, with jog dials for frame step, shuttle, brush size, zoom and undo history. |
 | Portable packs | `format: "nitrohub-pack"`, `version: 1` JSON with a strict safe-field whitelist. Import creates new IDs and resolves executable targets locally. |
 | Backup | Full profile backup and restore (separate from portable packs). |
