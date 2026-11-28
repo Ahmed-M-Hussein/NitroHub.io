@@ -20,7 +20,7 @@
   "added": "2026-11-28",
   "updated": "2026-11-28",
   "sources": [
-    "https://support.apple.com/guide/imovie/welcome/mac"
+    "https://support.apple.com/guide/imovie/keyboard-shortcuts-movd9d8f91e8/mac"
   ],
   "assumptions": "iMovie 10 on macOS with its default shortcuts; iMovie must be the focused app with a project open. Shortcuts that need the Control key are left out because packs cannot send Control on Mac. Bindings follow the Keyboard shortcuts chapter of the iMovie User Guide for Mac."
 }

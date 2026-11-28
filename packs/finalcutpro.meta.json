@@ -20,7 +20,7 @@
   "added": "2026-11-28",
   "updated": "2026-11-28",
   "sources": [
-    "https://support.apple.com/guide/final-cut-pro/welcome/mac"
+    "https://support.apple.com/guide/final-cut-pro/keyboard-shortcuts-ver90ba5929/mac"
   ],
   "assumptions": "Final Cut Pro 10.6 or later, including 11, on macOS with the default command set; Final Cut Pro must be the focused app. Shortcuts that need the Control key, such as rendering and the browser, inspector and timeline index toggles, are left out because packs cannot send Control on Mac. Bindings follow the Keyboard shortcuts chapter of the Final Cut Pro User Guide."
 }

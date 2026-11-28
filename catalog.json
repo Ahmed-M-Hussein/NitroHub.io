@@ -94,7 +94,7 @@
       "added": "2026-11-28",
       "updated": "2026-11-28",
       "sources": [
-        "https://affinity.help/photo2/en-US.lproj/index.html"
+        "https://affinity.help/photo2/en-US.lproj/pages/Workspace/shortcuts.html"
       ],
       "assumptions": "Affinity Photo 2 (version 2) with the default shortcuts in the Photo persona on Windows and Mac; Affinity Photo must be focused. Ctrl on Windows maps to Command on Mac and Alt to Option, so no Mac overrides are needed. Not checked against Affinity Photo 1 or the later all-in-one Affinity app, whose shortcuts may differ. Redo is left out because its default differs between Windows and Mac.",
       "verification": {
@@ -563,7 +563,7 @@
       "added": "2026-11-28",
       "updated": "2026-11-28",
       "sources": [
-        "https://support.apple.com/guide/final-cut-pro/welcome/mac"
+        "https://support.apple.com/guide/final-cut-pro/keyboard-shortcuts-ver90ba5929/mac"
       ],
       "assumptions": "Final Cut Pro 10.6 or later, including 11, on macOS with the default command set; Final Cut Pro must be the focused app. Shortcuts that need the Control key, such as rendering and the browser, inspector and timeline index toggles, are left out because packs cannot send Control on Mac. Bindings follow the Keyboard shortcuts chapter of the Final Cut Pro User Guide.",
       "verification": {
@@ -742,7 +742,7 @@
       "added": "2026-11-28",
       "updated": "2026-11-28",
       "sources": [
-        "https://support.apple.com/guide/imovie/welcome/mac"
+        "https://support.apple.com/guide/imovie/keyboard-shortcuts-movd9d8f91e8/mac"
       ],
       "assumptions": "iMovie 10 on macOS with its default shortcuts; iMovie must be the focused app with a project open. Shortcuts that need the Control key are left out because packs cannot send Control on Mac. Bindings follow the Keyboard shortcuts chapter of the iMovie User Guide for Mac.",
       "verification": {

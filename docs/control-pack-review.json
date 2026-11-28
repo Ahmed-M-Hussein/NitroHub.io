@@ -39,7 +39,7 @@
       "windows",
       "mac"
     ],
-    "source": "https://affinity.help/photo2/en-US.lproj/index.html",
+    "source": "https://affinity.help/photo2/en-US.lproj/pages/Workspace/shortcuts.html",
     "notes": "Affinity Photo 2 default shortcuts in the Photo persona; Windows Ctrl and Alt map to Command and Option.",
     "changes": [
       "New pack (US-44, Sprint 3)"
@@ -312,7 +312,7 @@
     "platforms": [
       "mac"
     ],
-    "source": "https://support.apple.com/guide/final-cut-pro/welcome/mac",
+    "source": "https://support.apple.com/guide/final-cut-pro/keyboard-shortcuts-ver90ba5929/mac",
     "notes": "Final Cut Pro default command set on macOS. Control-key shortcuts (render, browser and inspector toggles) are left out because the format cannot send Control.",
     "changes": [
       "New pack (US-42, Sprint 3)"
@@ -412,7 +412,7 @@
     "platforms": [
       "mac"
     ],
-    "source": "https://support.apple.com/guide/imovie/welcome/mac",
+    "source": "https://support.apple.com/guide/imovie/keyboard-shortcuts-movd9d8f91e8/mac",
     "notes": "iMovie 10 default shortcuts on macOS; a project must be open and focused.",
     "changes": [
       "New pack (US-42, Sprint 3)"

@@ -22,7 +22,7 @@
   "added": "2026-11-28",
   "updated": "2026-11-28",
   "sources": [
-    "https://affinity.help/photo2/en-US.lproj/index.html"
+    "https://affinity.help/photo2/en-US.lproj/pages/Workspace/shortcuts.html"
   ],
   "assumptions": "Affinity Photo 2 (version 2) with the default shortcuts in the Photo persona on Windows and Mac; Affinity Photo must be focused. Ctrl on Windows maps to Command on Mac and Alt to Option, so no Mac overrides are needed. Not checked against Affinity Photo 1 or the later all-in-one Affinity app, whose shortcuts may differ. Redo is left out because its default differs between Windows and Mac."
 }
