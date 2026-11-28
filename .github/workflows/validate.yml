@@ -2,7 +2,7 @@ name: Validate packs
 
 on:
   pull_request:
-    paths: ['packs/**', 'tools/**', 'pack-schema.js']
+    paths: ['packs/**', 'tools/**', 'pack-schema.js', '.github/workflows/validate.yml']
 
 permissions:
   contents: read
@@ -10,10 +10,19 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Validate every pack and run the catalogue quality gate
         run: node tools/build-catalog.mjs --validate
+      - name: Compare with the base branch (Tested in app, baseline ratchet)
+        # Values from the event are passed through env, never interpolated into the script.
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node tools/check-pack-changes.mjs --base "origin/$BASE_REF"

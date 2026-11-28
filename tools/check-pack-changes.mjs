@@ -1,0 +1,96 @@
+// Pull request check: compares packs/ with the base branch (US-29, US-30, US-28 ratchet).
+// Usage: node tools/check-pack-changes.mjs --base <git ref> [--author <github login>]
+//   --base    the branch the pull request merges into, for example origin/main
+//   --author  the pull request author; defaults to the PR_AUTHOR environment variable
+// Run it from the repository root (it reads git and packs/ in the current directory).
+// The maintainers list is read from the base ref, so a pull request cannot add its own author.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolve, dirname } from 'node:path';
+import { checkPackChanges } from './lib/pack-changes.mjs';
+
+export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const lf = (s) => (s === null ? null : s.replace(/\r\n/g, '\n'));
+const PACK = /^packs\/([a-z0-9][a-z0-9-]{0,47})\.(nitrohub-pack|meta)\.json$/;
+
+function git(base, args) {
+  const r = spawnSync('git', args, { cwd: base, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.error) throw r.error;
+  return r;
+}
+
+/** File text at a git ref, or null when the file does not exist there. */
+export function showAt(base, ref, path) {
+  const r = git(base, ['show', `${ref}:${path}`]);
+  return r.status === 0 ? lf(r.stdout) : null;
+}
+
+const parse = (text, where) => {
+  if (text === null) return null;
+  try { return JSON.parse(text); } catch (error) { throw new Error(`${where} is not valid JSON (${error.message})`); }
+};
+
+function collect(paths, read, where) {
+  const out = new Map();
+  for (const p of paths) {
+    const m = p.match(PACK);
+    if (!m) continue;
+    const entry = out.get(m[1]) ?? { pack: null, meta: null };
+    if (m[2] === 'nitrohub-pack') entry.pack = read(p);
+    else entry.meta = parse(read(p), `${where} ${p}`);
+    out.set(m[1], entry);
+  }
+  return out;
+}
+
+/** Packs at a git ref. */
+export function packsAt(base, ref) {
+  const r = git(base, ['ls-tree', '-r', '--name-only', ref, '--', 'packs']);
+  if (r.status !== 0) throw new Error(`cannot read ${ref}: ${r.stderr.trim()}`);
+  return collect(r.stdout.split('\n').filter(Boolean), (p) => showAt(base, ref, p), ref);
+}
+
+/** Packs in the working tree. */
+export function packsInTree(base) {
+  const read = (p) => lf(readFileSync(resolve(base, p), 'utf8'));
+  return collect(readdirSync(resolve(base, 'packs')).map((f) => `packs/${f}`), read, 'working tree');
+}
+
+const readTree = (base, path) => (existsSync(resolve(base, path)) ? lf(readFileSync(resolve(base, path), 'utf8')) : null);
+
+/** Gathers both sides and runs the rules. Returns { errors, warnings }. */
+export function runCheck({ base = root, ref, author }) {
+  const warnings = [];
+  let maintainersText = showAt(base, ref, 'tools/maintainers.json');
+  if (maintainersText === null) {
+    warnings.push(`tools/maintainers.json is not on ${ref}; using the working tree copy (first introduction)`);
+    maintainersText = readTree(base, 'tools/maintainers.json');
+  }
+  const input = {
+    base: packsAt(base, ref),
+    head: packsInTree(base),
+    author,
+    maintainers: new Set(parse(maintainersText, 'tools/maintainers.json')?.maintainers ?? []),
+    baseBaseline: parse(showAt(base, ref, 'tools/quality-baseline.json'), `${ref} tools/quality-baseline.json`),
+    headBaseline: parse(readTree(base, 'tools/quality-baseline.json'), 'tools/quality-baseline.json'),
+    baseChangelog: parse(showAt(base, ref, 'packs/changelog.json'), `${ref} packs/changelog.json`),
+    headChangelog: parse(readTree(base, 'packs/changelog.json'), 'packs/changelog.json'),
+  };
+  return { errors: checkPackChanges(input), warnings };
+}
+
+export function parseArgs(argv, env = process.env) {
+  const value = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
+  return { ref: value('--base'), author: value('--author') || env.PR_AUTHOR || '' };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { ref, author } = parseArgs(process.argv.slice(2));
+  if (!ref) { console.error('Usage: node tools/check-pack-changes.mjs --base <git ref> [--author <login>]'); process.exit(2); }
+  let result;
+  try { result = runCheck({ base: process.cwd(), ref, author }); } catch (error) { console.error(`check-pack-changes: ${error.message}`); process.exit(1); }
+  for (const w of result.warnings) console.warn(`Warning: ${w}`);
+  if (result.errors.length) { console.error(`Pack changes need attention:\n- ${result.errors.join('\n- ')}`); process.exit(1); }
+  console.log(`Pack changes against ${ref} are complete.`);
+}

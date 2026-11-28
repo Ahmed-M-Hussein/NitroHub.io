@@ -53,6 +53,17 @@ The category list itself and the verification level are enforced by validation, 
 
 Failures that existed when the gate was introduced are listed by rule in `tools/quality-baseline.json`. The gate fails on any failure that is not listed, and also when a listed failure has been fixed but its entry is still there ("remove fixed entry from baseline"). Never add entries; pull requests may only remove them. `node tools/build-catalog.mjs --validate --release` fails while the baseline is not empty; it must be empty before Release 1.
 
+## Verification levels and "Tested in app"
+
+Every pack in `catalog.json` has `verification.level`:
+
+- `schema-validated`: set automatically for every published pack (all published packs pass validation).
+- `tested-in-app`: only when the meta file has at least one `verification.tested` record (platform, date and app version), added by a maintainer after using the pack in the NitroHub app. Records are per platform (`mac` or `windows`), and the platform must be one the pack supports.
+
+The level is derived and never raised automatically: a hand-written `level` that does not match the records fails validation. `untested` is not used for marketplace packs; it only describes packs outside the marketplace, such as generator exports (OI-7, assumed as proposed in the BRD).
+
+The "Validate packs" workflow runs `node tools/check-pack-changes.mjs --base origin/<base branch>` with the pull request author. Adding, changing or removing a `tested` record, or a `minControlsJustification`, fails with "only a maintainer can record Tested in app" unless the author is in `tools/maintainers.json` on the base branch. Run it locally with `--author <your login>`.
+
 
 ## Original version 1 submission reference
 
