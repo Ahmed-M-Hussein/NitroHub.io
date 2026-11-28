@@ -39,6 +39,20 @@ Marketplace metadata lives only in `packs/<id>.meta.json` and is copied into `ca
 }
 ```
 
+## Catalogue quality gate
+
+`node tools/build-catalog.mjs` (every mode) also runs the quality gate (BR-29). Each published pack needs:
+
+- a description that is present, not the generic "Controls and shortcuts for ..." template, unique, and 1 to 3 sentences (`description-*`)
+- 2 or more tags (`tags-min`), a version (`version-missing`) and an updated date (`updated-missing`)
+- 8 or more meaningful top-level controls (`min-controls`). A group counts as one; a control whose label or binding repeats an earlier one does not count. A pack below 8 needs an approved `minControlsJustification`
+- for a Windows-only pack, a `platformNote`, unless it is on the BR-20 Mac-keymap list in `tools/quality-config.json` (`windows-only-note`)
+- every category holds 2 or more packs (`category-size`)
+
+The category list itself and the verification level are enforced by validation, not by the gate.
+
+Failures that existed when the gate was introduced are listed by rule in `tools/quality-baseline.json`. The gate fails on any failure that is not listed, and also when a listed failure has been fixed but its entry is still there ("remove fixed entry from baseline"). Never add entries; pull requests may only remove them. `node tools/build-catalog.mjs --validate --release` fails while the baseline is not empty; it must be empty before Release 1.
+
 
 ## Original version 1 submission reference
 

@@ -1,9 +1,12 @@
 import schema from '../pack-schema.js';
 // Validates every pack in packs/ against the pack marketplace contract and writes catalog.json.
-// Usage: node tools/build-catalog.mjs [--check | --validate]
+// Usage: node tools/build-catalog.mjs [--check | --validate] [--release]
 //   (no flag)   validate and rewrite catalog.json
 //   --check     validate and fail if catalog.json is out of date
 //   --validate  validate only, never touches catalog.json (used for pull requests)
+//   --release   also fail while tools/quality-baseline.json lists any failure (Release 1 needs it empty)
+// Every mode runs the catalogue quality gate (US-28): a failure not listed in the baseline fails,
+// and so does a baseline entry that has been fixed but not removed (ratchet).
 // Optional metadata (US-27) is validated from packs/<id>.meta.json and copied into catalog.json.
 // Pack files and pack-schema.js are unchanged by it (OI-9, NFR-13).
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
@@ -11,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { ID, validateMeta, catalogFields } from './lib/pack-meta.mjs';
+import { evaluateQuality, applyBaseline } from './lib/quality.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -75,6 +79,14 @@ export function buildCatalog(base = root) {
   return { packs, errors, records: raw, vocab };
 }
 
+/** Runs the quality gate on validated records. Returns { errors, tolerated, baselineSize }. */
+export function qualityGate(records, base = root, { release = false } = {}) {
+  const config = readJson(resolve(base, 'tools', 'quality-config.json'));
+  const baselinePath = resolve(base, 'tools', 'quality-baseline.json');
+  const baseline = existsSync(baselinePath) ? readJson(baselinePath) : { failures: {} };
+  return applyBaseline(evaluateQuality(records, config), baseline, { release });
+}
+
 export const catalogText = (packs) => JSON.stringify({ version: 1, packs }, null, 2) + '\n';
 
 /** Runs the command line. Returns { code, out, err } so tests can call it without a child process. */
@@ -83,10 +95,17 @@ export function run(args, base = root) {
   const err = [];
   const check = args.includes('--check');
   const validateOnly = args.includes('--validate');
-  let result;
-  try { result = buildCatalog(base); } catch (error) { return { code: 1, out, err: [`Catalog invalid: ${error.message}`] }; }
-  const { packs, errors } = result;
-  if (errors.length) return { code: 1, out, err: [`Catalog invalid:\n- ${errors.join('\n- ')}`] };
+  const release = args.includes('--release');
+  let result, gate;
+  try {
+    result = buildCatalog(base);
+    if (result.errors.length) return { code: 1, out, err: [`Catalog invalid:\n- ${result.errors.join('\n- ')}`] };
+    gate = qualityGate(result.records, base, { release });
+  } catch (error) { return { code: 1, out, err: [`Catalog invalid: ${error.message}`] }; }
+  const { packs } = result;
+  if (gate.errors.length) return { code: 1, out, err: [`Quality gate failed:\n- ${gate.errors.join('\n- ')}`] };
+  if (gate.tolerated.length) out.push(`Quality gate passed with ${gate.tolerated.length} known failure${gate.tolerated.length === 1 ? '' : 's'} in tools/quality-baseline.json (must be empty before Release 1).`);
+  else out.push('Quality gate passed with an empty baseline.');
   if (validateOnly) { out.push(`Validated ${packs.length} packs.`); return { code: 0, out, err }; }
   const next = catalogText(packs);
   const target = resolve(base, 'catalog.json');

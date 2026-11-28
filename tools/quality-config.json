@@ -1,0 +1,6 @@
+{
+  "about": "Settings for the catalogue quality gate (US-28, BR-29). macKeymapPlanned lists the 16 Windows-only packs that get a Mac keymap under BR-20 (Sprint 8); until then they need no platformNote. The other Windows-only packs need a platformNote (US-41).",
+  "minControls": 8,
+  "genericDescriptionPrefix": "Controls and shortcuts for",
+  "macKeymapPlanned": ["androidstudio", "cursor", "edge", "excel", "firefox", "githubdesktop", "jetbrains", "outlook", "powerpoint", "sublime", "teams", "vlc", "vscode", "whatsapp", "word", "zoom"]
+}

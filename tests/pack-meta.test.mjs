@@ -38,6 +38,7 @@ test('Scenario: Pack with new fields is published to the catalogue (pack bytes a
   run([], site.dir);
   const oldEntry = site.json('catalog.json').packs.find((p) => p.id === 'zoom');
   site.meta('zoom', (m) => ({ ...m, tags: ['meetings', 'chat', 'voice-chat'], version: '1.2.0', updated: '2026-12-01', verification: { level: 'schema-validated' } }));
+  site.unbaseline('zoom', 'tags-min', 'version-missing', 'updated-missing'); // fixed failures leave the baseline (US-28)
   const r = run([], site.dir);
   assert.equal(r.code, 0, r.err.join('\n'));
   const entry = site.json('catalog.json').packs.find((p) => p.id === 'zoom');
