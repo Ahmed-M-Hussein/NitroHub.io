@@ -1,0 +1,26 @@
+{
+  "about": "Visitor-facing \"NitroDeck\" references that are allowed, with the reason (US-1, BR-13). Matching is case-insensitive on the URL or word that contains the old name. Anything not listed here fails tests/old-name.test.mjs (and the US-4 site-consistency check).",
+  "entries": [
+    {
+      "match": "github.com/Ahmed-M-Hussein/NitroDeck/releases",
+      "status": "pending OI-1",
+      "reason": "The single configured app releases URL (site-facts.json releasesUrl). It stays on the old repository path until OI-1 confirms whether the app repository was renamed or redirects. Release blocker until then."
+    },
+    {
+      "match": "github.com/Ahmed-M-Hussein/NitroDeck.io",
+      "status": "intentional",
+      "reason": "The site repository URL (site-facts.json siteRepoUrl). BR-13 keeps it as is unless OI-1 decides otherwise."
+    },
+    {
+      "match": "ahmed-m-hussein.github.io/NitroDeck.io",
+      "status": "intentional",
+      "reason": "The live GitHub Pages address, which is derived from the site repository name (BR-16: no custom domain)."
+    },
+    {
+      "match": "github.com/Ahmed-M-Hussein/NitroDeck.git",
+      "file": "docs/feature-guide.md",
+      "status": "pending US-15",
+      "reason": "Developer build instructions in the feature guide. US-15 replaces them with the \"For developers\" link (D-15)."
+    }
+  ]
+}
