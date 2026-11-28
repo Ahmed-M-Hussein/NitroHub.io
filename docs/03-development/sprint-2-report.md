@@ -383,3 +383,44 @@ The two Node processes said to be hung (PIDs 28180 and 29592) were not running d
 - `developerTermsInScript()` uses a lexical scan (comments and string literals). A regular-expression literal that contains a quote could confuse it. The three scanned files have none.
 - `parseTags()` reads attribute values raw (entities not decoded), as the previous rules did.
 - The workflow YAML was reviewed and checked by tests, but it has not run on GitHub yet. The first run is on the next pull request.
+
+## Fix loop 2 (2026-11-28)
+
+Input: the re-audit after fix loop 1 in `docs/05-security/sprint-2-security-report.md` (SEC-8, SEC-9) and section 7 of `docs/04-testing/sprint-2-test-report.md` (DEF-5). Branch `sprint/2`, on top of `0fc982a`. No dependency added, nothing downloaded, nothing pushed.
+
+### Fixes
+
+| Item | Commit | Change | Files |
+|---|---|---|---|
+| SEC-8 (Low) | `18e1376` | Bootstrap mode no longer runs any pull request code. When `origin/<base>` has no base-side gate, the "Check out the base branch's gate tools" step prints a `::warning::` and an `::error::` and exits 1, so the later steps are skipped. `GATE_BOOTSTRAP` and the `if:`-guarded "Refuse an untrusted result" step are removed; no step decision depends on `$GITHUB_ENV` any more. | `.github/workflows/validate.yml`, `tests/integration/validate-workflow.test.mjs`, `tests/integration/base-tools-cli.test.mjs` |
+| SEC-9 (Info) | `c5e56b2` | New `tools/lib/regular-file.mjs` (`pathKind` uses `lstatSync`, never follows links). `build-catalog.mjs` and `check-pack-changes.mjs` check `packs/` (the folder itself and every entry) and `tools/quality-baseline.json` before reading anything. A link is rejected with `<path> is a symbolic link; only regular files are accepted (SEC-9)`; a folder with `<path> is a folder; ...`; `packs/` as a link with `packs/ is a symbolic link; only a real folder is accepted (SEC-9)`. The link target is never read, so no excerpt of it can reach the job log. | `tools/lib/regular-file.mjs` (new), `tools/build-catalog.mjs`, `tools/check-pack-changes.mjs`, `tests/regular-files.test.mjs` (new) |
+| DEF-5 (Low) | `8adb0a6` | `MotionFilm.cs:165` and `build-film.ps1:60` now draw `ahmed-m-hussein.github.io/NitroHub.io/`. `check-site.mjs` (and so `site.yml`) also scans the text sources of `docs/video-production` for the old name: recursive, by extension (`.md .txt .cs .ps1 .psm1 .py .sh .js .mjs .json .csv .srt .vtt .yml .yaml .html .css`); `.pyc` and media are skipped. The folder is optional, so site copies without it still pass. | `docs/video-production/MotionFilm.cs`, `docs/video-production/build-film.ps1`, `tools/check-site.mjs`, `tests/old-name.test.mjs`, `tests/site-check.test.mjs` |
+
+New tests:
+
+- `validate-workflow.test.mjs`: the bootstrap test now expects the base-tools step to fail with both messages and Validate/Compare to be skipped. New test "PR tools that write GATE_BOOTSTRAP=0 to $GITHUB_ENV cannot make the job pass": the PR's `build-catalog.mjs` and `check-pack-changes.mjs` append `GATE_BOOTSTRAP=0` (and a `GATE_TOOLS` override) to `$GITHUB_ENV`, write a marker file and exit 0. For both bootstrap bases the job fails and the marker is never written; with a gated base the base copies run and the marker is never written either. Checked against the old `validate.yml`: the new test fails there (the job succeeded), so it reproduces the re-audit exploit.
+- `regular-files.test.mjs` (10 tests): links in place of a pack, meta, changelog or baseline file, a folder under `packs/` and `packs/` itself as a link, for both tools. Links are made as directory junctions, which need no privilege on Windows and are reported by `lstat` as links. Two tests use real file symlinks with a target containing a marker string that must not appear in the output; they are **skipped on this machine** ("the OS does not allow creating file symbolic links for this user", EPERM without Developer Mode) and run on the Linux CI runner.
+- `site-check.test.mjs` (2) and `old-name.test.mjs` (1) for DEF-5: the committed video sources pass; putting the old addresses back into the `.cs` and `.ps1` fails check-site with file and line; a `.pyc` containing the old name is not scanned.
+
+### Tests and checks
+
+| Command | Result |
+|---|---|
+| `node --test --experimental-test-coverage --test-coverage-exclude="tests/**" "tests/**/*.test.mjs"` | **241 tests: 239 pass, 0 fail, 2 skipped (file symlinks, see above), 0 todo** (90 s). Before: 218. Line coverage 98.28% overall; `build-catalog.mjs` 100%, `check-pack-changes.mjs` 100%, `regular-file.mjs` 97.96% (the rethrow of a non-ENOENT lstat error), `check-site.mjs` 92.06% (lines 117-126, the CLI entry block run as a child process) |
+| `node tools/build-catalog.mjs --check` / `--validate --root .` | exit 0 (217 baseline entries tolerated) |
+| `node tools/check-pack-changes.mjs --base main --author Ahmed-M-Hussein` | exit 0 (warning: `main` has no `tools/maintainers.json` yet, as expected) |
+| `node tools/check-site.mjs` | exit 0, 15 release-blocker warnings (now including the video sources in the old-name scan) |
+| `node tools/sync-facts.mjs --check`, `node tools/sync-layout.mjs --check` | exit 0 |
+
+The Node processes PIDs 28180 and 29592 (the hung test runners QA reported as O-11) are **still running** on this machine. They were not touched, as instructed, and did not affect these runs (all runs use their own temporary copies). Please end them when convenient.
+
+### Question for the maintainer (not changed)
+
+`docs/video-production/__pycache__/render-film.cpython-315.pyc` is committed (it came from `main`, `ec94e77`). It is a compiled Python cache file and should normally not be in git. It was **not deleted**. Should it be removed with `git rm --cached` and `__pycache__/` added to `.gitignore`? The old-name check skips it because it is binary. It is also stale: it still holds the strings `NitroDeck.io` and `output/nitrodeck-film`, which `render-film.py` no longer contains.
+
+### Known limitations after fix loop 2
+
+- Bootstrap mode gives no feedback on the pack contents: a PR against a base without the gate just fails. This is the intended trade-off of SEC-8 option (a). Merging `sprint/2` by review ends bootstrap mode.
+- The SEC-9 file-symlink tests are skipped on Windows without Developer Mode; the same code paths are covered there by the junction tests.
+- The video-source scan picks files by extension. A new text type in that folder needs its extension added to `VIDEO_TEXT` in `tools/check-site.mjs`.
+- SEC-7 (branch protection, Code Owner review) is still a GitHub setting for the maintainer; a PR can still edit `validate.yml` itself until it is on.
