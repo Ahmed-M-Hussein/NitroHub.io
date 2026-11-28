@@ -21,7 +21,7 @@
   "updated": "2026-11-29",
   "sources": [
     "https://support.apple.com/guide/pixelmator-pro/pix71a3304c4/mac",
-    "https://pixelmator.com/support/guide/pixelmator-pro/1212"
+    "https://www.pixelmator.com/support/guide/pixelmator-pro/1212"
   ],
   "assumptions": "Pixelmator Pro 3 or later on macOS with the default keyboard shortcuts; Pixelmator Pro must be the focused app with an image open. Single-key tool shortcuts work only while no text or value field is being edited. Shortcuts that need the Control key, such as full screen, are left out because packs cannot send Control on Mac."
 }

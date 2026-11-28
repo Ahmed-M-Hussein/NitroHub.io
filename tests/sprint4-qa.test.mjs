@@ -27,7 +27,7 @@ after(() => { for (const s of sites.splice(0)) s.remove(); });
 const json = (f) => JSON.parse(read(f));
 const SPRINT4 = ['pixelmatorpro', 'gimp', 'safari', 'keynote', 'xcode', 'logicpro'];
 const HOST = {
-  pixelmatorpro: ['support.apple.com', 'pixelmator.com'], gimp: ['docs.gimp.org'], safari: ['support.apple.com'],
+  pixelmatorpro: ['support.apple.com', 'www.pixelmator.com'], gimp: ['docs.gimp.org'], safari: ['support.apple.com'],
   keynote: ['support.apple.com'], xcode: ['developer.apple.com'], logicpro: ['support.apple.com'],
 };
 
