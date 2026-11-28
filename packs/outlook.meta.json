@@ -1,6 +1,6 @@
 {
   "name": "Microsoft Outlook",
-  "category": "Microsoft Office",
+  "category": "Office and documents",
   "description": "Controls and shortcuts for Microsoft Outlook. Requires NitroHub pack v2.",
   "color": "#0F6CBD",
   "icon": "document",
@@ -14,5 +14,9 @@
     "olk"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "email",
+    "productivity"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "Task Manager",
-  "category": "Windows tools",
+  "category": "System tools",
   "description": "Controls and shortcuts for Task Manager. Requires NitroHub pack v2.",
   "color": "#2D2D2D",
   "icon": "settings",
@@ -12,5 +12,9 @@
     "Taskmgr"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "system",
+    "monitoring"
+  ]
 }

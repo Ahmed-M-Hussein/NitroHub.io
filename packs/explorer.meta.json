@@ -1,6 +1,6 @@
 {
   "name": "File Explorer",
-  "category": "Windows tools",
+  "category": "System tools",
   "description": "Controls and shortcuts for File Explorer. Requires NitroHub pack v2.",
   "color": "#E2A92A",
   "icon": "settings",
@@ -12,5 +12,9 @@
     "explorer"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "file-management",
+    "system"
+  ]
 }

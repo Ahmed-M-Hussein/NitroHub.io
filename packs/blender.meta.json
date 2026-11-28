@@ -1,6 +1,6 @@
 {
   "name": "Blender",
-  "category": "Creative",
+  "category": "Game development and 3D",
   "description": "Controls and shortcuts for Blender. Requires NitroHub pack v2.",
   "color": "#3A3A3A",
   "icon": "palette",
@@ -13,5 +13,9 @@
     "blender-launcher"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "3d",
+    "animation"
+  ]
 }

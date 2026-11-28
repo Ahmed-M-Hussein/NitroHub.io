@@ -1,6 +1,6 @@
 {
   "name": "Unreal Engine",
-  "category": "Game development",
+  "category": "Game development and 3D",
   "description": "Controls and shortcuts for Unreal Engine. Requires NitroHub pack v2.",
   "color": "#0D1117",
   "icon": "cube",
@@ -15,5 +15,9 @@
     "Epic Games Launcher"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "game-engine",
+    "3d"
+  ]
 }

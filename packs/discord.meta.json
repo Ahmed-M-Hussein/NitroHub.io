@@ -1,6 +1,6 @@
 {
   "name": "Discord",
-  "category": "Gaming and chat",
+  "category": "Communication",
   "description": "Controls and shortcuts for Discord. Requires NitroHub pack v2.",
   "color": "#5865F2",
   "icon": "gamepad",
@@ -12,5 +12,9 @@
     "Discord"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "chat",
+    "voice-chat"
+  ]
 }

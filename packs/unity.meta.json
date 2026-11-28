@@ -1,6 +1,6 @@
 {
   "name": "Unity",
-  "category": "Game development",
+  "category": "Game development and 3D",
   "description": "Controls and shortcuts for Unity. Requires NitroHub pack v2.",
   "color": "#222222",
   "icon": "cube",
@@ -14,5 +14,9 @@
     "Unity Editor"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "game-engine",
+    "3d"
+  ]
 }

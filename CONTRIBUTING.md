@@ -31,7 +31,7 @@ Marketplace metadata lives only in `packs/<id>.meta.json` and is copied into `ca
 
 ```json
 {
-  "name": "Zoom", "category": "Gaming and chat", "description": "...", "color": "#2D8CFF", "icon": "gamepad",
+  "name": "Zoom", "category": "Communication", "description": "...", "color": "#2D8CFF", "icon": "gamepad",
   "platforms": ["windows"], "match": ["Zoom"], "author": "NitroHub", "official": true,
   "tags": ["meetings", "voice-chat"], "version": "1.1.0", "added": "2026-11-01", "updated": "2026-12-01",
   "sources": ["https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050"],
@@ -50,6 +50,12 @@ Marketplace metadata lives only in `packs/<id>.meta.json` and is copied into `ca
 - every category holds 2 or more packs (`category-size`)
 
 The category list itself and the verification level are enforced by validation, not by the gate.
+
+## Categories and tags (US-33, BR-18)
+
+`category` must be one of the 13 categories in `CATEGORIES` (`tools/lib/pack-meta.mjs`): AI assistants, Audio and music, Browsers, Communication, Design and photo, Development, Game development and 3D, Gaming, Notes and tasks, Office and documents, Streaming and media, System tools, Video editing. Any other value fails validation. The marketplace builds its category chips from `catalog.json`, and `generator.js` offers the same list.
+
+Every pack needs 2 or more `tags` (at most 8) from `packs/tags.json`. To use a new tag or a new vendor documentation host, add it to `packs/tags.json` or `packs/source-domains.json` in its own pull request first: CI checks pull requests with the base branch's vocabularies and rules (SEC-1), so a new category, tag or host only takes effect after it is merged.
 
 Failures that existed when the gate was introduced are listed by rule in `tools/quality-baseline.json`. The gate fails on any failure that is not listed, and also when a listed failure has been fixed but its entry is still there ("remove fixed entry from baseline"). Never add entries; pull requests may only remove them. `node tools/build-catalog.mjs --validate --release` fails while the baseline is not empty; it must be empty before Release 1.
 
@@ -122,7 +128,7 @@ Rules, all checked automatically:
 ```json
 {
   "name": "Affinity Photo",
-  "category": "Community",
+  "category": "Design and photo",
   "description": "Layers, selections and view shortcuts for Affinity Photo.",
   "color": "#1B72BE",
   "icon": "palette",
@@ -132,7 +138,7 @@ Rules, all checked automatically:
 }
 ```
 
-Use the `Community` category for new packs. `official` is reserved for NitroHub packs and is ignored on community submissions.
+Pick the closest of the 13 categories (there is no separate community category, D-11). `official` is reserved for NitroHub packs and is ignored on community submissions.
 
 ## Easiest way: the pack generator
 

@@ -1,6 +1,6 @@
 {
   "name": "Todoist",
-  "category": "Notes and documents",
+  "category": "Notes and tasks",
   "description": "Controls and shortcuts for Todoist. Requires NitroHub pack v2.",
   "color": "#E44332",
   "icon": "notes",
@@ -12,5 +12,9 @@
     "Todoist"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "tasks",
+    "productivity"
+  ]
 }

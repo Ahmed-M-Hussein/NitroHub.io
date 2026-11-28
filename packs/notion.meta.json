@@ -1,6 +1,6 @@
 {
   "name": "Notion",
-  "category": "Notes and documents",
+  "category": "Notes and tasks",
   "description": "Controls and shortcuts for Notion. Requires NitroHub pack v2.",
   "color": "#2B2B2B",
   "icon": "notes",
@@ -12,5 +12,9 @@
     "Notion"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "notes",
+    "productivity"
+  ]
 }

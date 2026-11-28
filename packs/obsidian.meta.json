@@ -1,6 +1,6 @@
 {
   "name": "Obsidian",
-  "category": "Notes and documents",
+  "category": "Notes and tasks",
   "description": "Controls and shortcuts for Obsidian. Requires NitroHub pack v2.",
   "color": "#6C31E3",
   "icon": "notes",
@@ -12,5 +12,9 @@
     "Obsidian"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "notes",
+    "writing"
+  ]
 }

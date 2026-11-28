@@ -13,5 +13,9 @@
     "vlc"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "media-playback",
+    "keyboard-heavy"
+  ]
 }

@@ -64,7 +64,7 @@ test('Scenario: Tested in app needs a maintainer (command line, author from PR_A
 
 test('Scenario: Level is never raised automatically', () => {
   const ctx = { tags: new Set(), sources: [], maintainers: new Set(), macPacks: new Set() };
-  const meta = { name: 'X', category: 'AI', description: 'X.', color: '#000000', platforms: ['windows'], author: 'NitroHub' };
+  const meta = { name: 'X', category: 'AI assistants', description: 'X.', color: '#000000', platforms: ['windows'], author: 'NitroHub' };
   assert.match(validateMeta('x', { ...meta, verification: { level: 'tested-in-app' } }, ctx).join(), /does not match the records; the level is derived \(schema-validated\)/);
   assert.match(validateMeta('x', { ...meta, verification: { level: 'untested' } }, ctx).join(), /"untested" is not used for marketplace packs \(OI-7\)/);
   assert.match(validateMeta('x', { ...meta, verification: { level: 'gold' } }, ctx).join(), /must be schema-validated or tested-in-app/);
@@ -84,7 +84,7 @@ test('a maintainer-recorded test raises the level to tested-in-app, per platform
 
 test('tested records: structure is validated', () => {
   const ctx = { tags: new Set(), sources: [], maintainers: new Set(), macPacks: new Set() };
-  const meta = { name: 'X', category: 'AI', description: 'X.', color: '#000000', platforms: ['windows', 'mac'], author: 'NitroHub' };
+  const meta = { name: 'X', category: 'AI assistants', description: 'X.', color: '#000000', platforms: ['windows', 'mac'], author: 'NitroHub' };
   const e = (verification) => validateMeta('x', { ...meta, verification }, ctx).join('\n');
   assert.match(e('yes'), /meta\.verification must be an object/);
   assert.match(e({ tested: 'mac' }), /verification\.tested must be a list/);

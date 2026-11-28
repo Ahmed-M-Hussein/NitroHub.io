@@ -1,6 +1,6 @@
 {
   "name": "Canva",
-  "category": "Creative",
+  "category": "Design and photo",
   "description": "Controls and shortcuts for Canva. Requires NitroHub pack v2.",
   "color": "#00C4CC",
   "icon": "palette",
@@ -12,5 +12,9 @@
     "Canva"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "design",
+    "beginner-friendly"
+  ]
 }

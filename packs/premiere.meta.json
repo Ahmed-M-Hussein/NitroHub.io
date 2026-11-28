@@ -1,6 +1,6 @@
 {
   "name": "Adobe Premiere Pro",
-  "category": "Creative",
+  "category": "Video editing",
   "description": "Controls and shortcuts for Adobe Premiere Pro. Requires NitroHub pack v2.",
   "color": "#00005B",
   "icon": "palette",
@@ -15,5 +15,9 @@
     "Adobe Premiere Pro 2025"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "video-editing",
+    "keyboard-heavy"
+  ]
 }

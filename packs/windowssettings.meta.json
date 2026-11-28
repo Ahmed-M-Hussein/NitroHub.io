@@ -1,6 +1,6 @@
 {
   "name": "Windows Settings",
-  "category": "Windows tools",
+  "category": "System tools",
   "description": "Controls and shortcuts for Windows Settings. Requires NitroHub pack v2.",
   "color": "#0F6CBD",
   "icon": "settings",
@@ -11,5 +11,9 @@
     "Settings"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "system",
+    "productivity"
+  ]
 }

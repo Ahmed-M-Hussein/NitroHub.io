@@ -13,5 +13,9 @@
     "Docker"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "containers",
+    "coding"
+  ]
 }

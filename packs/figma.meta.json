@@ -1,6 +1,6 @@
 {
   "name": "Figma",
-  "category": "Creative",
+  "category": "Design and photo",
   "description": "Controls and shortcuts for Figma. Requires NitroHub pack v2.",
   "color": "#1E1E1E",
   "icon": "palette",
@@ -12,5 +12,9 @@
     "Figma"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "design",
+    "ui-design"
+  ]
 }

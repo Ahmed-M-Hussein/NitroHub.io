@@ -1,6 +1,6 @@
 {
   "name": "FL Studio",
-  "category": "Creative",
+  "category": "Audio and music",
   "description": "Controls and shortcuts for FL Studio. Requires NitroHub pack v2.",
   "color": "#F08A24",
   "icon": "palette",
@@ -15,5 +15,9 @@
     "FL Studio 2024"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "music-production",
+    "audio-editing"
+  ]
 }

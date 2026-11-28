@@ -14,5 +14,9 @@
     "wt"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "terminal",
+    "coding"
+  ]
 }

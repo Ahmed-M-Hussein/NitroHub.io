@@ -1,6 +1,6 @@
 {
   "name": "Xbox Game Bar",
-  "category": "Gaming and chat",
+  "category": "Gaming",
   "description": "Controls and shortcuts for Xbox Game Bar. Requires NitroHub pack v2.",
   "color": "#107C10",
   "icon": "gamepad",
@@ -13,5 +13,9 @@
     "GameBar"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "gaming",
+    "recording"
+  ]
 }

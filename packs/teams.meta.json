@@ -1,6 +1,6 @@
 {
   "name": "Microsoft Teams",
-  "category": "Microsoft Office",
+  "category": "Communication",
   "description": "Controls and shortcuts for Microsoft Teams. Requires NitroHub pack v2.",
   "color": "#5B5FC7",
   "icon": "document",
@@ -13,5 +13,9 @@
     "ms-teams"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "meetings",
+    "chat"
+  ]
 }

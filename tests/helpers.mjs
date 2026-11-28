@@ -23,3 +23,6 @@ export function i18nElements(html) {
 }
 
 export const textOf = (html) => html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+/** Number of packs in the committed catalogue source (packs/*.nitrohub-pack.json). */
+export const packCount = () => readdirSync(resolve(root, 'packs')).filter((f) => f.endsWith('.nitrohub-pack.json')).length;

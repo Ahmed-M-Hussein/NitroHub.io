@@ -1,6 +1,6 @@
 {
   "name": "Audacity",
-  "category": "Creative",
+  "category": "Audio and music",
   "description": "Controls and shortcuts for Audacity. Requires NitroHub pack v2.",
   "color": "#1E2A78",
   "icon": "palette",
@@ -12,5 +12,9 @@
     "Audacity"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "audio-editing",
+    "recording"
+  ]
 }

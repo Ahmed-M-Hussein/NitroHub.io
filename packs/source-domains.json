@@ -1,6 +1,7 @@
 {
   "about": "Vendor documentation hosts allowed in packs/<id>.meta.json \"sources\" (US-27, BR-22, NFR-4). Each entry is an exact host, or a host followed by a path prefix when the host is shared (for example github.com). Sources must use https. These URLs live only in the site-side meta file and catalog.json, never in pack files.",
   "allowed": [
+    "affinity.help",
     "code.visualstudio.com",
     "dev.epicgames.com",
     "developer.android.com",
@@ -23,6 +24,7 @@
     "manual.audacityteam.org",
     "npp-user-manual.org",
     "slack.com",
+    "support.apple.com",
     "support.claude.com",
     "support.discord.com",
     "support.google.com",

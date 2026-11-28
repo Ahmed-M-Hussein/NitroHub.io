@@ -1,6 +1,6 @@
 {
   "name": "Claude",
-  "category": "AI",
+  "category": "AI assistants",
   "description": "Controls and shortcuts for Claude. Requires NitroHub pack v2.",
   "color": "#C15F3C",
   "icon": "sparkle",
@@ -12,5 +12,9 @@
     "Claude"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "ai",
+    "writing"
+  ]
 }

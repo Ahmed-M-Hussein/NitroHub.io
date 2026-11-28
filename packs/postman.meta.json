@@ -12,5 +12,9 @@
     "Postman"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "api-testing",
+    "coding"
+  ]
 }

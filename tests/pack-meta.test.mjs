@@ -8,14 +8,14 @@ import {
   BASE_FIELDS, OPTIONAL_FIELDS, LEVELS,
 } from '../tools/lib/pack-meta.mjs';
 import { run, loadVocabulary } from '../tools/build-catalog.mjs';
-import { read } from './helpers.mjs';
+import { read, packCount } from './helpers.mjs';
 import { makePackSite, removePackSites } from './pack-site.mjs';
 
 after(removePackSites);
 const require = createRequire(import.meta.url);
 const vocab = loadVocabulary();
 const ctx = { ...vocab, macPacks: new Set(['chrome', 'slack']) };
-const base = () => ({ name: 'Zoom', category: 'Gaming and chat', description: 'Meeting controls.', color: '#2D8CFF', icon: 'gamepad', platforms: ['windows', 'mac'], match: ['Zoom'], author: 'NitroHub', official: true });
+const base = () => ({ name: 'Zoom', category: 'Communication', description: 'Meeting controls.', color: '#2D8CFF', icon: 'gamepad', platforms: ['windows', 'mac'], match: ['Zoom'], author: 'NitroHub', official: true });
 const errorsFor = (patch) => validateMeta('zoom', { ...base(), ...patch }, ctx);
 const full = () => ({
   tags: ['meetings', 'chat', 'voice-chat'], version: '1.2.0', added: '2026-11-01', updated: '2026-12-01',
@@ -26,10 +26,11 @@ const full = () => ({
 test('Scenario: Pack without new fields stays valid', () => {
   assert.deepEqual(validateMeta('zoom', base(), ctx), []);
   const site = makePackSite();
-  for (const f of ['zoom', 'docker', 'excel']) assert.deepEqual(Object.keys(site.json(`packs/${f}.meta.json`)).sort(), [...BASE_FIELDS].sort(), `${f} has only the original fields`);
+  // US-33 gave every existing pack its tags; the other optional fields come with US-31 (backfill).
+  for (const f of ['zoom', 'docker', 'excel']) assert.deepEqual(Object.keys(site.json(`packs/${f}.meta.json`)).sort(), [...BASE_FIELDS, 'tags'].sort(), `${f} has only the original fields and tags`);
   const r = run(['--validate'], site.dir);
   assert.equal(r.code, 0, r.err.join('\n'));
-  assert.match(r.out.join('\n'), /Validated 50 packs/);
+  assert.match(r.out.join('\n'), new RegExp(`Validated ${packCount()} packs`));
 });
 
 test('Scenario: Pack with new fields is published to the catalogue (pack bytes and SHA-256 unchanged)', () => {

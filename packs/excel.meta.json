@@ -1,6 +1,6 @@
 {
   "name": "Microsoft Excel",
-  "category": "Microsoft Office",
+  "category": "Office and documents",
   "description": "Controls and shortcuts for Microsoft Excel. Requires NitroHub pack v2.",
   "color": "#217346",
   "icon": "document",
@@ -13,5 +13,9 @@
     "EXCEL"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "spreadsheets",
+    "documents"
+  ]
 }

@@ -5,8 +5,12 @@
 // pack-schema.js are not changed, so released agents never see them (OI-9, NFR-13, BR-32).
 // Every field is optional; a meta file with only the original fields stays valid.
 
-/** Current marketplace categories. US-33 replaces this list with the 13 BR-18 categories. */
-export const CATEGORIES = ['Development', 'Creative', 'Gaming and chat', 'Microsoft Office', 'Notes and documents', 'Windows tools', 'Browsers', 'AI', 'Streaming and media', 'Game development', 'Community'];
+/**
+ * The 13 marketplace categories (US-33, BR-18, D-10; OI-4 accepted). "Community" is gone (D-11).
+ * The marketplace builds its category chips from catalog.json, so this list is the only copy the
+ * gate uses; generator.js mirrors it for personal packs.
+ */
+export const CATEGORIES = Object.freeze(['AI assistants', 'Audio and music', 'Browsers', 'Communication', 'Design and photo', 'Development', 'Game development and 3D', 'Gaming', 'Notes and tasks', 'Office and documents', 'Streaming and media', 'System tools', 'Video editing']);
 
 /** Fields every meta file had before Sprint 2. */
 export const BASE_FIELDS = ['name', 'category', 'description', 'color', 'icon', 'platforms', 'match', 'author', 'official'];

@@ -12,5 +12,9 @@
     "Spotify"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "media-playback",
+    "music"
+  ]
 }

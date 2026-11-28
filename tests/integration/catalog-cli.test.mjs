@@ -10,6 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { makePrRepo, removePrRepos, qaShortcuts } from './pr-repo.mjs';
 import { repo } from './site-copy.mjs';
+import { packCount } from '../helpers.mjs';
 
 after(removePrRepos);
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -27,17 +28,20 @@ function addPack(r, id, { controls = 12, description = 'Start, stop and review Q
 
 // ---------------------------------------------------------------- US-27
 
-test('US-27 Scenario: Pack without new fields stays valid (all 50 committed meta files, CLI)', () => {
-  const metas = readdirSync(join(repo, 'packs')).filter((f) => f.endsWith('.meta.json'));
+test('US-27 Scenario: Pack without new fields stays valid (the 50 packs awaiting the US-31 backfill, CLI)', () => {
+  // US-33 (Sprint 3) gave every pack its tags; the 50 original packs have no other optional field
+  // until US-31. New packs (Sprint 3 onwards) carry the full metadata and are left out here.
+  const metas = readdirSync(join(repo, 'packs')).filter((f) => f.endsWith('.meta.json'))
+    .filter((f) => JSON.parse(readFileSync(join(repo, 'packs', f), 'utf8')).version === undefined);
   assert.equal(metas.length, 50);
   for (const f of metas) {
     const keys = Object.keys(JSON.parse(readFileSync(join(repo, 'packs', f), 'utf8')));
-    assert.deepEqual(keys.filter((k) => !ORIGINAL_FIELDS.includes(k)), [], `${f} has only the original fields`);
+    assert.deepEqual(keys.filter((k) => ![...ORIGINAL_FIELDS, 'tags'].includes(k)), [], `${f} has only the original fields and tags`);
   }
   const r = makePrRepo();
   const v = r.run('build-catalog.mjs', ['--validate']);
   assert.equal(v.code, 0, v.all);
-  assert.match(v.out, /Validated 50 packs\./);
+  assert.match(v.out, new RegExp(`Validated ${packCount()} packs\\.`));
 });
 
 test('US-27 Scenario: Pack with new fields is published to the catalogue; pack bytes and SHA-256 unchanged', () => {
@@ -118,7 +122,7 @@ test('US-28 Scenario: Complete pack passes (unique description, category, 3 tags
   addPack(r, 'qaapp');
   const v = r.run('build-catalog.mjs', ['--validate']);
   assert.equal(v.code, 0, v.all);
-  assert.match(v.out, /Validated 51 packs\./);
+  assert.match(v.out, new RegExp(`Validated ${packCount() + 1} packs\\.`));
   assert.equal(r.run('build-catalog.mjs').code, 0);
   const entry = r.json('catalog.json').packs.find((p) => p.id === 'qaapp');
   assert.equal(entry.verification.level, 'schema-validated');
@@ -202,20 +206,21 @@ test('US-28 rules beyond the scenarios: tags, version, date, duplicate, sentence
   assert.match(rel.err, /baseline must be empty for a release/);
 });
 
-test('US-28 ratchet: the committed baseline matches today\'s failures exactly (217 entries, BR-19 thin list)', () => {
+test('US-28 ratchet: the committed baseline matches today\'s failures exactly (167 entries after US-33, BR-19 thin list)', () => {
   const b = JSON.parse(readFileSync(join(repo, 'tools', 'quality-baseline.json'), 'utf8')).failures;
   const total = Object.values(b).reduce((n, ids) => n + ids.length, 0);
-  assert.equal(total, 217);
+  assert.equal(total, 167);
   assert.equal(b['min-controls'].length, 9);
   assert.equal(b['windows-only-note'].length, 8);
-  for (const rule of ['description-generic', 'tags-min', 'version-missing', 'updated-missing']) assert.equal(b[rule].length, 50, rule);
+  assert.equal(b['tags-min'], undefined, 'US-33 fixed every tags-min failure, so the rule left the baseline');
+  for (const rule of ['description-generic', 'version-missing', 'updated-missing']) assert.equal(b[rule].length, 50, rule);
 });
 
 // ---------------------------------------------------------------- US-29
 
 test('US-29 Scenario: Schema-validated is automatic (committed catalogue and a rebuild)', () => {
   const committed = JSON.parse(readFileSync(join(repo, 'catalog.json'), 'utf8')).packs;
-  assert.equal(committed.length, 50);
+  assert.equal(committed.length, packCount());
   for (const p of committed) assert.deepEqual(p.verification, { level: 'schema-validated' }, p.id);
   const r = makePrRepo();
   assert.equal(r.run('build-catalog.mjs').code, 0);

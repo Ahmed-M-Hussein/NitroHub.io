@@ -1,6 +1,6 @@
 {
   "name": "WhatsApp",
-  "category": "Gaming and chat",
+  "category": "Communication",
   "description": "Controls and shortcuts for WhatsApp. Requires NitroHub pack v2.",
   "color": "#25D366",
   "icon": "gamepad",
@@ -11,5 +11,9 @@
     "WhatsApp"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "chat",
+    "voice-chat"
+  ]
 }

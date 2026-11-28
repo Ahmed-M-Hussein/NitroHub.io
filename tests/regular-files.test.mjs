@@ -14,6 +14,7 @@ import { runCheck, packsInTree, treeProblems } from '../tools/check-pack-changes
 import { pathKind, notRegularMessage, packsFolderProblems, optionalFileProblems } from '../tools/lib/regular-file.mjs';
 import { makePackSite, removePackSites } from './pack-site.mjs';
 import { makeRepo, removeRepos } from './git-repo.mjs';
+import { packCount } from './helpers.mjs';
 
 const scratch = mkdtempSync(join(tmpdir(), 'nh-sec9-'));
 after(() => { removePackSites(); removeRepos(); rmSync(scratch, { recursive: true, force: true }); });
@@ -64,7 +65,7 @@ test('packsFolderProblems and optionalFileProblems: a clean tree has none', () =
 test('build-catalog (SEC-9): the real tree still validates', () => {
   const r = validate(makePackSite().dir);
   assert.equal(r.code, 0, r.all);
-  assert.match(r.all, /Validated 50 packs/);
+  assert.match(r.all, new RegExp(`Validated ${packCount()} packs`));
 });
 
 const GATE_INPUTS = ['packs/zoom.nitrohub-pack.json', 'packs/zoom.meta.json', 'packs/changelog.json', 'tools/quality-baseline.json'];

@@ -1,6 +1,6 @@
 {
   "name": "Adobe Photoshop",
-  "category": "Creative",
+  "category": "Design and photo",
   "description": "Controls and shortcuts for Adobe Photoshop. Requires NitroHub pack v2.",
   "color": "#001E36",
   "icon": "palette",
@@ -13,5 +13,9 @@
     "Photoshop"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "photo-editing",
+    "design"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "Zoom",
-  "category": "Gaming and chat",
+  "category": "Communication",
   "description": "Controls and shortcuts for Zoom. Requires NitroHub pack v2.",
   "color": "#2D8CFF",
   "icon": "gamepad",
@@ -13,5 +13,9 @@
     "Zoom Meetings"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "meetings",
+    "voice-chat"
+  ]
 }

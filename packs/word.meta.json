@@ -1,6 +1,6 @@
 {
   "name": "Microsoft Word",
-  "category": "Microsoft Office",
+  "category": "Office and documents",
   "description": "Controls and shortcuts for Microsoft Word. Requires NitroHub pack v2.",
   "color": "#2B579A",
   "icon": "document",
@@ -13,5 +13,9 @@
     "WINWORD"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "writing",
+    "documents"
+  ]
 }

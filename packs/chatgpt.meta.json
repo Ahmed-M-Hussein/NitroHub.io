@@ -1,6 +1,6 @@
 {
   "name": "ChatGPT",
-  "category": "AI",
+  "category": "AI assistants",
   "description": "Controls and shortcuts for ChatGPT. Requires NitroHub pack v2.",
   "color": "#10A37F",
   "icon": "sparkle",
@@ -12,5 +12,9 @@
     "ChatGPT"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "ai",
+    "writing"
+  ]
 }

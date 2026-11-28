@@ -1,6 +1,6 @@
 {
   "name": "PowerToys",
-  "category": "Windows tools",
+  "category": "System tools",
   "description": "Controls and shortcuts for PowerToys. Requires NitroHub pack v2.",
   "color": "#0F6CBD",
   "icon": "settings",
@@ -13,5 +13,9 @@
     "PowerToys.Settings"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "system",
+    "productivity"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "Slack",
-  "category": "Gaming and chat",
+  "category": "Communication",
   "description": "Controls and shortcuts for Slack. Requires NitroHub pack v2.",
   "color": "#611F69",
   "icon": "gamepad",
@@ -12,5 +12,9 @@
     "Slack"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "chat",
+    "productivity"
+  ]
 }

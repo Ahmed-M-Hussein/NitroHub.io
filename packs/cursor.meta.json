@@ -1,6 +1,6 @@
 {
   "name": "Cursor",
-  "category": "AI",
+  "category": "Development",
   "description": "Controls and shortcuts for Cursor. Requires NitroHub pack v2.",
   "color": "#3B3B3B",
   "icon": "sparkle",
@@ -11,5 +11,9 @@
     "Cursor"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "coding",
+    "ai"
+  ]
 }

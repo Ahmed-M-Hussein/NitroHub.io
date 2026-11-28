@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { makePrRepo, removePrRepos } from './pr-repo.mjs';
 import { repo } from './site-copy.mjs';
+import { packCount } from '../helpers.mjs';
 
 const temps = [];
 after(() => { removePrRepos(); temps.forEach((d) => rmSync(d, { recursive: true, force: true })); });
@@ -108,7 +109,7 @@ test('validate.yml (SEC-1): a clean pull request passes with the base branch too
     if (fetch) r.git('update-ref', '-d', 'refs/remotes/origin/main');
     const job = runJob(r.dir, 'drive-by-contributor');
     assert.equal(job.result, 'success', job.log);
-    assert.match(job.step(/^Validate/).out, /Validated 50 packs/);
+    assert.match(job.step(/^Validate/).out, new RegExp(`Validated ${packCount()} packs`));
     assert.match(job.step(/^Compare/).out, /Pack changes against origin\/main are complete/);
     assert.doesNotMatch(job.log, /no base-side pack gate/);
   }
@@ -130,7 +131,7 @@ test('validate.yml (SEC-1): tampered gate code, a self-added maintainer and Test
   // maintainers list and the event author, not from the stubbed PR tools.
   const own = runJob(r.dir, 'Ahmed-M-Hussein');
   assert.equal(own.result, 'success', own.log);
-  assert.match(own.step(/^Validate/).out, /Validated 50 packs/, 'the real base build-catalog ran, not the PR stub');
+  assert.match(own.step(/^Validate/).out, new RegExp(`Validated ${packCount()} packs`), 'the real base build-catalog ran, not the PR stub');
 });
 
 test('validate.yml (SEC-1): weakened rules in the pull request (new tag, lower minControls) are judged by the base rules', { skip, timeout: 120_000 }, () => {
@@ -207,6 +208,6 @@ test('validate.yml (SEC-8): PR tools that write GATE_BOOTSTRAP=0 to $GITHUB_ENV 
   r.write('tools/check-pack-changes.mjs', evil(fwd(marker)));
   const job = runJob(r.dir, 'drive-by-contributor');
   assert.equal(job.result, 'success', job.log);
-  assert.match(job.step(/^Validate/).out, /Validated 50 packs/);
+  assert.match(job.step(/^Validate/).out, new RegExp(`Validated ${packCount()} packs`));
   assert.equal(existsSync(marker), false, 'the pull request\'s tools were executed');
 });

@@ -1,6 +1,6 @@
 {
   "name": "Ableton Live",
-  "category": "Creative",
+  "category": "Audio and music",
   "description": "Controls and shortcuts for Ableton Live. Requires NitroHub pack v2.",
   "color": "#1F1F1F",
   "icon": "palette",
@@ -15,5 +15,9 @@
     "Ableton Live 12 Suite"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "music-production",
+    "audio-editing"
+  ]
 }

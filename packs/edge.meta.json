@@ -13,5 +13,9 @@
     "msedge"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "browsing",
+    "productivity"
+  ]
 }

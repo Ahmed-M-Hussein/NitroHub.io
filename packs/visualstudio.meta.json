@@ -14,5 +14,9 @@
     "devenv"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "coding",
+    "keyboard-heavy"
+  ]
 }

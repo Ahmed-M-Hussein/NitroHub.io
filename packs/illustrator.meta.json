@@ -1,6 +1,6 @@
 {
   "name": "Adobe Illustrator",
-  "category": "Creative",
+  "category": "Design and photo",
   "description": "Controls and shortcuts for Adobe Illustrator. Requires NitroHub pack v2.",
   "color": "#330000",
   "icon": "palette",
@@ -13,5 +13,9 @@
     "Illustrator"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "illustration",
+    "design"
+  ]
 }

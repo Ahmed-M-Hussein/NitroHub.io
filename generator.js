@@ -12,8 +12,9 @@
   $("#themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
 
   // The rules below mirror docs/marketplace-contract.md and tools/build-catalog.mjs.
-  const CATEGORIES = ["Community", "Development", "Creative", "Gaming and chat", "Microsoft Office", "Notes and documents", "Windows tools", "Browsers", "AI", "Streaming and media", "Game development"];
-  const ICONS = { "Microsoft Office": "document", Development: "code", Creative: "palette", "Gaming and chat": "gamepad", "Notes and documents": "notes", "Windows tools": "settings", Browsers: "globe", AI: "sparkle", "Streaming and media": "broadcast", "Game development": "cube", Community: "app" };
+  // The 13 categories mirror CATEGORIES in tools/lib/pack-meta.mjs (US-33, BR-18). The old Community category was removed (D-11).
+  const CATEGORIES = ["AI assistants", "Audio and music", "Browsers", "Communication", "Design and photo", "Development", "Game development and 3D", "Gaming", "Notes and tasks", "Office and documents", "Streaming and media", "System tools", "Video editing"];
+  const ICONS = { "AI assistants": "sparkle", "Audio and music": "palette", Browsers: "globe", Communication: "gamepad", "Design and photo": "palette", Development: "code", "Game development and 3D": "cube", Gaming: "gamepad", "Notes and tasks": "notes", "Office and documents": "document", "Streaming and media": "broadcast", "System tools": "settings", "Video editing": "palette" };
   const KEYS = [..."abcdefghijklmnopqrstuvwxyz0123456789", ...Array.from({ length: 20 }, (_, i) => `f${i + 1}`),
     "enter", "escape", "tab", "space", "backspace", "delete", "up", "down", "left", "right", "home", "end", "pageup", "pagedown",
     "minus", "equal", "comma", "period", "slash", "backslash", "semicolon", "quote", "bracketleft", "bracketright", "grave"];

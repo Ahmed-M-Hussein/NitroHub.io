@@ -21,5 +21,9 @@
     "webstorm64"
   ],
   "author": "NitroHub",
-  "official": true
+  "official": true,
+  "tags": [
+    "coding",
+    "keyboard-heavy"
+  ]
 }
