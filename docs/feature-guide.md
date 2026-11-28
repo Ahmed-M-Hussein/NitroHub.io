@@ -2,7 +2,7 @@
 
 NitroHub turns an iPad (or Android tablet) into a programmable control deck for Mac and Windows computers. This guide lists every feature and service in the repository, every customization and configuration surface, how the pieces connect, and how to get from zero to a working deck.
 
-An interactive version of this guide, with an explorable feature map, lives in [`site/`](../site/index.html) and is published to GitHub Pages by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
+An interactive version of this guide, with an explorable feature map, is the [features page](../features.html).
 
 Sources for this guide: the root README, `docs/` (protocol, security, architecture, AI, packs, USB, sharing), `apps/ipad`, `apps/mac-agent`, `apps/windows-agent`, `packages/protocol`, and `design/`. Where a feature is limited to one platform, the table says so.
 
@@ -319,7 +319,7 @@ AI widgets show message bubbles and a composer, never raw process output. Custom
 | Local runtimes (conversation only) | Ollama, LM Studio, llama.cpp (local or remote) |
 | Retired | GitHub Models (legacy migration guide) |
 
-HTTP inference is non-streaming. Test connection never sends an inference prompt. See [AI documentation](ai/README.md) for each provider's guide.
+HTTP inference is non-streaming. Test connection never sends an inference prompt. Each provider's guide is in the AI documentation of the NitroHub app repository (`docs/ai/README.md`).
 
 ## Gaming and streaming
 
@@ -333,11 +333,11 @@ HTTP inference is non-streaming. Test connection never sends an inference prompt
 | Twitch | Clip creation. Completion needs a confirmed published URL. |
 | Lighting | Philips Hue scenes from a locally paired bridge. |
 
-Setup details are in [gaming-streaming-packs.md](gaming-streaming-packs.md) and [obs-packs.md](obs-packs.md).
+Setup details are in `gaming-streaming-packs.md` and `obs-packs.md` in the NitroHub app repository.
 
 ## File sharing and shared clipboard
 
-The tablet brokers transfers between computers. Agents never connect to each other. Both features are off until turned on in each agent and are refused for devices limited to assigned profiles. Design: [file-sharing-and-clipboard-plan.md](file-sharing-and-clipboard-plan.md).
+The tablet brokers transfers between computers. Agents never connect to each other. Both features are off until turned on in each agent and are refused for devices limited to assigned profiles. Design: `file-sharing-and-clipboard-plan.md` in the NitroHub app repository.
 
 | Feature | Details |
 |---|---|
@@ -363,7 +363,7 @@ NitroHub uses a desktop-authoritative protocol. Pairing grants the privileges of
 - Tiles are looked up by id in the agent's own layout. The tablet cannot ask for arbitrary keys or commands.
 - Production DMG requires Developer ID signing, hardened runtime, notarization and stapling.
 
-See [security.md](security.md) and the [security audit](security-audit/2026-10-10-rescan.md) for evidence and open items.
+Evidence and open items are in `security.md` and the security audit (`security-audit/2026-10-10-rescan.md`) in the NitroHub app repository.
 
 ## Configuration reference
 
@@ -469,7 +469,7 @@ This path takes a clean checkout to a deck that runs real work.
 | Mac DMG | `npm run build:mac-agent:dmg:adhoc` |
 | Android release | `npm run build:android` |
 
-Automated tests do not cover physical audio devices, real broadcasts, account eligibility, bridge hardware, real touch gestures or signed distribution. Verify those by hand. The checklist in [docs/testing](testing/2026-11-06-validation.md) records the last pass.
+Automated tests do not cover physical audio devices, real broadcasts, account eligibility, bridge hardware, real touch gestures or signed distribution. Verify those by hand. The checklist in `docs/testing/2026-11-06-validation.md` in the NitroHub app repository records the last pass.
 
 ## Known limits
 

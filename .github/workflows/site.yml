@@ -1,10 +1,12 @@
 name: Site checks
 
-# Shared facts, shared layout and the unit tests. The broader site-consistency check (US-4)
-# extends this workflow in Sprint 2.
+# Site consistency (US-4: old name, shared facts, layout, links, noopener, developer terms,
+# release-blocker warnings) and the unit tests.
+# SEC-3: actions are pinned to major-version tags. Pin them to full commit SHAs (with a version
+# comment) once the SHAs are confirmed; they were not available offline when this was written.
 on:
   pull_request:
-    paths: ['**.html', '**.js', '**.mjs', '**.json', '**.css', 'docs/**', 'tools/**', 'tests/**', '.github/workflows/site.yml']
+    paths: ['**.html', '**.js', '**.mjs', '**.json', '**.css', '**.md', 'docs/**', 'tools/**', 'tests/**', '.github/workflows/site.yml']
 
 permissions:
   contents: read
@@ -12,14 +14,13 @@ permissions:
 jobs:
   site:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Shared navigation and footer are identical on every page
-        run: node tools/sync-layout.mjs --check
-      - name: Shared facts are stamped into every page
-        run: node tools/sync-facts.mjs --check
-      - name: Unit tests
+      - name: Site consistency (old name, facts, layout, links, noopener, developer terms)
+        run: node tools/check-site.mjs
+      - name: Unit, integration and browser tests
         run: node --test "tests/**/*.test.mjs"

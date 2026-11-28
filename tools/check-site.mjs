@@ -1,0 +1,98 @@
+// Site-consistency check (US-4). One command for everything that keeps the site consistent:
+//   - old name ("NitroDeck") only where tools/old-name-allowlist.json allows it (US-1)
+//   - shared facts are current, URL facts are safe, and count claims are bound (sync-facts --check)
+//   - shared navigation and footer are current (sync-layout --check)
+//   - relative links and #anchors resolve; no script links
+//   - external links carry rel="noopener" (NFR-4)
+//   - no developer instructions (git clone, dotnet, npm install) on visitor pages (D-15, BR-6)
+//   - release blockers: missing release facts and a non-empty quality baseline. Warnings normally;
+//     failures with --release.
+// Usage: node tools/check-site.mjs [--release]
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resolve, dirname, relative } from 'node:path';
+import { findOldNameRefs, visibleOldName } from './lib/old-name.mjs';
+import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms } from './lib/site-check.mjs';
+import { baselineKeys } from './lib/quality.mjs';
+import { syncFacts } from './sync-facts.mjs';
+import { syncLayout } from './sync-layout.mjs';
+
+export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const GUIDE = 'docs/feature-guide.md';
+
+/** Published files: root pages, scripts, data and styles, plus the feature guide. */
+export function siteFiles(base = root) {
+  const files = readdirSync(base).filter((f) => /\.(html|js|json|css)$/.test(f) && statSync(resolve(base, f)).isFile()).sort();
+  return existsSync(resolve(base, GUIDE)) ? [...files, GUIDE] : files;
+}
+
+/** Runs every rule. Returns { failures, warnings } as "file:line: message" strings. */
+export function checkSite({ base = root, release = false } = {}) {
+  const failures = [];
+  const warnings = [];
+  const read = (f) => readFileSync(resolve(base, f), 'utf8');
+  const files = siteFiles(base);
+  const pages = files.filter((f) => f.endsWith('.html'));
+
+  // Old name (US-1).
+  const allowlist = JSON.parse(read('tools/old-name-allowlist.json'));
+  for (const f of files) {
+    for (const r of findOldNameRefs(read(f), f, allowlist)) if (!r.entry) failures.push(`${f}:${r.line}: old name "${r.token}" is not on tools/old-name-allowlist.json`);
+  }
+  for (const p of pages) for (const v of visibleOldName(read(p))) failures.push(`${p}: a <${v.tag}> shows the old name: "${v.text}"`);
+
+  // Facts (US-2, SEC-1, DEF-2, DEF-3) and layout (US-5), in check mode.
+  let facts;
+  try { facts = syncFacts({ base, check: true }); } catch (error) { facts = { ok: false, messages: [`sync-facts: ${error.message}`], blockers: [] }; }
+  if (!facts.ok) failures.push(...facts.messages);
+  try {
+    const layout = syncLayout({ base, check: true });
+    if (!layout.ok) failures.push(...layout.messages);
+  } catch (error) { failures.push(`sync-layout: ${error.message}`); }
+
+  // Links, anchors, noopener and developer terms.
+  const anchorCache = new Map();
+  const anchors = (file) => {
+    if (!anchorCache.has(file)) anchorCache.set(file, anchorsIn(read(file)));
+    return anchorCache.get(file);
+  };
+  for (const f of [...pages, ...(files.includes(GUIDE) ? [GUIDE] : [])]) {
+    const text = read(f);
+    const markdown = f.endsWith('.md');
+    for (const link of relativeLinks(text, { markdown })) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(link.target)) { failures.push(`${f}:${link.line}: link uses an unsafe or unknown scheme: "${link.target}"`); continue; }
+      const { path, fragment } = splitTarget(link.target);
+      const targetFile = path ? relative(base, resolve(base, dirname(f), path)).replace(/\\/g, '/') : f;
+      const full = resolve(base, targetFile);
+      const exists = existsSync(full) && (statSync(full).isFile() || existsSync(resolve(full, 'index.html')));
+      if (!exists) { failures.push(`${f}:${link.line}: broken link "${link.target}" (${targetFile} does not exist)`); continue; }
+      const page = statSync(full).isFile() ? targetFile : `${targetFile}/index.html`.replace(/^\.?\//, '');
+      if (fragment && page.endsWith('.html') && !anchors(page).has(fragment)) failures.push(`${f}:${link.line}: broken anchor "${link.target}" (no id="${fragment}" in ${page})`);
+    }
+    if (markdown) continue;
+    for (const l of linksWithoutNoopener(text)) failures.push(`${f}:${l.line}: external link ${l.href} needs rel="noopener"`);
+    for (const d of developerTerms(text)) failures.push(`${f}:${d.line}: developer instruction "${d.term}" on a visitor page (D-15)`);
+  }
+
+  // Release blockers (warnings unless --release).
+  const blockers = [...(facts.blockers ?? [])];
+  const baselinePath = resolve(base, 'tools', 'quality-baseline.json');
+  if (existsSync(baselinePath)) {
+    const size = baselineKeys(JSON.parse(readFileSync(baselinePath, 'utf8'))).size;
+    if (size) blockers.push(`tools/quality-baseline.json lists ${size} known pack quality failure${size === 1 ? '' : 's'} (BR-29: must be empty)`);
+  }
+  for (const b of blockers) (release ? failures : warnings).push(`release blocker: ${b}`);
+  return { failures, warnings };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const release = process.argv.includes('--release');
+  const { failures, warnings } = checkSite({ release });
+  for (const w of warnings) console.warn(`Warning: ${w}`);
+  for (const f of failures) console.error(f);
+  if (failures.length) {
+    console.error(`Site consistency check failed: ${failures.length} problem${failures.length === 1 ? '' : 's'}${release ? ' (release mode)' : ''}.`);
+    process.exit(1);
+  }
+  console.log(`Site consistency check passed${warnings.length ? ` with ${warnings.length} release-blocker warning${warnings.length === 1 ? '' : 's'}` : ''}.`);
+}
