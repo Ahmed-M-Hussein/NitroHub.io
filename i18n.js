@@ -7,6 +7,12 @@
   const FR = {
     "nav.features": "Fonctionnalités", "nav.companion": "App compagnon", "nav.map": "Carte des fonctions", "nav.business": "Pour les équipes", "nav.demo": "Démo", "nav.packs": "Packs",
     "cta.start": "Commencer", "nav.label": "Site", "lang.label": "Langue", "nav.theme": "Basculer entre thème clair et sombre",
+    "gnav.label": "Site", "gnav.menu": "Menu", "gnav.theme": "Basculer entre thème clair et sombre",
+    "gnav.product": "Produit", "gnav.features": "Fonctionnalités", "gnav.download": "Télécharger", "gnav.guides": "Guides", "gnav.packs": "Packs",
+    "gnav.generator": "Générateur", "gnav.changelog": "Nouveautés", "gnav.support": "Assistance", "gnav.faq": "FAQ",
+    "gfoot.tag": "NitroHub · Votre bureau, à portée d'un tap.", "gfoot.label": "Pied de page", "gfoot.privacy": "Politique de confidentialité",
+    "gfoot.terms": "Conditions d'utilisation", "gfoot.trademark": "Mention des marques", "gfoot.cookies": "Paramètres des cookies",
+    "gfoot.help": "Obtenir de l'aide", "gfoot.developers": "Pour les développeurs", "gfoot.repo": "GitHub",
     "hero.eyebrow": "Votre tablette. Votre pupitre de contrôle.", "hero.h1a": "Votre bureau,", "hero.h1b": "à portée d'un tap.",
     "hero.lede": "Transformez n'importe quel iPad ou tablette Android en centre de commande pour votre Mac et votre PC. Lancez, exécutez, coupez le son et livrez d'un seul tap.",
     "hero.watch": "Voir la démo", "hero.platforms": "iPad · Android · macOS · Windows",
@@ -97,6 +103,12 @@
   const AR = {
     "nav.features": "المزايا", "nav.companion": "تطبيق الكمبيوتر", "nav.map": "خريطة المزايا", "nav.business": "للفرق والأعمال", "nav.demo": "عرض توضيحي", "nav.packs": "الحزم",
     "cta.start": "ابدأ الآن", "nav.label": "الموقع", "lang.label": "اللغة", "nav.theme": "التبديل بين الوضع الفاتح والداكن",
+    "gnav.label": "الموقع", "gnav.menu": "القائمة", "gnav.theme": "التبديل بين الوضع الفاتح والداكن",
+    "gnav.product": "المنتج", "gnav.features": "المزايا", "gnav.download": "التنزيل", "gnav.guides": "الأدلة", "gnav.packs": "الحزم",
+    "gnav.generator": "المولّد", "gnav.changelog": "سجل التغييرات", "gnav.support": "الدعم", "gnav.faq": "الأسئلة الشائعة",
+    "gfoot.tag": "NitroHub · مكتبك، على بُعد لمسة.", "gfoot.label": "تذييل الصفحة", "gfoot.privacy": "سياسة الخصوصية",
+    "gfoot.terms": "شروط الاستخدام", "gfoot.trademark": "إشعار العلامات التجارية", "gfoot.cookies": "إعدادات ملفات تعريف الارتباط",
+    "gfoot.help": "الحصول على المساعدة", "gfoot.developers": "للمطوّرين", "gfoot.repo": "GitHub",
     "hero.eyebrow": "جهازك اللوحي. لوحة تحكمك.", "hero.h1a": "مكتبك،", "hero.h1b": "على بُعد لمسة.",
     "hero.lede": "حوّل أي جهاز iPad أو جهاز Android لوحي إلى مركز قيادة لجهاز Mac والكمبيوتر الشخصي. شغّل وأطلق واكتم الصوت وأنجز بلمسة واحدة.",
     "hero.watch": "شاهد العرض", "hero.platforms": "iPad · Android · macOS · Windows",
@@ -260,6 +272,8 @@
   }
 
   window.NDI18N = { t, get lang() { return lang; }, set, extend };
+  // The shared header ships the language switch hidden; it is shown only on translated pages.
+  $$(".lang").forEach((n) => { n.hidden = false; });
   $$(".lang button").forEach((b) => b.addEventListener("click", () => set(b.dataset.lang, true)));
   if (lang !== "en") apply(); else $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === "en")));
 })();

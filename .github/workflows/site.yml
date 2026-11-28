@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Shared navigation and footer are identical on every page
+        run: node tools/sync-layout.mjs --check
       - name: Shared facts are stamped into every page
         run: node tools/sync-facts.mjs --check
       - name: Unit tests

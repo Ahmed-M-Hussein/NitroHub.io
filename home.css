@@ -257,7 +257,6 @@ body.home section { padding: 88px 0; }
   .biz { grid-template-columns: 1fr; }
   .steps::before { display: none; }
   .chip { display: none; }
-  .nav-links { display: none; }
   .nav-cta { margin-left: auto; }
   .nav .icon-btn { margin-left: 0; }
 }

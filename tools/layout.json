@@ -1,0 +1,23 @@
+{
+  "about": "Global navigation and footer (US-5, BR-15). tools/sync-layout.mjs stamps them into every root page. An entry is published only when enabled is true; the story that delivers the target page switches it on, so the site never has dead links.",
+  "nav": [
+    { "id": "product", "label": "Product", "i18n": "gnav.product", "href": "", "enabled": false, "story": "US-10" },
+    { "id": "features", "label": "Features", "i18n": "gnav.features", "href": "features.html", "enabled": true },
+    { "id": "download", "label": "Download", "i18n": "gnav.download", "href": "download.html", "enabled": false, "story": "US-6" },
+    { "id": "guides", "label": "Guides", "i18n": "gnav.guides", "href": "", "enabled": false, "story": "US-15" },
+    { "id": "packs", "label": "Packs", "i18n": "gnav.packs", "href": "marketplace.html", "enabled": true },
+    { "id": "generator", "label": "Generator", "i18n": "gnav.generator", "href": "generator.html", "enabled": true },
+    { "id": "changelog", "label": "Changelog", "i18n": "gnav.changelog", "href": "", "enabled": false, "story": "US-56 (BR-8, planned for Sprint 13; see sprint plan question 7)" },
+    { "id": "support", "label": "Support", "i18n": "gnav.support", "href": "", "enabled": false, "story": "US-23" },
+    { "id": "faq", "label": "FAQ", "i18n": "gnav.faq", "href": "features.html#faq-section", "enabled": true, "note": "Points at the existing FAQ section until US-19 publishes the FAQ page." }
+  ],
+  "footer": [
+    { "id": "privacy", "label": "Privacy Policy", "i18n": "gfoot.privacy", "href": "", "enabled": false, "story": "US-21 (legal approval)" },
+    { "id": "terms", "label": "Terms of Use", "i18n": "gfoot.terms", "href": "", "enabled": false, "story": "US-22 (legal approval)" },
+    { "id": "trademark", "label": "Trademark notice", "i18n": "gfoot.trademark", "href": "", "enabled": false, "story": "US-22 (legal approval)" },
+    { "id": "cookies", "label": "Cookie settings", "i18n": "gfoot.cookies", "href": "", "enabled": false, "story": "US-24" },
+    { "id": "help", "label": "Get help", "i18n": "gfoot.help", "href": "", "enabled": false, "story": "US-23 (GitHub Issues; target repository is an open question)" },
+    { "id": "developers", "label": "For developers", "i18n": "gfoot.developers", "href": "", "enabled": false, "story": "US-15" },
+    { "id": "repo", "label": "GitHub", "i18n": "gfoot.repo", "factHref": "siteRepoUrl", "external": true, "enabled": true, "note": "Site repository; intentional old-name URL on the allowlist." }
+  ]
+}
