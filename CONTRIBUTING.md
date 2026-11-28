@@ -85,6 +85,10 @@ Every change to a published pack raises its version (BR-23). The same pull reque
 { "pack": "zoom", "version": "1.1.0", "date": "2026-12-01", "type": "changed", "note": "Added Raise hand and Start video." }
 ```
 
+## Catalogue releases: compatibility check (US-32)
+
+Before a catalogue release (the merge to `main` that publishes added or changed packs), the maintainer imports every added or changed pack in the latest released Mac agent, Windows agent, iOS app and Android app, and records the results in `docs/06-release/pack-compat-<release>.json`. Follow `docs/pack-release-checklist.md`. `node tools/check-pack-compat.mjs --base <last release> --record <file>` holds the release (exit code 1) while any result is `fail` or `pending`, or a changed pack has no result. `--markdown` prints the table for the release note.
+
 
 ## Original version 1 submission reference
 
