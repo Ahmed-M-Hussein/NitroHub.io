@@ -68,7 +68,7 @@ OI-7 is assumed as proposed in the BRD: "Tested in app" is recorded per platform
 | SEC-9 | Info | Gate accepts only regular files under `packs/` and as the baseline | `c5e56b2` |
 | SEC-7 | Info | **Open: GitHub setting.** See section 7, step 3 | n/a |
 
-Also on the branch: the repository rename (`85fdf8f`), the development report and ADR-002 (`6859d23`, `25350c0`, `30d27b6`), QA tests and reports (`b224c59`, `e2a57a8`, `0fc982a`), stop tracking a stale `.pyc` (`161b150`), and this release commit.
+Also on the branch: the repository rename (`85fdf8f`), the development report and ADR-002 (`6859d23`, `25350c0`, `30d27b6`), QA tests and reports (`b224c59`, `e2a57a8`, `0fc982a`), stop tracking a stale `.pyc` (`161b150`), this release commit (`456e4b6`), and a test-only fix found during the release re-run (`4fa6a5f`, see section 4).
 
 ## 4. Quality evidence
 
@@ -80,16 +80,26 @@ Also on the branch: the repository rename (`85fdf8f`), the development report an
 
 Release re-run on 2026-11-28 (Node 26 locally; CI uses Node 22):
 
-| Check | `sprint/2` | Trial merge of `sprint/2` into `origin/main` (temporary worktree, removed) |
+| Check | `sprint/2` (`4fa6a5f`) | Trial merge of `sprint/2` into `origin/main` `881eeb2` (temporary clone, removed) |
 |---|---|---|
-| `node --test "tests/**/*.test.mjs"` | TRIAL_SPRINT_TESTS | TRIAL_MERGE_TESTS |
-| `node tools/check-site.mjs` | TRIAL_SPRINT_SITE | TRIAL_MERGE_SITE |
-| `node tools/sync-facts.mjs --check` | TRIAL_SPRINT_FACTS | TRIAL_MERGE_FACTS |
-| `node tools/sync-layout.mjs --check` | TRIAL_SPRINT_LAYOUT | TRIAL_MERGE_LAYOUT |
-| `node tools/build-catalog.mjs --check` | TRIAL_SPRINT_CHECK | TRIAL_MERGE_CHECK |
-| `node tools/build-catalog.mjs --validate --root .` | TRIAL_SPRINT_VALIDATE | TRIAL_MERGE_VALIDATE |
-| `catalog.yml` simulation: `node tools/build-catalog.mjs`, then `git diff --quiet -- catalog.json` | n/a | TRIAL_MERGE_CATALOG |
-| `node tools/check-pack-changes.mjs --base origin/main --author Ahmed-M-Hussein` (after the merge, against the new base) | n/a | TRIAL_MERGE_PACKCHANGES |
+| `node --test "tests/**/*.test.mjs"` | 241 tests: 239 pass, 0 fail, 2 skipped | 241 tests: 239 pass, 0 fail, 2 skipped (fresh clone of the merge) |
+| `node tools/check-site.mjs` | exit 0, 15 release-blocker warnings | exit 0, 15 release-blocker warnings |
+| `node tools/sync-facts.mjs --check` | exit 0 | exit 0 |
+| `node tools/sync-layout.mjs --check` | exit 0 | exit 0 |
+| `node tools/build-catalog.mjs --check` | exit 0, "catalog.json is up to date (50 packs)" | exit 0, "catalog.json is up to date (50 packs)" |
+| `node tools/build-catalog.mjs --validate --root .` | exit 0, 50 packs, 217 baseline entries tolerated | exit 0, 50 packs, 217 baseline entries tolerated |
+| `catalog.yml` simulation: `node tools/build-catalog.mjs`, then `git diff --quiet -- catalog.json` | n/a | Rebuild exit 0; `catalog.json` unchanged, so `catalog.yml` would push no commit |
+| `node tools/check-pack-changes.mjs --base origin/main --author Ahmed-M-Hussein` (after the merge, against the new base) | n/a | exit 0 against `881eeb2` ("Pack changes ... are complete"; warns that the old base has no `tools/maintainers.json`, as expected) |
+
+**Found and fixed during the release re-run (`4fa6a5f`, test-only).** The first trial merge, tested in a fresh checkout, showed two test failures that the developer's working copy hid:
+
+- `tests/site-check.test.mjs` (DEF-5) wrote into `docs/video-production/__pycache__/` without creating it. Since `161b150` that folder is untracked, so it is missing in every fresh checkout, **including the Linux runner for "Site checks"**. This would have turned the check red on the next pull request. The test now creates the folder.
+- `tests/integration/base-tools-cli.test.mjs` (SEC-1) read `validate.yml` with CRLF in a Windows clone (`core.autocrlf=true`) and its `
+`-only patterns failed. It now normalises line endings. CI on Linux was not affected.
+
+No tool, workflow or page changed. QA may want to note this in the test report.
+
+**Windows note for the merge worktree.** A worktree checked out from the old `origin/main` (which has no `.gitattributes`) gets CRLF pack files. The merge leaves them as they are, because they did not change, so `build-catalog --check` in that worktree reports "out of date". The committed blobs are LF and their hashes match `catalog.json`; a fresh checkout and CI are correct. Do not run `node tools/build-catalog.mjs` and commit from that worktree. Only merge, tag and push there.
 
 The two skipped tests create real file symbolic links, which Windows refuses without Developer Mode (EPERM). They run on the Linux CI runner; the same code paths are covered on Windows by directory-junction tests.
 
@@ -133,6 +143,36 @@ The two skipped tests create real file symbolic links, which Windows refuses wit
 
    Two side effects to accept or plan for. First, you are the only code owner, and GitHub does not let an author approve their own pull request, so with no bypass your own pull requests need a second reviewer. If there is none, add a bypass limited to your account or the admin role for pull requests only, and record that decision. Second, local `git push origin main` (path A) stops working, and later releases go through pull requests.
 4. **Smoke test** (below).
+
+### Commands
+
+Path A, local `--no-ff` merge in a temporary worktree (no gh CLI; as for v0.1.0). Run from the repository folder:
+```
+git fetch origin
+git rev-parse origin/main                      # expect 881eeb2...; stop if main has moved
+git push -u origin sprint/2                    # publishes the sprint branch for traceability
+git worktree add --detach ../nitrohub-release origin/main
+cd ../nitrohub-release
+git merge --no-ff sprint/2 -m "Merge sprint/2: v0.2.0 Sprint 2 increment"
+git tag -a v0.2.0 -m "v0.2.0 Sprint 2 increment"
+git push origin HEAD:main                      # fast-forward only; rejected if main moved
+git push origin v0.2.0
+cd ../NitroDeck.io
+git worktree remove ../nitrohub-release
+git fetch origin && git branch -f main origin/main   # refresh the stale local main
+```
+
+Path B, pull request (gh CLI, or the same steps in the GitHub web UI):
+```
+git push -u origin sprint/2
+gh pr create --base main --head sprint/2 --title "Release v0.2.0: Sprint 2 increment" --body-file docs/06-release/release-0.2.0.md
+# "Site checks" must pass. "Validate packs" fails by design (bootstrap, SEC-8): merge on review.
+gh pr merge sprint/2 --merge --subject "Merge sprint/2: v0.2.0 Sprint 2 increment"
+git fetch origin
+git tag -a v0.2.0 origin/main -m "v0.2.0 Sprint 2 increment"
+git push origin v0.2.0
+git branch -f main origin/main
+```
 
 ### Smoke test (live site)
 - The five pages (`index.html`, `features.html`, `download.html`, `marketplace.html`, `generator.html`) return 200 and show the same header and footer; no visible "NitroDeck" text.
