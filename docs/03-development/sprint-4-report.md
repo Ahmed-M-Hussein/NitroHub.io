@@ -184,3 +184,47 @@ When a pack is added, `check-site` prints the exact row to add to the guide's pa
 2. Should the weak sources among the 50 backfilled packs (section 3) be replaced with shortcut-specific pages in a later sprint? Each replacement needs a 1.0.1 bump and a change note.
 3. Xcode: may a current Apple page replace the archived reference, so that bindings such as the Library (Shift-Command-L) can be added?
 4. US-32: which app versions count as "latest released" for the Sprint 3 and Sprint 4 checks?
+
+## Fix loop 1
+
+Date: 2026-11-29. Branch `sprint/4`, starting from `3033fab`. Inputs: `docs/04-testing/sprint-4-test-report.md` (QA PASS, DEF-1 to DEF-5) and `docs/05-security/sprint-4-security-report.md` (APPROVED, SEC-15). Nothing was downloaded, no dependency was added, `pack-schema.js` and every pack file are unchanged.
+
+### Fixes
+
+| Item | Commit | Fix | Files | Tests |
+|---|---|---|---|---|
+| DEF-1 (Medium) | `788d557`, `db77702` | New gate rules `added-missing`, `sources-missing` and `assumptions-missing` in `tools/lib/quality.mjs`. An absent field fails, and so does an empty one. The baseline gets no entries for them: all 61 packs already comply. Test fixtures that build a complete pack now carry sources and assumptions. `CONTRIBUTING.md` lists the rules | `tools/lib/quality.mjs`, `CONTRIBUTING.md`, `tests/quality.test.mjs`, `tests/pack-meta.test.mjs`, `tests/integration/catalog-cli.test.mjs`, `tests/integration/versioning-cli.test.mjs`, `tests/integration/pr-check-cli.test.mjs`, `tests/integration/sprint4-fix-loop-1-cli.test.mjs` | Through the CLI: the baseline has no entry for the 3 rules and the real catalogue passes. For each field, removing it from `chrome` makes `build-catalog --validate` and `--check` exit 1 and print `[<rule>]`. Unit: absent and empty values |
+| DEF-2 / SEC-15 (Low) | `84fe000` | `tools/check-site.mjs` now tests `/^\d/` instead of `/^d/`, so pack list locations print as `docs/feature-guide.md:287: ...` | `tools/check-site.mjs` | CLI: an extra row prints `file:line:` at its own line and never `file: line`; a message with no line keeps `file: message` |
+| DEF-3 (Low) | `84fe000` | A missing or renamed `docs/feature-guide.md` is a failure. `check-site` reports `docs/feature-guide.md: missing; ...`. `sync-facts` reports it from the command line, in `--check` and in write mode (write mode then writes nothing). In-process callers keep `requireGuide: false` as the default, because the unit tests use minimal sites. `check-site` reports the missing guide itself, so it does not report it twice | `tools/check-site.mjs`, `tools/sync-facts.mjs` | CLI: in a site copy with the guide renamed, `check-site` exits 1, `sync-facts --check` exits 1, and `sync-facts` exits 1 without touching `index.html` |
+| DEF-5 (Low) | `bceb185` | The key-label code in `marketplace.js` now takes a Mac-only flag. On Mac-only packs the `enter` token reads "Return". Packs for Windows, or for both platforms, keep "Enter". The key that is sent does not change | `marketplace.js`, `tests/e2e/key-labels.test.mjs`, `tests/e2e/sprint4-qa.test.mjs` (the QA expectation is now "Return") | Browser: Logic Pro "Go to beginning" shows `Return` and no tile shows "Enter". Figma "Present" shows `Ctrl/⌘+Alt/⌥+Enter` and Outlook "Send" shows `Ctrl+Enter`. The pack file still sends `{ mods: [], key: "enter" }` |
+| Pixelmator host | `1d80c3a` | `pixelmator.com` redirects (301) to `www.pixelmator.com`. The allowlist now has `www.pixelmator.com`, and the bare host is removed (no other pack used it). The Pixelmator Pro source is `https://www.pixelmator.com/support/guide/pixelmator-pro/1212`. `catalog.json` was rebuilt | `packs/source-domains.json`, `packs/pixelmatorpro.meta.json`, `catalog.json`, `tests/sprint4-qa.test.mjs` (host list), `tests/sprint4-fixes.test.mjs` | Unit: the new URL passes the allowlist, the old URL is rejected, and the catalogue matches |
+| DEF-4 (Low) | `fe04953` | The meta `match` list already takes several names; Acrobat, Edge and JetBrains, for example, list process names. GIMP now matches `GIMP`, `GNU Image Manipulation Program`, `GIMP-2.10` (the Mac app) and `gimp-2.10.exe` (Windows). The launcher tile is in the pack file (`appName: "GIMP"`), so it is unchanged. Instead, the gimp row of `docs/06-release/pack-compat-sprint-4.json` has an import-check note: try GIMP 2.10, confirm it is recognised and that the launcher starts it, and if it does not, narrow the assumption to GIMP 3.0 | `packs/gimp.meta.json`, `catalog.json`, `docs/06-release/pack-compat-sprint-4.json`, `tests/sprint4-fixes.test.mjs` | Unit: the match names, the catalogue, the launcher unchanged, version 1.0.0 with one `added` note |
+
+**Why Pixelmator Pro and GIMP stay at 1.0.0.** This is the rule used in Sprint 3: a version bump and a `changed` note describe a change to a released pack. Neither pack is on `main` or on `sprint/3`, so 1.0.0 has not been released. The fix is part of the first release and is covered by the existing `added` note. `check-pack-changes` agrees: against `main` and against `sprint/3` it sees both packs as added and passes. The sprint-plan merge order is unchanged: land US-45 first, and the allowlist change goes with it.
+
+### Results
+
+| Suite | Tests | Pass | Fail | Skipped |
+|---|---|---|---|---|
+| Unit + integration (`node --test --experimental-test-coverage --test-coverage-exclude="tests/**" "tests/*.test.mjs" "tests/integration/*.test.mjs"`, 95 s, 540 s outer timeout) | 349 | 346 | 0 | 3 (SEC-9/SEC-10 file symlinks, Windows) |
+| Browser e2e (`node --test --test-timeout=240000 "tests/e2e/*.test.mjs"`, 23 s, 540 s outer timeout) | 39 | 39 | 0 | 0 |
+
+- The new tests:
+  - 6 CLI tests in `tests/integration/sprint4-fix-loop-1-cli.test.mjs`;
+  - 2 unit tests in `tests/sprint4-fixes.test.mjs`;
+  - 1 browser test in `tests/e2e/key-labels.test.mjs`;
+  - new assertions in `tests/quality.test.mjs`.
+- Line coverage is 98.48% overall and 100% for `quality.mjs`. For `check-site.mjs` it is 92.81%, and for `sync-facts.mjs` 89.00%: the uncovered lines are the command-line entry points and the `requireGuide` branch, which the CLI tests run in child processes.
+- Tool checks:
+  - `build-catalog --check` passes: 61 packs, 67 known failures, and no new baseline entry.
+  - `icon-coverage --check`, `sync-facts --check`, `sync-layout --check` and `check-site` pass (`check-site` with the 15 accepted release-blocker warnings).
+  - `check-pack-changes --base main` and `--base sprint/3` pass.
+  - `check-pack-compat --base bf3a49b` exits 1 by design: 24 results are pending.
+
+### Notes
+
+- The question in section 8, item 1 (Pixelmator host) is answered: `www.pixelmator.com`.
+- Section 1 and section 2 still name `pixelmator.com` as they were written in the sprint. The allowlist now holds `www.pixelmator.com`.
+- Not changed in this loop (outside the requested scope):
+  - In `tools/check-site.mjs`, `VIDEO_TEXT` is `/.(md|...)$/`. It has the same kind of missing backslash as DEF-2, but it has no visible effect, because any character before the extension still matches.
+  - Mac-only packs that use `backspace` still read "Backspace" (a Mac keyboard says "Delete").
