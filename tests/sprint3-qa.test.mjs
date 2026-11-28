@@ -10,7 +10,7 @@
 // - The CapCut exclusion is the only exclusion, and its id is not reused by a pack file.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { CATEGORIES } from '../tools/lib/pack-meta.mjs';
 import { meaningfulControls } from '../tools/lib/quality.mjs';
@@ -109,12 +109,15 @@ for (const [id, want] of Object.entries(ANCHORS)) {
   });
 }
 
-test('QA derived counts: packs/, catalog.json, index.html and the feature guide agree (55 packs, 31 with Mac)', () => {
+test('QA derived counts: packs/, catalog.json, index.html and the feature guide agree (55 packs, 31 with Mac at the end of Sprint 3; derived from packs/ since Sprint 4)', () => {
   const packs = json('catalog.json').packs;
   const mac = packs.filter((p) => p.platforms.includes('mac')).length;
   assert.equal(packs.length, packCount());
-  assert.equal(packs.length, 55);
-  assert.equal(mac, 31);
+  // Sprint 4: later pack stories add packs, so the expected counts come from the meta files.
+  const metas = readdirSync(resolve(root, 'packs')).filter((f) => f.endsWith('.meta.json')).map((f) => json(`packs/${f}`));
+  assert.equal(packs.length, metas.length);
+  assert.ok(packs.length >= 55);
+  assert.equal(mac, metas.filter((m) => m.platforms.includes('mac')).length);
   const fact = (file, name) => [...read(file).matchAll(new RegExp(`data-fact="${name}">([^<]*)<`, 'g'))].map((m) => m[1]);
   for (const file of ['index.html', 'docs/feature-guide.md']) {
     const n = fact(file, 'packCount');
@@ -136,8 +139,9 @@ test('QA categories: every one of the 13 categories has 2 or more packs and ever
     by.set(p.category, by.get(p.category) + 1);
   }
   for (const [c, n] of by) assert.ok(n >= 2, `${c} has ${n}`);
-  assert.equal(by.get('Video editing'), 5);
-  assert.equal(by.get('Design and photo'), 6);
+  // Sprint 3 snapshot (5 and 6); Sprint 4 adds Pixelmator Pro and GIMP to Design and photo.
+  assert.ok(by.get('Video editing') >= 5);
+  assert.ok(by.get('Design and photo') >= 6);
 });
 
 test('QA CapCut exclusion: the only excluded app, its id is reserved (no pack or meta file), and it is not in the catalogue', () => {

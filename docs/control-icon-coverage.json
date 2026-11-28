@@ -3031,6 +3031,265 @@
     "result": "registered"
   },
   {
+    "pack": "gimp",
+    "path": "items[0]",
+    "label": "GIMP",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[1]",
+    "label": "Selection tools",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[1].items[0]",
+    "label": "Rectangle select",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[1].items[1]",
+    "label": "Ellipse select",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[1].items[2]",
+    "label": "Free select",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[1].items[3]",
+    "label": "Fuzzy select",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[2]",
+    "label": "Paint tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[2].items[0]",
+    "label": "Paintbrush",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[2].items[1]",
+    "label": "Pencil",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[2].items[2]",
+    "label": "Eraser",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[2].items[3]",
+    "label": "Clone",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[2].items[4]",
+    "label": "Heal",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[2].items[5]",
+    "label": "Color picker",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[3]",
+    "label": "Transform tools",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[3].items[0]",
+    "label": "Move",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[3].items[1]",
+    "label": "Crop",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[3].items[2]",
+    "label": "Rotate",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[3].items[3]",
+    "label": "Scale",
+    "icon": "transform",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[3].items[4]",
+    "label": "Text",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[3].items[5]",
+    "label": "Zoom tool",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[4]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[5]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[6]",
+    "label": "New layer",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[7]",
+    "label": "Duplicate layer",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[8]",
+    "label": "Select none",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[9]",
+    "label": "Invert selection",
+    "icon": "swap",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[10]",
+    "label": "Swap colors",
+    "icon": "swap",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[11]",
+    "label": "Default colors",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[12]",
+    "label": "Export as",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[13]",
+    "label": "Fit image in window",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[14]",
+    "label": "Show or hide docks",
+    "icon": "visibility",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[15]",
+    "label": "Brush size",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[15].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[15].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[16]",
+    "label": "Canvas zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[16].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "gimp",
+    "path": "items[16].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
     "pack": "githubdesktop",
     "path": "items[0]",
     "label": "GitHub Desktop",
@@ -4657,6 +4916,181 @@
   {
     "pack": "photoshop",
     "path": "items[14].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[0]",
+    "label": "Pixelmator Pro",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[0]",
+    "label": "Arrange (move)",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[1]",
+    "label": "Rectangular selection",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[2]",
+    "label": "Lasso selection",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[3]",
+    "label": "Paint",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[4]",
+    "label": "Erase",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[5]",
+    "label": "Pen",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[6]",
+    "label": "Type",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[7]",
+    "label": "Crop",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[1].items[8]",
+    "label": "Zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[2]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[3]",
+    "label": "Redo",
+    "icon": "redo",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[4]",
+    "label": "New empty layer",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[5]",
+    "label": "Group layers",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[6]",
+    "label": "Select all",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[7]",
+    "label": "Deselect",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[8]",
+    "label": "Invert selection",
+    "icon": "swap",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[9]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[10]",
+    "label": "Brush size",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[10].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[10].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[11]",
+    "label": "Canvas zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[11].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "pixelmatorpro",
+    "path": "items[11].bindings.forward",
     "label": "forward",
     "icon": "zoom-in",
     "result": "registered"

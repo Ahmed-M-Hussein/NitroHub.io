@@ -15,7 +15,7 @@ const BR18 = {
   'Audio and music': ['ableton', 'flstudio', 'audacity'],
   Browsers: ['chrome', 'edge', 'firefox'],
   Communication: ['discord', 'slack', 'teams', 'whatsapp', 'zoom'],
-  'Design and photo': ['photoshop', 'illustrator', 'figma', 'canva', 'lightroomclassic', 'affinityphoto'],
+  'Design and photo': ['photoshop', 'illustrator', 'figma', 'canva', 'lightroomclassic', 'affinityphoto', 'pixelmatorpro', 'gimp'],
   Development: ['androidstudio', 'cursor', 'docker', 'githubdesktop', 'jetbrains', 'notepadpp', 'postman', 'sublime', 'visualstudio', 'vscode', 'terminal'],
   'Game development and 3D': ['unity', 'unreal', 'blender'],
   Gaming: ['steam', 'gamebar'],

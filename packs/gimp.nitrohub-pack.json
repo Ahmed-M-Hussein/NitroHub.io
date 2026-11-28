@@ -1,0 +1,363 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "GIMP",
+  "items": [
+    {
+      "type": "app",
+      "label": "GIMP",
+      "appName": "GIMP",
+      "icon": "launch"
+    },
+    {
+      "type": "group",
+      "label": "Selection tools",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Rectangle select",
+          "keys": {
+            "mods": [],
+            "key": "r"
+          },
+          "icon": "select"
+        },
+        {
+          "type": "shortcut",
+          "label": "Ellipse select",
+          "keys": {
+            "mods": [],
+            "key": "e"
+          },
+          "icon": "select"
+        },
+        {
+          "type": "shortcut",
+          "label": "Free select",
+          "keys": {
+            "mods": [],
+            "key": "f"
+          },
+          "icon": "selection"
+        },
+        {
+          "type": "shortcut",
+          "label": "Fuzzy select",
+          "keys": {
+            "mods": [],
+            "key": "u"
+          },
+          "icon": "selection"
+        }
+      ],
+      "icon": "selection"
+    },
+    {
+      "type": "group",
+      "label": "Paint tools",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Paintbrush",
+          "keys": {
+            "mods": [],
+            "key": "p"
+          },
+          "icon": "brush"
+        },
+        {
+          "type": "shortcut",
+          "label": "Pencil",
+          "keys": {
+            "mods": [],
+            "key": "n"
+          },
+          "icon": "brush"
+        },
+        {
+          "type": "shortcut",
+          "label": "Eraser",
+          "keys": {
+            "mods": [
+              "shift"
+            ],
+            "key": "e"
+          },
+          "icon": "brush"
+        },
+        {
+          "type": "shortcut",
+          "label": "Clone",
+          "keys": {
+            "mods": [],
+            "key": "c"
+          },
+          "icon": "duplicate"
+        },
+        {
+          "type": "shortcut",
+          "label": "Heal",
+          "keys": {
+            "mods": [],
+            "key": "h"
+          },
+          "icon": "brush"
+        },
+        {
+          "type": "shortcut",
+          "label": "Color picker",
+          "keys": {
+            "mods": [],
+            "key": "o"
+          },
+          "icon": "palette"
+        }
+      ],
+      "icon": "brush"
+    },
+    {
+      "type": "group",
+      "label": "Transform tools",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Move",
+          "keys": {
+            "mods": [],
+            "key": "m"
+          },
+          "icon": "move"
+        },
+        {
+          "type": "shortcut",
+          "label": "Crop",
+          "keys": {
+            "mods": [
+              "shift"
+            ],
+            "key": "c"
+          },
+          "icon": "crop"
+        },
+        {
+          "type": "shortcut",
+          "label": "Rotate",
+          "keys": {
+            "mods": [
+              "shift"
+            ],
+            "key": "r"
+          },
+          "icon": "rotate"
+        },
+        {
+          "type": "shortcut",
+          "label": "Scale",
+          "keys": {
+            "mods": [
+              "shift"
+            ],
+            "key": "s"
+          },
+          "icon": "transform"
+        },
+        {
+          "type": "shortcut",
+          "label": "Text",
+          "keys": {
+            "mods": [],
+            "key": "t"
+          },
+          "icon": "text"
+        },
+        {
+          "type": "shortcut",
+          "label": "Zoom tool",
+          "keys": {
+            "mods": [],
+            "key": "z"
+          },
+          "icon": "zoom"
+        }
+      ],
+      "icon": "transform"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Redo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "y"
+      },
+      "icon": "redo"
+    },
+    {
+      "type": "shortcut",
+      "label": "New layer",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "n"
+      },
+      "icon": "layers"
+    },
+    {
+      "type": "shortcut",
+      "label": "Duplicate layer",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "d"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Select none",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "a"
+      },
+      "icon": "close"
+    },
+    {
+      "type": "shortcut",
+      "label": "Invert selection",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "i"
+      },
+      "icon": "swap"
+    },
+    {
+      "type": "shortcut",
+      "label": "Swap colors",
+      "keys": {
+        "mods": [],
+        "key": "x"
+      },
+      "icon": "swap"
+    },
+    {
+      "type": "shortcut",
+      "label": "Default colors",
+      "keys": {
+        "mods": [],
+        "key": "d"
+      },
+      "icon": "palette"
+    },
+    {
+      "type": "shortcut",
+      "label": "Export as",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "e"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "shortcut",
+      "label": "Fit image in window",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "j"
+      },
+      "icon": "fit"
+    },
+    {
+      "type": "shortcut",
+      "label": "Show or hide docks",
+      "keys": {
+        "mods": [],
+        "key": "tab"
+      },
+      "icon": "visibility"
+    },
+    {
+      "type": "control",
+      "label": "Brush size",
+      "icon": "brush",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "bracketleft"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "bracketright"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Canvas zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "minus"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "shift"
+              ],
+              "key": "equal"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    }
+  ]
+}

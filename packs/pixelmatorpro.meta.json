@@ -1,0 +1,27 @@
+{
+  "name": "Pixelmator Pro",
+  "category": "Design and photo",
+  "description": "Edit images in Pixelmator Pro on Mac with the arrange, selection, paint, pen, type and crop tools, layers, selections, undo, brush size and canvas zoom. Needs Pixelmator Pro focused.",
+  "color": "#2A6BD8",
+  "icon": "palette",
+  "platforms": [
+    "mac"
+  ],
+  "match": [
+    "Pixelmator Pro"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "photo-editing",
+    "design"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "sources": [
+    "https://support.apple.com/guide/pixelmator-pro/pix71a3304c4/mac",
+    "https://pixelmator.com/support/guide/pixelmator-pro/1212"
+  ],
+  "assumptions": "Pixelmator Pro 3 or later on macOS with the default keyboard shortcuts; Pixelmator Pro must be the focused app with an image open. Single-key tool shortcuts work only while no text or value field is being edited. Shortcuts that need the Control key, such as full screen, are left out because packs cannot send Control on Mac."
+}

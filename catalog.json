@@ -659,6 +659,42 @@
       }
     },
     {
+      "id": "gimp",
+      "name": "GIMP",
+      "category": "Design and photo",
+      "description": "Edit images in GIMP on Windows and Mac with selection, paint and transform tools, layers, selections, colors, export, brush size and canvas zoom. Needs GIMP focused.",
+      "color": "#5C5543",
+      "icon": "palette",
+      "platforms": [
+        "windows",
+        "mac"
+      ],
+      "match": [
+        "GIMP",
+        "GNU Image Manipulation Program"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 33,
+      "formatVersion": 2,
+      "file": "packs/gimp.nitrohub-pack.json",
+      "sha256": "5ddd7d000a2a5389d172e636460403b1c47d40e7ab33a8cd5bb7e96a9d035356",
+      "tags": [
+        "photo-editing",
+        "illustration"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "sources": [
+        "https://docs.gimp.org/quickreference/gimp-keys-en.pdf"
+      ],
+      "assumptions": "GIMP 2.10 or 3.0 with the default shortcuts from the GIMP quick reference, on Windows and Mac; GIMP must be the focused app with the image window active. The reference lists Ctrl and Alt; GIMP on Mac maps Ctrl to Command and Alt to Option, so no Mac overrides are used. Zoom in sends Shift and the equals key, which types a plus sign on a US keyboard layout.",
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
       "id": "githubdesktop",
       "name": "GitHub Desktop",
       "category": "Development",
@@ -992,6 +1028,41 @@
         "photo-editing",
         "design"
       ],
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
+      "id": "pixelmatorpro",
+      "name": "Pixelmator Pro",
+      "category": "Design and photo",
+      "description": "Edit images in Pixelmator Pro on Mac with the arrange, selection, paint, pen, type and crop tools, layers, selections, undo, brush size and canvas zoom. Needs Pixelmator Pro focused.",
+      "color": "#2A6BD8",
+      "icon": "palette",
+      "platforms": [
+        "mac"
+      ],
+      "match": [
+        "Pixelmator Pro"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 21,
+      "formatVersion": 2,
+      "file": "packs/pixelmatorpro.nitrohub-pack.json",
+      "sha256": "84de1657c6e79f8aca8438a61d1a1a419e69ce148c923c4a4a3f0b6857617b4f",
+      "tags": [
+        "photo-editing",
+        "design"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "sources": [
+        "https://support.apple.com/guide/pixelmator-pro/pix71a3304c4/mac",
+        "https://pixelmator.com/support/guide/pixelmator-pro/1212"
+      ],
+      "assumptions": "Pixelmator Pro 3 or later on macOS with the default keyboard shortcuts; Pixelmator Pro must be the focused app with an image open. Single-key tool shortcuts work only while no text or value field is being edited. Shortcuts that need the Control key, such as full screen, are left out because packs cannot send Control on Mac.",
       "verification": {
         "level": "schema-validated"
       }

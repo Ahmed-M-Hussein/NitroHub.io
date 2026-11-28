@@ -35,6 +35,20 @@
       "date": "2026-11-28",
       "type": "added",
       "note": "Added Affinity Photo 2 for Windows and Mac: tools, pixel layers, selections, export, canvas zoom and brush size."
+    },
+    {
+      "pack": "pixelmatorpro",
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "type": "added",
+      "note": "Added Pixelmator Pro for Mac: tools, layers, selections, undo and redo, save, brush size and canvas zoom."
+    },
+    {
+      "pack": "gimp",
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "type": "added",
+      "note": "Added GIMP for Windows and Mac: selection, paint and transform tools, layers, selections, colors, export, brush size and canvas zoom."
     }
   ],
   "excluded": [

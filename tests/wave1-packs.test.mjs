@@ -1,5 +1,5 @@
 // Wave 1 creative packs (EP-10, BR-21): US-42 Final Cut Pro and iMovie, US-43 After Effects and
-// CapCut, US-44 Lightroom Classic and Affinity Photo. Common acceptance for every new pack:
+// CapCut, US-44 Lightroom Classic and Affinity Photo, US-45 Pixelmator Pro and GIMP. Common acceptance for every new pack:
 // format v2 pack plus a meta file with all US-27 fields, the quality gate with 8 or more meaningful
 // controls, every platform the app runs on with official sources, registered icons, the BR-18
 // category with 2 or more tags, and version 1.0.0 with an "added" change note.
@@ -25,6 +25,8 @@ const PUBLISHED = {
   aftereffects: { name: 'Adobe After Effects', category: 'Video editing', platforms: ['windows', 'mac'], story: 'US-43' },
   lightroomclassic: { name: 'Adobe Lightroom Classic', category: 'Design and photo', platforms: ['windows', 'mac'], story: 'US-44' },
   affinityphoto: { name: 'Affinity Photo', category: 'Design and photo', platforms: ['windows', 'mac'], story: 'US-44' },
+  pixelmatorpro: { name: 'Pixelmator Pro', category: 'Design and photo', platforms: ['mac'], story: 'US-45' },
+  gimp: { name: 'GIMP', category: 'Design and photo', platforms: ['windows', 'mac'], story: 'US-45' },
 };
 
 const json = (f) => JSON.parse(read(f));
@@ -210,4 +212,25 @@ test('US-44 Scenario: Version-specific shortcut (the supported Affinity Photo ve
   assert.match(a, /Affinity Photo 2 \(version 2\)/);
   assert.match(a, /Not checked against Affinity Photo 1/);
   assert.match(json('packs/lightroomclassic.meta.json').assumptions, /Lightroom Classic 13 or later/);
+});
+
+// ---------------------------------------------------------------- US-45
+
+test('US-45 Scenario: Platforms match app availability (Pixelmator Pro lists [mac] and GIMP lists [mac, windows])', () => {
+  const c = catalog();
+  assert.deepEqual(c.get('pixelmatorpro').platforms, ['mac']);
+  assert.deepEqual([...c.get('gimp').platforms].sort(), ['mac', 'windows']);
+  // GIMP maps Ctrl to Command on Mac, so no binding needs a macKeys override; the assumptions say so.
+  const walk = (items) => items.flatMap((i) => [i, ...(i.items ? walk(i.items) : []), ...Object.values(i.controlSettings?.bindings ?? {})]);
+  assert.ok(walk(json('packs/gimp.nitrohub-pack.json').items).every((i) => i.macKeys === undefined));
+  assert.match(json('packs/gimp.meta.json').assumptions, /maps Ctrl to Command/);
+  assert.match(json('packs/pixelmatorpro.meta.json').assumptions, /Control key/);
+});
+
+test('US-45 Scenario: Wave 1 complete (8 of 8 wave 1 apps are published or excluded with a documented reason)', () => {
+  const wave1 = ['finalcutpro', 'imovie', 'aftereffects', 'capcut', 'lightroomclassic', 'affinityphoto', 'pixelmatorpro', 'gimp'];
+  const excluded = new Map((changelog().excluded ?? []).map((x) => [x.pack, x]));
+  const c = catalog();
+  const decided = wave1.filter((id) => c.has(id) !== excluded.has(id) && (c.has(id) || excluded.get(id).reason.length > 20));
+  assert.equal(decided.length, 8, `decided: ${decided.join(', ')}`);
 });

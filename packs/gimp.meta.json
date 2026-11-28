@@ -1,0 +1,28 @@
+{
+  "name": "GIMP",
+  "category": "Design and photo",
+  "description": "Edit images in GIMP on Windows and Mac with selection, paint and transform tools, layers, selections, colors, export, brush size and canvas zoom. Needs GIMP focused.",
+  "color": "#5C5543",
+  "icon": "palette",
+  "platforms": [
+    "windows",
+    "mac"
+  ],
+  "match": [
+    "GIMP",
+    "GNU Image Manipulation Program"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "photo-editing",
+    "illustration"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "sources": [
+    "https://docs.gimp.org/quickreference/gimp-keys-en.pdf"
+  ],
+  "assumptions": "GIMP 2.10 or 3.0 with the default shortcuts from the GIMP quick reference, on Windows and Mac; GIMP must be the focused app with the image window active. The reference lists Ctrl and Alt; GIMP on Mac maps Ctrl to Command and Alt to Option, so no Mac overrides are used. Zoom in sends Shift and the equals key, which types a plus sign on a US keyboard layout."
+}

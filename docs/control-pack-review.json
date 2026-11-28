@@ -375,6 +375,23 @@
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
   },
   {
+    "id": "gimp",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://docs.gimp.org/quickreference/gimp-keys-en.pdf",
+    "notes": "GIMP 2.10 and 3.0 default shortcuts; Ctrl and Alt map to Command and Option on Mac. The image window must be focused.",
+    "changes": [
+      "New pack (US-45, Sprint 4)"
+    ],
+    "before": 0,
+    "after": 31,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No absolute brush or zoom values; zoom in assumes a US keyboard layout for the plus key."
+  },
+  {
     "id": "githubdesktop",
     "platforms": [
       "windows"
@@ -559,6 +576,22 @@
     "iconCoverage": "100% explicit registered icons",
     "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "pixelmatorpro",
+    "platforms": [
+      "mac"
+    ],
+    "source": "https://support.apple.com/guide/pixelmator-pro/pix71a3304c4/mac",
+    "notes": "Pixelmator Pro default shortcuts on macOS; an image must be open and focused. Control-key shortcuts (full screen) are left out because the format cannot send Control.",
+    "changes": [
+      "New pack (US-45, Sprint 4)"
+    ],
+    "before": 0,
+    "after": 21,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No Control-key shortcuts; no absolute brush or adjustment values."
   },
   {
     "id": "postman",
