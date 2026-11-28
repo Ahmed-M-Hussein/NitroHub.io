@@ -2,8 +2,9 @@ name: Site checks
 
 # Site consistency (US-4: old name, shared facts, layout, links, noopener, developer terms,
 # release-blocker warnings) and the unit tests.
-# SEC-3: actions are pinned to major-version tags. Pin them to full commit SHAs (with a version
-# comment) once the SHAs are confirmed; they were not available offline when this was written.
+# Actions are pinned to full commit SHAs with the version as a comment (SEC-3); Dependabot
+# (.github/dependabot.yml) proposes updates. This workflow runs the pull request's own code; it
+# guards site consistency, not trust decisions (those are in validate.yml, with base-branch tools).
 on:
   pull_request:
     paths: ['**.html', '**.js', '**.mjs', '**.json', '**.css', '**.md', 'docs/**', 'tools/**', 'tests/**', '.github/workflows/site.yml']
@@ -16,8 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - name: Site consistency (old name, facts, layout, links, noopener, developer terms)
