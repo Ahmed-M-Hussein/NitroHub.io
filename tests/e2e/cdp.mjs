@@ -63,8 +63,12 @@ export async function launch() {
     ...(process.platform === 'linux' && process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' });
   const portFile = join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 200 && !existsSync(portFile); i++) await sleep(50);
+  // On Windows the browser can still hold the file open while it writes it (EBUSY): retry, and never
+  // let the error escape, because a failed launch would leave the browser running and the test
+  // process waiting on it until the outer timeout.
+  const readPort = () => { try { return readFileSync(portFile, 'utf8').trim().split('\n'); } catch { return []; } };
   let lines = [];
-  for (let i = 0; i < 50 && lines.length < 2; i++) { lines = existsSync(portFile) ? readFileSync(portFile, 'utf8').trim().split('\n') : []; if (lines.length < 2) await sleep(50); }
+  for (let i = 0; i < 50 && lines.length < 2; i++) { lines = existsSync(portFile) ? readPort() : []; if (lines.length < 2) await sleep(50); }
   if (lines.length < 2) { proc.kill(); throw new Error(`browser did not start: ${exe}`); }
   const ws = new WebSocket(`ws://127.0.0.1:${lines[0].trim()}${lines[1].trim()}`);
   await new Promise((ok, fail) => { ws.onopen = ok; ws.onerror = fail; });

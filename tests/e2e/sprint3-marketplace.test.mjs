@@ -82,7 +82,7 @@ test('US-33 (rendered): the category chips are All plus the 13 BR-18 categories;
 test('US-42/43/44 (rendered): the five wave 1 packs show in their category with the right platform label', { skip: skipE2E, timeout: 120_000 }, async () => {
   const p = await marketplace();
   assert.equal(await p.run(count), `${catalog.length} packs`);
-  assert.equal(catalog.length, 55);
+  assert.ok(catalog.length >= 55, 'Sprint 3 left 55 packs; later sprints add more (derived)');
   const all = await p.run(cards);
   for (const [name, want] of Object.entries(WAVE1)) {
     const card = all.find((c) => c.name === name);
@@ -92,10 +92,10 @@ test('US-42/43/44 (rendered): the five wave 1 packs show in their category with 
     assert.ok(card.tags.includes('Official'), name);
     assert.ok(!card.tags.includes('Windows only'), `${name} shows no "Windows only" note`);
   }
-  // Platform filter: Mac shows 31, including the two Mac-only packs; Windows hides them.
+  // Platform filter: Mac shows every Mac pack (31 at the end of Sprint 3), including the two Mac-only packs; Windows hides them.
   await clickButton(p, '#platform', 'Mac');
   await until(p, `document.querySelector('#count').textContent === '${MAC} packs'`);
-  assert.equal(MAC, 31);
+  assert.ok(MAC >= 31);
   const mac = (await p.run(cards)).map((c) => c.name);
   for (const name of Object.keys(WAVE1)) assert.ok(mac.includes(name), `${name} is listed for Mac`);
   await clickButton(p, '#platform', 'Windows');
