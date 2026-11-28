@@ -1,0 +1,28 @@
+{
+  "name": "Affinity Photo",
+  "category": "Design and photo",
+  "description": "Retouch in Affinity Photo 2 with painting and selection tools, pixel layers, merge and group, selections, export, canvas zoom and brush size. Needs Affinity Photo focused in the Photo persona.",
+  "color": "#7E4DD2",
+  "icon": "palette",
+  "platforms": [
+    "windows",
+    "mac"
+  ],
+  "match": [
+    "Affinity Photo 2",
+    "Affinity Photo"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "photo-editing",
+    "design"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-28",
+  "updated": "2026-11-28",
+  "sources": [
+    "https://affinity.help/photo2/en-US.lproj/index.html"
+  ],
+  "assumptions": "Affinity Photo 2 (version 2) with the default shortcuts in the Photo persona on Windows and Mac; Affinity Photo must be focused. Ctrl on Windows maps to Command on Mac and Alt to Option, so no Mac overrides are needed. Not checked against Affinity Photo 1 or the later all-in-one Affinity app, whose shortcuts may differ. Redo is left out because its default differs between Windows and Mac."
+}

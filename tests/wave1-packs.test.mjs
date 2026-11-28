@@ -23,6 +23,8 @@ const PUBLISHED = {
   finalcutpro: { name: 'Final Cut Pro', category: 'Video editing', platforms: ['mac'], story: 'US-42' },
   imovie: { name: 'iMovie', category: 'Video editing', platforms: ['mac'], story: 'US-42' },
   aftereffects: { name: 'Adobe After Effects', category: 'Video editing', platforms: ['windows', 'mac'], story: 'US-43' },
+  lightroomclassic: { name: 'Adobe Lightroom Classic', category: 'Design and photo', platforms: ['windows', 'mac'], story: 'US-44' },
+  affinityphoto: { name: 'Affinity Photo', category: 'Design and photo', platforms: ['windows', 'mac'], story: 'US-44' },
 };
 
 const json = (f) => JSON.parse(read(f));
@@ -191,4 +193,21 @@ test('exclusion records are validated, and an app cannot be both published and e
   const r = run(['--validate'], site.dir);
   assert.equal(r.code, 1);
   assert.match(r.err.join('\n'), /imovie: published but also listed in packs\/changelog\.json "excluded"/);
+});
+
+// ---------------------------------------------------------------- US-44
+
+test('US-44 Scenario: Published in Design and photo (Lightroom Classic and Affinity Photo, mac and windows)', () => {
+  const c = catalog();
+  for (const id of ['lightroomclassic', 'affinityphoto']) {
+    assert.equal(c.get(id).category, 'Design and photo');
+    assert.deepEqual([...c.get(id).platforms].sort(), ['mac', 'windows']);
+  }
+});
+
+test('US-44 Scenario: Version-specific shortcut (the supported Affinity Photo version is stated in assumptions)', () => {
+  const a = json('packs/affinityphoto.meta.json').assumptions;
+  assert.match(a, /Affinity Photo 2 \(version 2\)/);
+  assert.match(a, /Not checked against Affinity Photo 1/);
+  assert.match(json('packs/lightroomclassic.meta.json').assumptions, /Lightroom Classic 13 or later/);
 });

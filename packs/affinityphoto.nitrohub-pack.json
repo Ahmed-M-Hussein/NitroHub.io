@@ -1,0 +1,323 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Affinity Photo",
+  "items": [
+    {
+      "type": "app",
+      "label": "Affinity Photo",
+      "appName": "Affinity Photo 2",
+      "icon": "launch"
+    },
+    {
+      "type": "group",
+      "label": "Tools",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Move",
+          "keys": {
+            "mods": [],
+            "key": "v"
+          },
+          "icon": "move"
+        },
+        {
+          "type": "shortcut",
+          "label": "Paint brush",
+          "keys": {
+            "mods": [],
+            "key": "b"
+          },
+          "icon": "brush"
+        },
+        {
+          "type": "shortcut",
+          "label": "Erase brush",
+          "keys": {
+            "mods": [],
+            "key": "e"
+          },
+          "icon": "delete"
+        },
+        {
+          "type": "shortcut",
+          "label": "Crop",
+          "keys": {
+            "mods": [],
+            "key": "c"
+          },
+          "icon": "crop"
+        },
+        {
+          "type": "shortcut",
+          "label": "Selection brush",
+          "keys": {
+            "mods": [],
+            "key": "w"
+          },
+          "icon": "selection"
+        },
+        {
+          "type": "shortcut",
+          "label": "Rectangular marquee",
+          "keys": {
+            "mods": [],
+            "key": "m"
+          },
+          "icon": "select"
+        },
+        {
+          "type": "shortcut",
+          "label": "Freehand selection",
+          "keys": {
+            "mods": [],
+            "key": "l"
+          },
+          "icon": "selection"
+        },
+        {
+          "type": "shortcut",
+          "label": "Color picker",
+          "keys": {
+            "mods": [],
+            "key": "i"
+          },
+          "icon": "palette"
+        },
+        {
+          "type": "shortcut",
+          "label": "Artistic text",
+          "keys": {
+            "mods": [],
+            "key": "t"
+          },
+          "icon": "text"
+        },
+        {
+          "type": "shortcut",
+          "label": "View (hand)",
+          "keys": {
+            "mods": [],
+            "key": "h"
+          },
+          "icon": "hand"
+        },
+        {
+          "type": "shortcut",
+          "label": "Zoom",
+          "keys": {
+            "mods": [],
+            "key": "z"
+          },
+          "icon": "zoom"
+        }
+      ],
+      "icon": "brush"
+    },
+    {
+      "type": "shortcut",
+      "label": "New pixel layer",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "n"
+      },
+      "icon": "layers"
+    },
+    {
+      "type": "shortcut",
+      "label": "Duplicate",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "j"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Group",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "g"
+      },
+      "icon": "group"
+    },
+    {
+      "type": "shortcut",
+      "label": "Merge down",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "e"
+      },
+      "icon": "merge"
+    },
+    {
+      "type": "shortcut",
+      "label": "Select all",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "a"
+      },
+      "icon": "selection"
+    },
+    {
+      "type": "shortcut",
+      "label": "Deselect",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "d"
+      },
+      "icon": "close"
+    },
+    {
+      "type": "shortcut",
+      "label": "Invert pixel selection",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "i"
+      },
+      "icon": "swap"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Save",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "s"
+      },
+      "icon": "save"
+    },
+    {
+      "type": "shortcut",
+      "label": "Export",
+      "keys": {
+        "mods": [
+          "primary",
+          "alt",
+          "shift"
+        ],
+        "key": "w"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "shortcut",
+      "label": "Zoom to fit",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "0"
+      },
+      "icon": "fit"
+    },
+    {
+      "type": "shortcut",
+      "label": "Actual pixels",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "1"
+      },
+      "icon": "zoom"
+    },
+    {
+      "type": "shortcut",
+      "label": "Hide interface",
+      "keys": {
+        "mods": [],
+        "key": "tab"
+      },
+      "icon": "visibility"
+    },
+    {
+      "type": "control",
+      "label": "Brush size",
+      "icon": "brush",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "repeat": true,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "bracketleft"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "bracketright"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    },
+    {
+      "type": "control",
+      "label": "Canvas zoom",
+      "icon": "zoom",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "minus"
+            },
+            "icon": "zoom-out"
+          },
+          "forward": {
+            "keys": {
+              "mods": [
+                "primary"
+              ],
+              "key": "equal"
+            },
+            "icon": "zoom-in"
+          }
+        }
+      }
+    }
+  ]
+}

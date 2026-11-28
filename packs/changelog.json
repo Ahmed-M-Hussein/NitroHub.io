@@ -21,6 +21,20 @@
       "date": "2026-11-28",
       "type": "added",
       "note": "Added Adobe After Effects for Windows and Mac: tools, layer properties, compositions, render queue, trims, work area, zoom and frame jog."
+    },
+    {
+      "pack": "lightroomclassic",
+      "version": "1.0.0",
+      "date": "2026-11-28",
+      "type": "added",
+      "note": "Added Adobe Lightroom Classic for Windows and Mac: views, ratings, flags, color labels, navigation, crop, develop settings, import and export."
+    },
+    {
+      "pack": "affinityphoto",
+      "version": "1.0.0",
+      "date": "2026-11-28",
+      "type": "added",
+      "note": "Added Affinity Photo 2 for Windows and Mac: tools, pixel layers, selections, export, canvas zoom and brush size."
     }
   ],
   "excluded": [

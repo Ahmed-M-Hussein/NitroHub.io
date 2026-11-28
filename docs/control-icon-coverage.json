@@ -224,6 +224,230 @@
     "result": "registered"
   },
   {
+    "pack": "affinityphoto",
+    "path": "items[0]",
+    "label": "Affinity Photo",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1]",
+    "label": "Tools",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[0]",
+    "label": "Move",
+    "icon": "move",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[1]",
+    "label": "Paint brush",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[2]",
+    "label": "Erase brush",
+    "icon": "delete",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[3]",
+    "label": "Crop",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[4]",
+    "label": "Selection brush",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[5]",
+    "label": "Rectangular marquee",
+    "icon": "select",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[6]",
+    "label": "Freehand selection",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[7]",
+    "label": "Color picker",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[8]",
+    "label": "Artistic text",
+    "icon": "text",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[9]",
+    "label": "View (hand)",
+    "icon": "hand",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[1].items[10]",
+    "label": "Zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[2]",
+    "label": "New pixel layer",
+    "icon": "layers",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[3]",
+    "label": "Duplicate",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[4]",
+    "label": "Group",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[5]",
+    "label": "Merge down",
+    "icon": "merge",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[6]",
+    "label": "Select all",
+    "icon": "selection",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[7]",
+    "label": "Deselect",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[8]",
+    "label": "Invert pixel selection",
+    "icon": "swap",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[9]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[10]",
+    "label": "Save",
+    "icon": "save",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[11]",
+    "label": "Export",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[12]",
+    "label": "Zoom to fit",
+    "icon": "fit",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[13]",
+    "label": "Actual pixels",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[14]",
+    "label": "Hide interface",
+    "icon": "visibility",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[15]",
+    "label": "Brush size",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[15].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[15].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[16]",
+    "label": "Canvas zoom",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[16].bindings.backward",
+    "label": "backward",
+    "icon": "zoom-out",
+    "result": "registered"
+  },
+  {
+    "pack": "affinityphoto",
+    "path": "items[16].bindings.forward",
+    "label": "forward",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
     "pack": "aftereffects",
     "path": "items[0]",
     "label": "After Effects",
@@ -3399,6 +3623,293 @@
     "path": "items[14].bindings.forward",
     "label": "forward",
     "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[0]",
+    "label": "Lightroom Classic",
+    "icon": "launch",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[1]",
+    "label": "Views and modules",
+    "icon": "pages",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[1].items[0]",
+    "label": "Grid",
+    "icon": "table",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[1].items[1]",
+    "label": "Loupe",
+    "icon": "zoom",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[1].items[2]",
+    "label": "Compare",
+    "icon": "split",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[1].items[3]",
+    "label": "Survey",
+    "icon": "group",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[1].items[4]",
+    "label": "Develop",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[2]",
+    "label": "Rating",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[2].items[0]",
+    "label": "1 star",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[2].items[1]",
+    "label": "2 stars",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[2].items[2]",
+    "label": "3 stars",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[2].items[3]",
+    "label": "4 stars",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[2].items[4]",
+    "label": "5 stars",
+    "icon": "star",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[2].items[5]",
+    "label": "No rating",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[3]",
+    "label": "Flag",
+    "icon": "check",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[3].items[0]",
+    "label": "Pick",
+    "icon": "check",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[3].items[1]",
+    "label": "Reject",
+    "icon": "close",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[3].items[2]",
+    "label": "Unflag",
+    "icon": "back",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[4]",
+    "label": "Color label",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[4].items[0]",
+    "label": "Red",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[4].items[1]",
+    "label": "Yellow",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[4].items[2]",
+    "label": "Green",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[4].items[3]",
+    "label": "Blue",
+    "icon": "palette",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[5]",
+    "label": "Previous / next photo",
+    "icon": "navigation",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[5].bindings.backward",
+    "label": "backward",
+    "icon": "previous",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[5].bindings.forward",
+    "label": "forward",
+    "icon": "next",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[6]",
+    "label": "Rotate left",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[7]",
+    "label": "Rotate right",
+    "icon": "rotate",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[8]",
+    "label": "Crop overlay",
+    "icon": "crop",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[9]",
+    "label": "Remove tool (spot removal)",
+    "icon": "brush",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[10]",
+    "label": "Before and after",
+    "icon": "swap",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[11]",
+    "label": "Auto tone",
+    "icon": "light",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[12]",
+    "label": "Black and white",
+    "icon": "brightness",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[13]",
+    "label": "Copy develop settings",
+    "icon": "copy",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[14]",
+    "label": "Paste develop settings",
+    "icon": "paste",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[15]",
+    "label": "Virtual copy",
+    "icon": "duplicate",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[16]",
+    "label": "Import",
+    "icon": "import",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[17]",
+    "label": "Export",
+    "icon": "export",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[18]",
+    "label": "Undo",
+    "icon": "undo",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[19]",
+    "label": "Toggle zoom",
+    "icon": "zoom-in",
+    "result": "registered"
+  },
+  {
+    "pack": "lightroomclassic",
+    "path": "items[20]",
+    "label": "Lights out",
+    "icon": "visibility",
     "result": "registered"
   },
   {

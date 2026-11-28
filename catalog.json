@@ -66,6 +66,42 @@
       }
     },
     {
+      "id": "affinityphoto",
+      "name": "Affinity Photo",
+      "category": "Design and photo",
+      "description": "Retouch in Affinity Photo 2 with painting and selection tools, pixel layers, merge and group, selections, export, canvas zoom and brush size. Needs Affinity Photo focused in the Photo persona.",
+      "color": "#7E4DD2",
+      "icon": "palette",
+      "platforms": [
+        "windows",
+        "mac"
+      ],
+      "match": [
+        "Affinity Photo 2",
+        "Affinity Photo"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 28,
+      "formatVersion": 2,
+      "file": "packs/affinityphoto.nitrohub-pack.json",
+      "sha256": "acc680960d2fc4660ef6d2b5d46d30461aaf76004e172683e6e771d7cda720ce",
+      "tags": [
+        "photo-editing",
+        "design"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-28",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://affinity.help/photo2/en-US.lproj/index.html"
+      ],
+      "assumptions": "Affinity Photo 2 (version 2) with the default shortcuts in the Photo persona on Windows and Mac; Affinity Photo must be focused. Ctrl on Windows maps to Command on Mac and Alt to Option, so no Mac overrides are needed. Not checked against Affinity Photo 1 or the later all-in-one Affinity app, whose shortcuts may differ. Redo is left out because its default differs between Windows and Mac.",
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
       "id": "aftereffects",
       "name": "Adobe After Effects",
       "category": "Video editing",
@@ -746,6 +782,43 @@
         "coding",
         "keyboard-heavy"
       ],
+      "verification": {
+        "level": "schema-validated"
+      }
+    },
+    {
+      "id": "lightroomclassic",
+      "name": "Adobe Lightroom Classic",
+      "category": "Design and photo",
+      "description": "Cull and edit photos in Lightroom Classic with views, star ratings, flags, color labels, photo navigation, crop, auto tone, develop settings, import and export. Needs Lightroom Classic focused.",
+      "color": "#001E36",
+      "icon": "palette",
+      "platforms": [
+        "windows",
+        "mac"
+      ],
+      "match": [
+        "Adobe Lightroom Classic",
+        "Lightroom Classic"
+      ],
+      "author": "NitroHub",
+      "official": true,
+      "items": 39,
+      "formatVersion": 2,
+      "file": "packs/lightroomclassic.nitrohub-pack.json",
+      "sha256": "634258be9989030e03a6a2ce0b5056b15b8089b7440bbd7a727b0ca9ce387c0e",
+      "tags": [
+        "photography",
+        "photo-editing",
+        "color-grading"
+      ],
+      "version": "1.0.0",
+      "added": "2026-11-28",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://helpx.adobe.com/lightroom-classic/help/keyboard-shortcuts.html"
+      ],
+      "assumptions": "Lightroom Classic 13 or later with the default shortcuts on Windows and Mac; Lightroom Classic must be focused, with the Library or Develop module open as each shortcut needs. Ctrl on Windows maps to Command on Mac, so no Mac overrides are needed. The Remove tool was called Spot Removal before version 13; both use Q.",
       "verification": {
         "level": "schema-validated"
       }

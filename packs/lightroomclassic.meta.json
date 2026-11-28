@@ -1,0 +1,29 @@
+{
+  "name": "Adobe Lightroom Classic",
+  "category": "Design and photo",
+  "description": "Cull and edit photos in Lightroom Classic with views, star ratings, flags, color labels, photo navigation, crop, auto tone, develop settings, import and export. Needs Lightroom Classic focused.",
+  "color": "#001E36",
+  "icon": "palette",
+  "platforms": [
+    "windows",
+    "mac"
+  ],
+  "match": [
+    "Adobe Lightroom Classic",
+    "Lightroom Classic"
+  ],
+  "author": "NitroHub",
+  "official": true,
+  "tags": [
+    "photography",
+    "photo-editing",
+    "color-grading"
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-28",
+  "updated": "2026-11-28",
+  "sources": [
+    "https://helpx.adobe.com/lightroom-classic/help/keyboard-shortcuts.html"
+  ],
+  "assumptions": "Lightroom Classic 13 or later with the default shortcuts on Windows and Mac; Lightroom Classic must be focused, with the Library or Develop module open as each shortcut needs. Ctrl on Windows maps to Command on Mac, so no Mac overrides are needed. The Remove tool was called Spot Removal before version 13; both use Q."
+}

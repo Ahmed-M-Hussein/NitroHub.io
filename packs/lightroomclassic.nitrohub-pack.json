@@ -1,0 +1,387 @@
+{
+  "format": "nitrohub-pack",
+  "version": 2,
+  "title": "Adobe Lightroom Classic",
+  "items": [
+    {
+      "type": "app",
+      "label": "Lightroom Classic",
+      "appName": "Adobe Lightroom Classic",
+      "icon": "launch"
+    },
+    {
+      "type": "group",
+      "label": "Views and modules",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Grid",
+          "keys": {
+            "mods": [],
+            "key": "g"
+          },
+          "icon": "table"
+        },
+        {
+          "type": "shortcut",
+          "label": "Loupe",
+          "keys": {
+            "mods": [],
+            "key": "e"
+          },
+          "icon": "zoom"
+        },
+        {
+          "type": "shortcut",
+          "label": "Compare",
+          "keys": {
+            "mods": [],
+            "key": "c"
+          },
+          "icon": "split"
+        },
+        {
+          "type": "shortcut",
+          "label": "Survey",
+          "keys": {
+            "mods": [],
+            "key": "n"
+          },
+          "icon": "group"
+        },
+        {
+          "type": "shortcut",
+          "label": "Develop",
+          "keys": {
+            "mods": [],
+            "key": "d"
+          },
+          "icon": "palette"
+        }
+      ],
+      "icon": "pages"
+    },
+    {
+      "type": "group",
+      "label": "Rating",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "1 star",
+          "keys": {
+            "mods": [],
+            "key": "1"
+          },
+          "icon": "star"
+        },
+        {
+          "type": "shortcut",
+          "label": "2 stars",
+          "keys": {
+            "mods": [],
+            "key": "2"
+          },
+          "icon": "star"
+        },
+        {
+          "type": "shortcut",
+          "label": "3 stars",
+          "keys": {
+            "mods": [],
+            "key": "3"
+          },
+          "icon": "star"
+        },
+        {
+          "type": "shortcut",
+          "label": "4 stars",
+          "keys": {
+            "mods": [],
+            "key": "4"
+          },
+          "icon": "star"
+        },
+        {
+          "type": "shortcut",
+          "label": "5 stars",
+          "keys": {
+            "mods": [],
+            "key": "5"
+          },
+          "icon": "star"
+        },
+        {
+          "type": "shortcut",
+          "label": "No rating",
+          "keys": {
+            "mods": [],
+            "key": "0"
+          },
+          "icon": "close"
+        }
+      ],
+      "icon": "star"
+    },
+    {
+      "type": "group",
+      "label": "Flag",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Pick",
+          "keys": {
+            "mods": [],
+            "key": "p"
+          },
+          "icon": "check"
+        },
+        {
+          "type": "shortcut",
+          "label": "Reject",
+          "keys": {
+            "mods": [],
+            "key": "x"
+          },
+          "icon": "close"
+        },
+        {
+          "type": "shortcut",
+          "label": "Unflag",
+          "keys": {
+            "mods": [],
+            "key": "u"
+          },
+          "icon": "back"
+        }
+      ],
+      "icon": "check"
+    },
+    {
+      "type": "group",
+      "label": "Color label",
+      "items": [
+        {
+          "type": "shortcut",
+          "label": "Red",
+          "keys": {
+            "mods": [],
+            "key": "6"
+          },
+          "icon": "palette"
+        },
+        {
+          "type": "shortcut",
+          "label": "Yellow",
+          "keys": {
+            "mods": [],
+            "key": "7"
+          },
+          "icon": "palette"
+        },
+        {
+          "type": "shortcut",
+          "label": "Green",
+          "keys": {
+            "mods": [],
+            "key": "8"
+          },
+          "icon": "palette"
+        },
+        {
+          "type": "shortcut",
+          "label": "Blue",
+          "keys": {
+            "mods": [],
+            "key": "9"
+          },
+          "icon": "palette"
+        }
+      ],
+      "icon": "palette"
+    },
+    {
+      "type": "control",
+      "label": "Previous / next photo",
+      "icon": "navigation",
+      "controlKind": "rocker",
+      "controlSettings": {
+        "orientation": "vertical",
+        "halfColumn": true,
+        "rows": 2,
+        "bindings": {
+          "backward": {
+            "keys": {
+              "mods": [],
+              "key": "left"
+            },
+            "icon": "previous"
+          },
+          "forward": {
+            "keys": {
+              "mods": [],
+              "key": "right"
+            },
+            "icon": "next"
+          }
+        }
+      }
+    },
+    {
+      "type": "shortcut",
+      "label": "Rotate left",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "bracketleft"
+      },
+      "icon": "rotate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Rotate right",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "bracketright"
+      },
+      "icon": "rotate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Crop overlay",
+      "keys": {
+        "mods": [],
+        "key": "r"
+      },
+      "icon": "crop"
+    },
+    {
+      "type": "shortcut",
+      "label": "Remove tool (spot removal)",
+      "keys": {
+        "mods": [],
+        "key": "q"
+      },
+      "icon": "brush"
+    },
+    {
+      "type": "shortcut",
+      "label": "Before and after",
+      "keys": {
+        "mods": [],
+        "key": "backslash"
+      },
+      "icon": "swap"
+    },
+    {
+      "type": "shortcut",
+      "label": "Auto tone",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "u"
+      },
+      "icon": "light"
+    },
+    {
+      "type": "shortcut",
+      "label": "Black and white",
+      "keys": {
+        "mods": [],
+        "key": "v"
+      },
+      "icon": "brightness"
+    },
+    {
+      "type": "shortcut",
+      "label": "Copy develop settings",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "c"
+      },
+      "icon": "copy"
+    },
+    {
+      "type": "shortcut",
+      "label": "Paste develop settings",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "v"
+      },
+      "icon": "paste"
+    },
+    {
+      "type": "shortcut",
+      "label": "Virtual copy",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "quote"
+      },
+      "icon": "duplicate"
+    },
+    {
+      "type": "shortcut",
+      "label": "Import",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "i"
+      },
+      "icon": "import"
+    },
+    {
+      "type": "shortcut",
+      "label": "Export",
+      "keys": {
+        "mods": [
+          "primary",
+          "shift"
+        ],
+        "key": "e"
+      },
+      "icon": "export"
+    },
+    {
+      "type": "shortcut",
+      "label": "Undo",
+      "keys": {
+        "mods": [
+          "primary"
+        ],
+        "key": "z"
+      },
+      "icon": "undo"
+    },
+    {
+      "type": "shortcut",
+      "label": "Toggle zoom",
+      "keys": {
+        "mods": [],
+        "key": "z"
+      },
+      "icon": "zoom-in"
+    },
+    {
+      "type": "shortcut",
+      "label": "Lights out",
+      "keys": {
+        "mods": [],
+        "key": "l"
+      },
+      "icon": "visibility"
+    }
+  ]
+}

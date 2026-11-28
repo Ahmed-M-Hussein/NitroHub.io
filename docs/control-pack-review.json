@@ -34,6 +34,23 @@
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
   },
   {
+    "id": "affinityphoto",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://affinity.help/photo2/en-US.lproj/index.html",
+    "notes": "Affinity Photo 2 default shortcuts in the Photo persona; Windows Ctrl and Alt map to Command and Option.",
+    "changes": [
+      "New pack (US-44, Sprint 3)"
+    ],
+    "before": 0,
+    "after": 28,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No Redo (platform default differs); no absolute brush or adjustment values."
+  },
+  {
     "id": "aftereffects",
     "platforms": [
       "windows",
@@ -421,6 +438,23 @@
     "iconCoverage": "100% explicit registered icons",
     "verification": "Schema and native roundtrip checks; target application/hardware testing remains required.",
     "unsupported": "No absolute XY/range/telemetry is inferred from keyboard shortcuts."
+  },
+  {
+    "id": "lightroomclassic",
+    "platforms": [
+      "windows",
+      "mac"
+    ],
+    "source": "https://helpx.adobe.com/lightroom-classic/help/keyboard-shortcuts.html",
+    "notes": "Lightroom Classic default shortcuts; Windows Ctrl maps to Command. Library or Develop module must be open as the shortcut needs.",
+    "changes": [
+      "New pack (US-44, Sprint 3)"
+    ],
+    "before": 0,
+    "after": 39,
+    "iconCoverage": "100% explicit registered icons",
+    "verification": "Schema validation only; in-app testing by the maintainer is still required.",
+    "unsupported": "No absolute slider values for develop settings."
   },
   {
     "id": "notepadpp",
