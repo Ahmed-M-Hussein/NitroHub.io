@@ -71,18 +71,20 @@ export function checkSite({ base = root, release = false } = {}) {
 
   // Facts (US-2, SEC-1, DEF-2, DEF-3) and layout (US-5), in check mode.
   let facts;
-  try { facts = syncFacts({ base, check: true }); } catch (error) { facts = { ok: false, messages: [`sync-facts: ${error.message}`], blockers: [] }; }
+  try { facts = syncFacts({ base, check: true, requireGuide: false }); } catch (error) { facts = { ok: false, messages: [`sync-facts: ${error.message}`], blockers: [] }; }
   if (!facts.ok) failures.push(...facts.messages);
   try {
     const layout = syncLayout({ base, check: true });
     if (!layout.ok) failures.push(...layout.messages);
   } catch (error) { failures.push(`sync-layout: ${error.message}`); }
 
-  // Feature guide pack list against the catalogue (US-46).
-  if (files.includes(GUIDE)) {
+  // Feature guide pack list against the catalogue (US-46). A missing or renamed guide fails: the
+  // pack list check must never be skipped silently (Sprint 4 fix loop 1, DEF-3).
+  if (!files.includes(GUIDE)) failures.push(`${GUIDE}: missing; the feature guide must exist so its pack list can be checked against catalog.json (US-46)`);
+  else {
     let catalog = null;
     try { catalog = JSON.parse(read('catalog.json')); } catch (error) { failures.push(`catalog.json: cannot read it to check the feature guide pack list (${error.message})`); }
-    if (catalog) for (const e of checkGuidePackList(read(GUIDE), catalog)) failures.push(/^d/.test(e) ? `${GUIDE}:${e}` : `${GUIDE}: ${e}`);
+    if (catalog) for (const e of checkGuidePackList(read(GUIDE), catalog)) failures.push(/^\d/.test(e) ? `${GUIDE}:${e}` : `${GUIDE}: ${e}`);
   }
 
   // Links, anchors, noopener and developer terms.

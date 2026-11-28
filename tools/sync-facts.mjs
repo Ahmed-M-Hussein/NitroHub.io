@@ -13,10 +13,12 @@ import { oneLine } from './lib/pack-meta.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
+export const GUIDE = 'docs/feature-guide.md';
+
 /** Files that may carry fact bindings: every root page plus the published feature guide. */
 export function factFiles(base = root) {
   const pages = readdirSync(base).filter((f) => f.endsWith('.html')).sort().map((f) => resolve(base, f));
-  const guide = resolve(base, 'docs', 'feature-guide.md');
+  const guide = resolve(base, GUIDE);
   return existsSync(guide) ? [...pages, guide] : pages;
 }
 
@@ -36,8 +38,11 @@ export function loadCountAllowlist(base = root) {
  * Runs the sync. Returns { ok, messages, blockers }. Writes files unless check is true.
  * Nothing is written when any error is found (unsafe URL fact, unknown fact, a binding that holds
  * markup or is unquoted, or a count claim that is not bound to a fact).
+ * With requireGuide (the command line), a missing docs/feature-guide.md is an error, so its bound
+ * facts are never skipped silently (Sprint 4 fix loop 1, DEF-3). Library callers with a minimal
+ * site (tests, check-site, which reports the missing guide itself) leave it off.
  */
-export function syncFacts({ base = root, check = false } = {}) {
+export function syncFacts({ base = root, check = false, requireGuide = false } = {}) {
   const facts = loadFacts(base);
   const urlErrors = validateFacts(facts);
   if (urlErrors.length) return { ok: false, messages: urlErrors, blockers: releaseBlockers(facts) };
@@ -45,6 +50,10 @@ export function syncFacts({ base = root, check = false } = {}) {
   const messages = [];
   const writes = [];
   let ok = true;
+  if (requireGuide && !existsSync(resolve(base, GUIDE))) {
+    ok = false;
+    messages.push(`${GUIDE}: missing; the feature guide carries bound facts and must exist`);
+  }
   for (const file of factFiles(base)) {
     const name = relative(base, file).replace(/\\/g, '/');
     const before = readFileSync(file, 'utf8');
@@ -83,7 +92,7 @@ export function syncFacts({ base = root, check = false } = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check');
   let result;
-  try { result = syncFacts({ check }); } catch (error) { console.error(`sync-facts: ${oneLine(error.message)}`); process.exit(1); }
+  try { result = syncFacts({ check, requireGuide: true }); } catch (error) { console.error(`sync-facts: ${oneLine(error.message)}`); process.exit(1); }
   for (const m of result.messages) (result.ok ? console.log : console.error)(oneLine(m));
   for (const b of result.blockers) console.warn(`Release blocker: ${oneLine(b)}`);
   if (!result.ok) { console.error(check ? 'Site facts are out of date. Run: node tools/sync-facts.mjs' : 'Site facts have errors.'); process.exit(1); }
