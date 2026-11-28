@@ -1,6 +1,6 @@
 # NitroHub site
 
-Interactive static site for NitroHub: feature map, architecture, playgrounds, get started, integrations and an end-to-end tour. Plain HTML, CSS and JS, no build step.
+Static site for NitroHub: the product overview (`index.html`), the feature explorer (`features.html`), the pack marketplace (`marketplace.html`) and the pack generator (`generator.html`). Plain HTML, CSS and JS, no build step.
 
 Live: https://ahmed-m-hussein.github.io/NitroDeck.io/
 
@@ -24,4 +24,4 @@ Browse packs at `marketplace.html`. Packs are JSON files in `packs/`; `catalog.j
 
 ## Control Studio packs
 
-All 50 official app packs use portable format version 2 with explicit action icons and app-specific controls. Updated agents and mobile clients are required. Version 1 imports remain supported. See [app review](docs/control-pack-review.md) and [format notes](CONTRIBUTING.md). Marketplace previews are local demonstrations and never connect to a computer.
+All official app packs use portable format version 2 with explicit action icons and app-specific controls. Updated agents and mobile clients are required. Version 1 imports remain supported. See [app review](docs/control-pack-review.md) and [format notes](CONTRIBUTING.md). Marketplace previews are local demonstrations and never connect to a computer.
