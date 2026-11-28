@@ -51,7 +51,7 @@ test('findOldNameRefs reports unlisted references with their line and token', ()
   assert.deepEqual(refs.map((r) => [r.line, r.token, r.entry?.status ?? null]), [
     [2, 'https://github.com/Ahmed-M-Hussein/NitroDeck/issues', null],
     [2, 'NitroDeck', null],
-    [3, 'https://github.com/Ahmed-M-Hussein/NitroDeck.io/tree/main', 'intentional'],
+    [3, 'https://github.com/Ahmed-M-Hussein/NitroDeck.io/tree/main', null], // the site repository was renamed to NitroHub.io
   ]);
 });
 
@@ -64,4 +64,13 @@ test('file-scoped allowlist entries only apply to their file', () => {
 test('visibleOldName finds link text and headings, not URLs in attributes', () => {
   const html = '<a href="https://x/NitroDeck.io">site</a><h2>About <b>NitroDeck</b></h2><a href="#">NitroDeck.io</a>';
   assert.deepEqual(visibleOldName(html), [{ tag: 'h2', text: 'About NitroDeck' }, { tag: 'a', text: 'NitroDeck.io' }]);
+});
+
+test('Site repository renamed to NitroHub.io; the app releases URL stays a release blocker (OI-1)', () => {
+  const facts = loadFacts();
+  assert.equal(facts.siteRepoUrl, 'https://github.com/Ahmed-M-Hussein/NitroHub.io');
+  for (const page of pages()) assert.doesNotMatch(read(page), /NitroDeck\.io/i, `${page} still links to the old site repository`);
+  assert.equal(facts.releasesUrl, 'https://github.com/Ahmed-M-Hussein/NitroDeck/releases', 'the app releases URL is unchanged until OI-1');
+  assert.notEqual(facts.releasesUrlConfirmed, true);
+  assert.ok(allowlist.entries.every((e) => !/NitroDeck\.io/i.test(e.match)), 'no allowlist entry for the old site repository or Pages address');
 });

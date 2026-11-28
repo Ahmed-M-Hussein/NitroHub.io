@@ -2,7 +2,7 @@
 
 Static site for NitroHub: the product overview (`index.html`), the feature explorer (`features.html`), the pack marketplace (`marketplace.html`) the pack generator (`generator.html`) and the download page (`download.html`). Plain HTML, CSS and JS, no build step.
 
-Live: https://ahmed-m-hussein.github.io/NitroDeck.io/
+Live: https://ahmed-m-hussein.github.io/NitroHub.io/
 
 Preview locally: `python -m http.server 8765` in this folder.
 

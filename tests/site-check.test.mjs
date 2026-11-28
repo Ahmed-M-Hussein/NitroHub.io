@@ -16,7 +16,7 @@ const addToMain = (s, page, html) => s.edit(page, (h) => h.replace('</main>', `$
 
 test('Scenario: Clean pull request passes (within 10 minutes)', () => {
   const s = site();
-  addToMain(s, 'features.html', '<p>Browse <a href="marketplace.html">the <span data-fact="packCount">50</span> packs</a> or read the <a href="#faq-section">FAQ</a>. <a href="https://github.com/Ahmed-M-Hussein/NitroDeck.io" rel="noopener">Source</a>.</p>');
+  addToMain(s, 'features.html', '<p>Browse <a href="marketplace.html">the <span data-fact="packCount">50</span> packs</a> or read the <a href="#faq-section">FAQ</a>. <a href="https://github.com/Ahmed-M-Hussein/NitroHub.io" rel="noopener">Source</a>.</p>');
   const started = Date.now();
   const r = s.run('check-site.mjs');
   const seconds = (Date.now() - started) / 1000;

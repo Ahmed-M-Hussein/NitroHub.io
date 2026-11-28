@@ -37,7 +37,7 @@ const RELEASE_READY = {
 test('US-4 Scenario: Clean pull request passes (features.html with a valid link, anchor and bound fact), well within 10 minutes', () => {
   const s = site();
   const packCount = JSON.parse(s.read('catalog.json')).packs.length;
-  insert(s, 'features.html', `<section id="qa-section"><p>Browse <span data-fact="packCount">${packCount}</span> packs in the <a href="marketplace.html">marketplace</a>, get the <a href="download.html#top">apps</a>, read <a href="#qa-section">this section</a> or the <a href="https://github.com/Ahmed-M-Hussein/NitroDeck.io" rel="noopener noreferrer">site repository</a>.</p></section>`);
+  insert(s, 'features.html', `<section id="qa-section"><p>Browse <span data-fact="packCount">${packCount}</span> packs in the <a href="marketplace.html">marketplace</a>, get the <a href="download.html#top">apps</a>, read <a href="#qa-section">this section</a> or the <a href="https://github.com/Ahmed-M-Hussein/NitroHub.io" rel="noopener noreferrer">site repository</a>.</p></section>`);
   const t0 = performance.now();
   const r = check(s);
   const ms = performance.now() - t0;
@@ -127,7 +127,7 @@ test('SEC-1: unsafe URL facts fail the site check and sync-facts writes nothing'
 
 test('SEC-2: a URL fact with $-patterns is stamped literally, is idempotent and injects no attribute', () => {
   const s = site();
-  const value = "https://github.com/Ahmed-M-Hussein/NitroDeck.io/$'$`$&$1$$";
+  const value = "https://github.com/Ahmed-M-Hussein/NitroHub.io/$'$`$&$1$$";
   s.facts({ siteRepoUrl: value });
   assert.equal(s.run('sync-facts.mjs').code, 0);
   const html = s.read('marketplace.html');

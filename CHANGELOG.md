@@ -36,5 +36,5 @@ Release notes: [docs/06-release/release-0.1.0.md](docs/06-release/release-0.1.0.
 ### Known issues
 - Open QA defects DEF-1 to DEF-6 (3 Medium, 3 Low) and security findings SEC-1 to SEC-3 (Low), planned for Sprint 2. See the release notes.
 
-[Unreleased]: https://github.com/Ahmed-M-Hussein/NitroDeck.io/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Ahmed-M-Hussein/NitroDeck.io/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Ahmed-M-Hussein/NitroHub.io/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Ahmed-M-Hussein/NitroHub.io/releases/tag/v0.1.0

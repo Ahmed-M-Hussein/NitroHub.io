@@ -21,7 +21,7 @@
     Home: "home", End: "end", PageUp: "pageup", PageDown: "pagedown", Minus: "minus", Equal: "equal", Comma: "comma", Period: "period", Slash: "slash", Backslash: "backslash",
     Semicolon: "semicolon", Quote: "quote", BracketLeft: "bracketleft", BracketRight: "bracketright", Backquote: "grave" };
   const MODS = [["primary", "Ctrl/⌘"], ["alt", "Alt/⌥"], ["shift", "Shift"]];
-  const REPO = "https://github.com/Ahmed-M-Hussein/NitroDeck.io";
+  const REPO = "https://github.com/Ahmed-M-Hussein/NitroHub.io";
 
   const state = { items: [], recording: null };
   const newShortcut = () => ({ type: "shortcut", icon: "code", label: "", keys: { mods: ["primary"], key: "" } });

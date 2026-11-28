@@ -62,7 +62,7 @@ export function releaseBlockers(facts) {
     if (key === 'macSigned' || key === 'windowsSigned') { if (facts[key] !== true && facts[key] !== false) out.push(label); continue; }
     if (isEmpty(facts[key])) out.push(label);
   }
-  if (facts.releasesUrlConfirmed !== true) out.push('Releases URL still uses the old NitroDeck repository path; rename or redirect not confirmed (OI-1)');
+  if (facts.releasesUrlConfirmed !== true) out.push('Releases URL still uses the old NitroDeck repository path, which is not publicly reachable (the app repository is not public); where installers are hosted is pending the stakeholder decision (OI-1)');
   return out;
 }
 
