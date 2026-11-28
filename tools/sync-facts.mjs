@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname, relative } from 'node:path';
-import { applyFacts, resolveFacts, releaseBlockers, findUnboundCounts } from './lib/facts.mjs';
+import { applyFacts, resolveFacts, releaseBlockers, findUnboundCounts, validateFacts, classifyCounts } from './lib/facts.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -25,18 +25,41 @@ export function loadFacts(base = root) {
   return resolveFacts(siteFacts, catalog);
 }
 
-/** Runs the sync. Returns { ok, messages, blockers }. Writes files unless check is true. */
+/** The count-claim allowlist (claims that cannot hold markup), or an empty list. */
+export function loadCountAllowlist(base = root) {
+  const path = resolve(base, 'tools', 'count-claim-allowlist.json');
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { entries: [] };
+}
+
+/**
+ * Runs the sync. Returns { ok, messages, blockers }. Writes files unless check is true.
+ * Nothing is written when any error is found (unsafe URL fact, unknown fact, a binding that holds
+ * markup or is unquoted, or a count claim that is not bound to a fact).
+ */
 export function syncFacts({ base = root, check = false } = {}) {
   const facts = loadFacts(base);
+  const urlErrors = validateFacts(facts);
+  if (urlErrors.length) return { ok: false, messages: urlErrors, blockers: releaseBlockers(facts) };
+  const allowlist = loadCountAllowlist(base);
   const messages = [];
+  const writes = [];
   let ok = true;
   for (const file of factFiles(base)) {
     const name = relative(base, file).replace(/\\/g, '/');
     const before = readFileSync(file, 'utf8');
-    const { text, unknown, changes } = applyFacts(before, facts);
+    const stamped = applyFacts(before, facts);
+    const { unknown, errors } = stamped;
+    const changes = [...stamped.changes];
     for (const u of unknown) { ok = false; messages.push(`${name}:${u.line}: unknown fact "${u.fact}" (add it to site-facts.json)`); }
-    if (name.endsWith('.html')) {
-      for (const c of findUnboundCounts(before)) { ok = false; messages.push(`${name}:${c.line}: count claim not bound to a site fact: "${c.text}"`); }
+    for (const e of errors) { ok = false; messages.push(`${name}:${e.line}: ${e.message}`); }
+    // Counts are read from the stamped text, so offsets of allowlisted claims match what is written.
+    const counts = classifyCounts(findUnboundCounts(stamped.text), name, allowlist, facts);
+    for (const c of counts.unbound) { ok = false; messages.push(`${name}:${c.line}: count claim not bound to a site fact: "${c.text}"`); }
+    // An allowlisted claim that names a fact is rewritten like a binding (right to left keeps offsets).
+    let text = stamped.text;
+    for (const c of [...counts.stale].sort((a, b) => b.index - a.index)) {
+      text = text.slice(0, c.index) + String(c.expected) + text.slice(c.index + c.digits);
+      changes.push({ fact: c.entry.fact, line: c.line, kind: 'count claim', found: c.text, expected: String(c.expected) });
     }
     if (text === before) continue;
     if (check) {
@@ -44,10 +67,15 @@ export function syncFacts({ base = root, check = false } = {}) {
       if (!changes.length) messages.push(`${name}: fact bindings are not normalised. Run: node tools/sync-facts.mjs`);
       for (const c of changes) messages.push(`${name}:${c.line}: data-fact "${c.fact}" (${c.kind}) shows "${c.found}", expected "${c.expected}"`);
     } else {
-      writeFileSync(file, text);
-      messages.push(`Updated ${name} (${changes.length} binding${changes.length === 1 ? '' : 's'})`);
+      writes.push({ file, text, name, changes });
     }
   }
+  if (!check && ok) {
+    for (const w of writes) {
+      writeFileSync(w.file, w.text);
+      messages.push(`Updated ${w.name} (${w.changes.length} binding${w.changes.length === 1 ? '' : 's'})`);
+    }
+  } else if (!check && writes.length) messages.push('Nothing was written because of the errors above.');
   return { ok, messages, blockers: releaseBlockers(facts) };
 }
 

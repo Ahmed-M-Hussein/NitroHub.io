@@ -39,7 +39,7 @@ mindmap
       Bonjour discovery
       Manual wss URL
       USB tunnel
-      Up to 4 devices
+      Up to 4 computers
       Combined profiles
     Deck
       Profiles and groups
@@ -165,7 +165,7 @@ The desktop agent is the authority. The tablet asks for typed actions by id and 
 | Bonjour discovery | The Mac advertises `_nitrohub._tcp.local.` with agent UUID and fingerprint. The tablet updates a saved endpoint when it sees the same fingerprint at a new address. Discovery alone never establishes trust. |
 | Manual entry | Type a secure URL and pairing code. Required where Bonjour is unavailable (Windows agent, Expo Go). |
 | USB | Mac to iPad through the system `usbmuxd` (tablet loopback port `17778`) and Mac to Android through `adb`. USB wins while plugged in, then falls back to the saved network address. Windows USB is not implemented. |
-| Multiple devices | Up to four agents stay connected at once. Each has its own logs, permissions, workflows and controls. Use the device switcher in the header. |
+| Multiple devices | Up to <span data-fact="maxComputers">4</span> agents stay connected at once. Each has its own logs, permissions, workflows and controls. Use the device switcher in the header. |
 | Transport badges | Each device is labelled Local, VPN (Tailscale ranges and `*.ts.net`), USB or Remote, judged from the address. |
 | Reconnection | Capped backoff, immediate retry on app foreground or discovery. Paired agents reconnect without a new code after a LAN address change. |
 | Combined profiles | A profile on the tablet built from tiles of several devices. Saved only on the tablet. Tiles show their source device and dim when it disconnects. |

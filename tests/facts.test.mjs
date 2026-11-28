@@ -130,10 +130,13 @@ test('findUnboundCounts flags typed counts but ignores bound facts, scripts, com
     '<span class="num">04</span><h3>Four computers</h3>',
     '<p>Choose from <b>19</b> assistants</p>',
   ].join('\n');
-  assert.deepEqual(findUnboundCounts(html), [
-    { line: 1, text: '43 Mac-compatible' },
-    { line: 1, text: '50 packs' },
-    { line: 5, text: '19 assistants' },
+  // Sprint 2 (DEF-1, DEF-3): number words are claims too ("Four computers"), but the "04" in the
+  // span is not joined to the heading that follows it.
+  assert.deepEqual(findUnboundCounts(html).map(({ line, text, count }) => ({ line, text, count })), [
+    { line: 1, text: '43 Mac-compatible', count: 43 },
+    { line: 1, text: '50 packs', count: 50 },
+    { line: 4, text: 'Four computers', count: 4 },
+    { line: 5, text: '19 assistants', count: 19 },
   ]);
 });
 

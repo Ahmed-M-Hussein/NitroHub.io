@@ -1,0 +1,9 @@
+{
+  "about": "Count claims that cannot be bound with a data-fact element (DEF-3, US-4). Use this only where markup is impossible, such as inside a Mermaid diagram. An entry matches a claim in its file whose wording ends with \"match\". With \"fact\", the claim passes only while its number equals that fact, so it still cannot drift. Without \"fact\", the text is not a count claim at all and the reason says why.",
+  "entries": [
+    { "file": "docs/feature-guide.md", "match": "tile types", "fact": "tileTypeCount", "reason": "Mermaid mindmap node: the diagram cannot hold a data-fact element. Checked against tileTypeCount." },
+    { "file": "docs/feature-guide.md", "match": "providers", "fact": "aiProviderCount", "reason": "Mermaid mindmap node: the diagram cannot hold a data-fact element. Checked against aiProviderCount." },
+    { "file": "docs/feature-guide.md", "match": "computers", "fact": "maxComputers", "reason": "Mermaid mindmap node (\"Up to 4 computers\"): the diagram cannot hold a data-fact element. Checked against maxComputers." },
+    { "file": "docs/feature-guide.md", "match": "two agents", "reason": "Not a count claim: a tour step that asks the reader to enable file transfer on two of their agents." }
+  ]
+}
