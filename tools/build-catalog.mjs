@@ -15,6 +15,8 @@ import schema from '../pack-schema.js';
 // and so does a baseline entry that has been fixed but not removed (ratchet).
 // Optional metadata (US-27) is validated from packs/<id>.meta.json and copied into catalog.json.
 // Pack files and pack-schema.js are unchanged by it (OI-9, NFR-13).
+// Everything read from the validated tree (packs/ and tools/quality-baseline.json) must be a
+// regular file: symbolic links and folders under packs/ are rejected, never followed (SEC-9).
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +24,7 @@ import { resolve, dirname } from 'node:path';
 import { ID, validateMeta, catalogFields } from './lib/pack-meta.mjs';
 import { evaluateQuality, applyBaseline } from './lib/quality.mjs';
 import { validateChangelog } from './lib/pack-changes.mjs';
+import { pathKind, packsFolderProblems, optionalFileProblems } from './lib/regular-file.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -45,10 +48,13 @@ export function loadVocabulary(base = root) {
  */
 export function buildCatalog(base = root, { config = base } = {}) {
   const dir = resolve(base, 'packs');
-  const errors = [];
+  // SEC-9: check the tree with lstat before anything reads it, so no symbolic link is followed.
+  const errors = packsFolderProblems(base);
+  if (pathKind(dir) !== 'directory') return { packs: [], errors, records: [], vocab: null };
   const fail = (id, msg) => errors.push(`${id}: ${msg}`);
   const vocab = loadVocabulary(config);
-  const files = readdirSync(dir).filter((f) => f.endsWith('.nitrohub-pack.json')).sort();
+  const regular = readdirSync(dir).filter((f) => pathKind(resolve(dir, f)) === 'file');
+  const files = regular.filter((f) => f.endsWith('.nitrohub-pack.json')).sort();
 
   // First pass: read everything, so cross-pack references (macEquivalent) can be checked.
   const raw = [];
@@ -61,18 +67,20 @@ export function buildCatalog(base = root, { config = base } = {}) {
     try { pack = JSON.parse(bytes.toString('utf8')); items = schema.validate(pack, { bytes: bytes.length, official: true }); }
     catch (error) { fail(id, error.message); }
     const metaPath = resolve(dir, `${id}.meta.json`);
-    if (!existsSync(metaPath)) { fail(id, 'missing packs/<id>.meta.json'); continue; }
+    const metaKind = pathKind(metaPath);
+    if (metaKind === 'missing') { fail(id, 'missing packs/<id>.meta.json'); continue; }
+    if (metaKind !== 'file') continue; // already reported by packsFolderProblems
     let meta;
     try { meta = readJson(metaPath); } catch (error) { fail(id, `meta file is not valid JSON (${error.message})`); continue; }
     raw.push({ id, file, bytes, pack, items, meta });
   }
-  for (const f of readdirSync(dir).filter((f) => f.endsWith('.meta.json'))) {
+  for (const f of regular.filter((f) => f.endsWith('.meta.json'))) {
     const id = f.replace('.meta.json', '');
     if (!files.includes(`${id}.nitrohub-pack.json`)) fail(id, 'meta file has no matching pack file');
   }
 
   const changelogPath = resolve(dir, 'changelog.json');
-  if (existsSync(changelogPath)) {
+  if (pathKind(changelogPath) === 'file') {
     try { errors.push(...validateChangelog(readJson(changelogPath))); } catch (error) { errors.push(`packs/changelog.json is not valid JSON (${error.message})`); }
   }
 
@@ -98,6 +106,8 @@ export function buildCatalog(base = root, { config = base } = {}) {
 export function qualityGate(records, base = root, { release = false, config: configBase = base } = {}) {
   const config = readJson(resolve(configBase, 'tools', 'quality-config.json'));
   const baselinePath = resolve(base, 'tools', 'quality-baseline.json');
+  const [problem] = optionalFileProblems(base, 'tools/quality-baseline.json');
+  if (problem) throw new Error(problem);
   const baseline = existsSync(baselinePath) ? readJson(baselinePath) : { failures: {} };
   return applyBaseline(evaluateQuality(records, config), baseline, { release });
 }

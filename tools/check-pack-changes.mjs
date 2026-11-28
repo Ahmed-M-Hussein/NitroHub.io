@@ -8,11 +8,14 @@
 // workflow runs the base branch's copy of this script against the pull request tree (SEC-1).
 // The maintainers list is read from the base ref, so a pull request cannot add its own author.
 // When the base ref has no tools/maintainers.json, there are no maintainers (fail closed, SEC-2).
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+// Everything read from the working tree (packs/, tools/quality-baseline.json) must be a regular
+// file: symbolic links and folders are rejected, never followed (SEC-9).
+import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { checkPackChanges } from './lib/pack-changes.mjs';
+import { pathKind, notRegularMessage, packsFolderProblems, optionalFileProblems } from './lib/regular-file.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const lf = (s) => (s === null ? null : s.replace(/\r\n/g, '\n'));
@@ -55,17 +58,35 @@ export function packsAt(base, ref) {
   return collect(r.stdout.split('\n').filter(Boolean), (p) => showAt(base, ref, p), ref);
 }
 
-/** Packs in the working tree. */
+/** Text of a working-tree file that must be a regular file (SEC-9); null when it is missing. */
+function readRegular(base, path) {
+  const kind = pathKind(resolve(base, path));
+  if (kind === 'missing') return null;
+  if (kind !== 'file') throw new Error(notRegularMessage(path, kind));
+  return lf(readFileSync(resolve(base, path), 'utf8'));
+}
+
+/** Non-regular files the check would read from the working tree (SEC-9). */
+export function treeProblems(base) {
+  return [...packsFolderProblems(base), ...optionalFileProblems(base, 'tools/quality-baseline.json')];
+}
+
+/** Packs in the working tree. Throws on a symbolic link or folder under packs/ (SEC-9). */
 export function packsInTree(base) {
-  const read = (p) => lf(readFileSync(resolve(base, p), 'utf8'));
+  const [problem] = packsFolderProblems(base);
+  if (problem) throw new Error(problem);
+  const read = (p) => readRegular(base, p);
   return collect(readdirSync(resolve(base, 'packs')).map((f) => `packs/${f}`), read, 'working tree');
 }
 
-const readTree = (base, path) => (existsSync(resolve(base, path)) ? lf(readFileSync(resolve(base, path), 'utf8')) : null);
+const readTree = readRegular;
 
 /** Gathers both sides and runs the rules. Returns { errors, warnings }. */
 export function runCheck({ base = root, ref, author }) {
   const warnings = [];
+  // SEC-9: refuse the tree before reading any of it.
+  const problems = treeProblems(base);
+  if (problems.length) return { errors: problems, warnings };
   // Never fall back to the working tree copy: the pull request controls it (SEC-2).
   const maintainersText = showAt(base, ref, 'tools/maintainers.json');
   if (maintainersText === null) warnings.push(`tools/maintainers.json is not on ${ref}, so nobody counts as a maintainer for this check`);
