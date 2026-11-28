@@ -80,6 +80,12 @@ test('data-fact-require hides a whole block until the fact is set', () => {
   assert.equal(applyFacts(html, { appStoreUrl: 'https://x' }).text, html);
 });
 
+test('data-fact-require accepts several facts and hides the block if any is empty', () => {
+  const html = '<p data-fact-require="macVersion macReleaseDate">v</p>';
+  assert.match(applyFacts(html, { macVersion: '1.8.0', macReleaseDate: '' }).text, / hidden>/);
+  assert.equal(applyFacts(html, { macVersion: '1.8.0', macReleaseDate: '2026-11-20' }).text, html);
+});
+
 test('empty text facts are blanked and hidden, never shown as placeholders', () => {
   const { text } = applyFacts('<p>Version <span data-fact="macVersion">TBD</span></p>', { macVersion: '' });
   assert.equal(text, '<p>Version <span data-fact="macVersion" hidden></span></p>');

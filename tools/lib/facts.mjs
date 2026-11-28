@@ -4,7 +4,7 @@
 // Bindings understood in HTML and Markdown files:
 //   <span data-fact="name">value</span>   the element text is the fact value
 //   <a data-fact-href="name">            the href is the fact value
-//   <div data-fact-require="name">       the element is shown only when the fact is set
+//   <div data-fact-require="a b">        the element is shown only when every listed fact is set
 // When a bound fact is empty, the element gets the `hidden` attribute (and an href binding loses
 // its href), so the site never shows placeholder text or a broken link. Re-running the sync after
 // the value is set removes `hidden` again.
@@ -91,7 +91,7 @@ export function applyFacts(text, facts) {
 
   // Pass 1: opening tags (href, hidden).
   let out = text.replace(OPEN_TAG, (whole, tag, attrs = '', selfClose, index) => {
-    const names = [attr(attrs, 'data-fact'), attr(attrs, 'data-fact-href'), attr(attrs, 'data-fact-require')].filter(Boolean);
+    const names = [attr(attrs, 'data-fact'), attr(attrs, 'data-fact-href'), ...(attr(attrs, 'data-fact-require') ?? '').split(/\s+/)].filter(Boolean);
     if (!names.length) return whole;
     let next = attrs;
     let anyEmpty = false;

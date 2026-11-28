@@ -3,7 +3,7 @@
   "nav": [
     { "id": "product", "label": "Product", "i18n": "gnav.product", "href": "", "enabled": false, "story": "US-10" },
     { "id": "features", "label": "Features", "i18n": "gnav.features", "href": "features.html", "enabled": true },
-    { "id": "download", "label": "Download", "i18n": "gnav.download", "href": "download.html", "enabled": false, "story": "US-6" },
+    { "id": "download", "label": "Download", "i18n": "gnav.download", "href": "download.html", "enabled": true },
     { "id": "guides", "label": "Guides", "i18n": "gnav.guides", "href": "", "enabled": false, "story": "US-15" },
     { "id": "packs", "label": "Packs", "i18n": "gnav.packs", "href": "marketplace.html", "enabled": true },
     { "id": "generator", "label": "Generator", "i18n": "gnav.generator", "href": "generator.html", "enabled": true },
