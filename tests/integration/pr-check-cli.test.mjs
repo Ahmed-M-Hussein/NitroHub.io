@@ -80,7 +80,7 @@ test('US-28/BR-19: only a maintainer can add a minControlsJustification in a pul
 test('US-28 ratchet: a pull request that adds a baseline entry to hide a new failure is rejected', () => {
   const r = makePrRepo();
   r.write('packs/qathin.nitrohub-pack.json', { format: 'nitrohub-pack', version: 2, title: 'QA Thin', items: qaShortcuts(3) });
-  r.write('packs/qathin.meta.json', { name: 'QA Thin', category: 'Development', description: 'Run three QA tasks.', color: '#123456', icon: 'code', platforms: ['mac'], match: ['QA Thin'], author: 'NitroHub', official: true, tags: ['ai', 'coding'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15' });
+  r.write('packs/qathin.meta.json', { name: 'QA Thin', category: 'Development', description: 'Run three QA tasks.', color: '#123456', icon: 'code', platforms: ['mac'], match: ['QA Thin'], author: 'NitroHub', official: true, tags: ['ai', 'coding'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15', sources: ['https://code.visualstudio.com/docs/getstarted/keybindings'], assumptions: 'Default keymap; QA Thin must be focused.' });
   addNotes(r, note('qathin', '1.0.0', 'added'));
   assert.match(ci(r, MAINTAINER).validate.err, /qathin: below 8 meaningful controls/);
   const b = r.json('tools/quality-baseline.json');
