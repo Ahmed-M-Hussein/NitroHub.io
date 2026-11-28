@@ -27,8 +27,8 @@ test('Scenario: Pack without new fields stays valid', () => {
   assert.deepEqual(validateMeta('zoom', base(), ctx), []);
   const site = makePackSite();
   // Since US-31 (Sprint 4) every committed pack has the optional fields, so a copy drops them again.
-  // The meta files stay valid: the only failures are the quality-gate rules for a missing version
-  // and updated date, which the baseline no longer tolerates.
+  // The meta files stay valid: the only failures are the quality-gate rules for a missing version,
+  // dates, sources and assumptions (DEF-1), which the baseline no longer tolerates.
   for (const f of ['zoom', 'docker', 'excel']) site.meta(f, (m) => Object.fromEntries(Object.entries(m).filter(([k]) => [...BASE_FIELDS, 'tags'].includes(k))));
   const r = run(['--validate'], site.dir);
   assert.equal(r.code, 1);
@@ -37,7 +37,7 @@ test('Scenario: Pack without new fields stays valid', () => {
   for (const f of ['zoom', 'docker', 'excel']) assert.match(errors, new RegExp(`${f}: version missing \\[version-missing\\]`));
   // With those gate entries tolerated again (as before US-31), the copy validates.
   const b = site.json('tools/quality-baseline.json');
-  site.write('tools/quality-baseline.json', { ...b, failures: { ...b.failures, 'updated-missing': ['docker', 'excel', 'zoom'], 'version-missing': ['docker', 'excel', 'zoom'] } });
+  site.write('tools/quality-baseline.json', { ...b, failures: { ...b.failures, ...Object.fromEntries(['updated-missing', 'version-missing', 'added-missing', 'sources-missing', 'assumptions-missing'].map((rule) => [rule, ['docker', 'excel', 'zoom']])) } });
   const ok = run(['--validate'], site.dir);
   assert.equal(ok.code, 0, ok.err.join('\n'));
   assert.match(ok.out.join('\n'), new RegExp(`Validated ${packCount()} packs`));

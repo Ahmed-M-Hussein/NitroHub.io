@@ -12,7 +12,8 @@ const config = JSON.parse(read('tools/quality-config.json'));
 const completeMeta = (over = {}) => ({
   name: 'Test App', category: 'Development', description: 'Run, debug and test projects from the deck. Needs the editor focused.',
   color: '#123456', icon: 'code', platforms: ['windows', 'mac'], match: ['Test App'], author: 'NitroHub', official: true,
-  tags: ['coding', 'keyboard-heavy', 'productivity'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15', ...over,
+  tags: ['coding', 'keyboard-heavy', 'productivity'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15',
+  sources: ['https://code.visualstudio.com/docs/getstarted/keybindings'], assumptions: 'Default keymap; the editor must be focused.', ...over,
 });
 const rec = (id, meta, pack = packWith(12)) => ({ id, meta, pack });
 const others = [rec('other1', completeMeta({ description: 'Other one.' })), rec('other2', completeMeta({ description: 'Other two.' }))];
@@ -107,6 +108,10 @@ test('description rules: missing, duplicate, sentence count', () => {
 test('tags, version, updated date, Windows-only note and category size', () => {
   const meta = completeMeta({ tags: ['coding'], version: undefined, updated: undefined, platforms: ['windows'], category: 'AI' });
   assert.deepEqual(rulesFor('w', [rec('w', meta), ...others]).sort(), ['tags-min', 'updated-missing', 'version-missing', 'windows-only-note']);
+  // Sprint 4 fix loop 1, DEF-1: an absent (or empty) added date, sources list or assumptions fails too.
+  const bare = completeMeta({ added: undefined, sources: undefined, assumptions: undefined });
+  assert.deepEqual(rulesFor('b', [rec('b', bare), ...others]).sort(), ['added-missing', 'assumptions-missing', 'sources-missing']);
+  assert.deepEqual(rulesFor('b', [rec('b', completeMeta({ sources: [], assumptions: '  ' })), ...others]).sort(), ['assumptions-missing', 'sources-missing']);
   assert.deepEqual(rulesFor('category:AI', [rec('w', meta), ...others]), ['category-size']);
   assert.deepEqual(rulesFor('w', [rec('w', completeMeta({ tags: undefined, platforms: ['windows'], platformNote: 'Windows only: this app is not available on macOS.' })), ...others]), ['tags-min']);
   assert.deepEqual(rulesFor('zoom', [rec('zoom', completeMeta({ platforms: ['windows'] })), ...others]), [], 'zoom is on the BR-20 Mac-keymap list');

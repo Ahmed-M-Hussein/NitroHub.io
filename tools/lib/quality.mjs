@@ -8,6 +8,9 @@
 //   tags-min               fewer than 2 tags
 //   version-missing        no version
 //   updated-missing        no updated date
+//   added-missing          no added date (Sprint 4 fix loop 1, DEF-1)
+//   sources-missing        no sources field (DEF-1; pack-meta rejects an empty list)
+//   assumptions-missing    no assumptions field (DEF-1; pack-meta rejects empty text)
 //   min-controls           fewer than 8 meaningful top-level controls and no approved justification
 //   windows-only-note      Windows-only pack without a platformNote that is not on the BR-20 Mac-keymap list
 //   category-size          a category with fewer than 2 packs (subject "category:<name>")
@@ -22,6 +25,9 @@ export const RULES = Object.freeze({
   'tags-min': 'needs 2 or more tags',
   'version-missing': 'version missing',
   'updated-missing': 'updated date missing',
+  'added-missing': 'added date missing',
+  'sources-missing': 'sources missing (cite the official shortcut reference)',
+  'assumptions-missing': 'assumptions missing (app version, keymap and focus)',
   'min-controls': 'below 8 meaningful controls',
   'windows-only-note': 'Windows-only pack needs a platformNote (or a planned Mac keymap, BR-20)',
   'category-size': 'category holds fewer than 2 packs',
@@ -98,6 +104,9 @@ export function evaluateQuality(records, config) {
     if (!Array.isArray(m.tags) || m.tags.length < 2) add(id, 'tags-min', `${Array.isArray(m.tags) ? m.tags.length : 0} tags`);
     if (!m.version) add(id, 'version-missing');
     if (!m.updated) add(id, 'updated-missing');
+    if (!m.added) add(id, 'added-missing');
+    if (!Array.isArray(m.sources) || !m.sources.length) add(id, 'sources-missing');
+    if (typeof m.assumptions !== 'string' || !m.assumptions.trim()) add(id, 'assumptions-missing');
     const controls = meaningfulControls(pack);
     if (controls < min && !m.minControlsJustification) add(id, 'min-controls', `${controls} of ${min}; enrich, merge or add an approved minControlsJustification`);
     const windowsOnly = Array.isArray(m.platforms) && m.platforms.length === 1 && m.platforms[0] === 'windows';

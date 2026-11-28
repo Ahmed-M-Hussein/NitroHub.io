@@ -22,7 +22,8 @@ function addPack(r, id, { controls = 12, description = 'Start, stop and review Q
   r.write(`packs/${id}.nitrohub-pack.json`, { format: 'nitrohub-pack', version: 2, title: 'QA App', items: qaShortcuts(controls) });
   r.write(`packs/${id}.meta.json`, {
     name: 'QA App', category: 'Development', description, color: '#123456', icon: 'code', platforms: ['windows', 'mac'],
-    match: ['QA App'], author: 'NitroHub', official: true, tags, version: '1.0.0', added: '2026-11-15', updated: '2026-11-15', ...extra,
+    match: ['QA App'], author: 'NitroHub', official: true, tags, version: '1.0.0', added: '2026-11-15', updated: '2026-11-15',
+    sources: ['https://code.visualstudio.com/docs/getstarted/keybindings'], assumptions: 'Default keymap; QA App must be focused.', ...extra,
   });
 }
 
@@ -36,7 +37,7 @@ test('US-27 Scenario: Pack without new fields stays valid (CLI; since the US-31 
   const r = makePrRepo();
   r.meta('zoom', (m) => Object.fromEntries(Object.entries(m).filter(([k]) => [...ORIGINAL_FIELDS, 'tags'].includes(k))));
   const b = r.json('tools/quality-baseline.json');
-  r.write('tools/quality-baseline.json', { ...b, failures: { ...b.failures, 'updated-missing': ['zoom'], 'version-missing': ['zoom'] } });
+  r.write('tools/quality-baseline.json', { ...b, failures: { ...b.failures, 'updated-missing': ['zoom'], 'version-missing': ['zoom'], 'added-missing': ['zoom'], 'sources-missing': ['zoom'], 'assumptions-missing': ['zoom'] } });
   const v = r.run('build-catalog.mjs', ['--validate']);
   assert.equal(v.code, 0, v.all);
   assert.match(v.out, new RegExp(`Validated ${packCount()} packs\\.`));

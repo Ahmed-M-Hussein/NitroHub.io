@@ -44,7 +44,7 @@ Marketplace metadata lives only in `packs/<id>.meta.json` and is copied into `ca
 `node tools/build-catalog.mjs` (every mode) also runs the quality gate (BR-29). Each published pack needs:
 
 - a description that is present, not the generic "Controls and shortcuts for ..." template, unique, and 1 to 3 sentences (`description-*`)
-- 2 or more tags (`tags-min`), a version (`version-missing`) and an updated date (`updated-missing`)
+- 2 or more tags (`tags-min`), a version (`version-missing`), an added date (`added-missing`), an updated date (`updated-missing`), at least one official source (`sources-missing`) and assumptions (`assumptions-missing`)
 - 8 or more meaningful top-level controls (`min-controls`). A group counts as one; a control whose label or binding repeats an earlier one does not count. A pack below 8 needs an approved `minControlsJustification`
 - for a Windows-only pack, a `platformNote`, unless it is on the BR-20 Mac-keymap list in `tools/quality-config.json` (`windows-only-note`)
 - every category holds 2 or more packs (`category-size`)

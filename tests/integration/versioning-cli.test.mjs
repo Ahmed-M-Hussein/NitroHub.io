@@ -93,7 +93,7 @@ test('US-30: history cannot be rewritten, versions cannot go down, and a new pac
   r.git('checkout', '--', 'packs/zoom.meta.json');
 
   r.write('packs/qanew.nitrohub-pack.json', { format: 'nitrohub-pack', version: 2, title: 'QA New', items: qaShortcuts(10) });
-  r.write('packs/qanew.meta.json', { name: 'QA New', category: 'Development', description: 'Run ten QA tasks from the deck.', color: '#123456', icon: 'code', platforms: ['mac'], match: ['QA New'], author: 'NitroHub', official: true, tags: ['ai', 'coding'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15' });
+  r.write('packs/qanew.meta.json', { name: 'QA New', category: 'Development', description: 'Run ten QA tasks from the deck.', color: '#123456', icon: 'code', platforms: ['mac'], match: ['QA New'], author: 'NitroHub', official: true, tags: ['ai', 'coding'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15', sources: ['https://code.visualstudio.com/docs/getstarted/keybindings'], assumptions: 'Default keymap; QA New must be focused.' });
   let out = ci(r, 'drive-by-contributor');
   assert.equal(out.validate.code, 0, out.validate.all);
   assert.match(out.changes.err, /qanew: add a changelog entry of type "added"/);
