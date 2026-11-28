@@ -38,7 +38,7 @@ test('Scenario: Tested in app needs a maintainer', () => {
 test('Scenario: Tested in app needs a maintainer (command line, author from PR_AUTHOR)', () => {
   const repo = makeRepo();
   repo.meta('slack', addTested);
-  const cli = (env) => spawnSync(process.execPath, [join(root, 'tools', 'check-pack-changes.mjs'), '--base', 'HEAD'], { cwd: repo.dir, encoding: 'utf8', env: { ...process.env, ...env } });
+  const cli = (env, extra = []) => spawnSync(process.execPath, [join(root, 'tools', 'check-pack-changes.mjs'), '--base', 'HEAD', ...extra], { cwd: repo.dir, encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: '', ...env } });
   const fail = cli({ PR_AUTHOR: 'drive-by-contributor' });
   assert.equal(fail.status, 1);
   assert.match(fail.stderr, /slack: only a maintainer can record Tested in app/);
@@ -47,6 +47,13 @@ test('Scenario: Tested in app needs a maintainer (command line, author from PR_A
   assert.match(ok.stdout, /Pack changes against HEAD are complete/);
   assert.deepEqual(parseArgs(['--base', 'origin/main'], { PR_AUTHOR: 'someone' }), { ref: 'origin/main', author: 'someone' });
   assert.deepEqual(parseArgs(['--base', 'x', '--author', 'a'], {}), { ref: 'x', author: 'a' });
+  // SEC-1: in GitHub Actions only PR_AUTHOR counts; --author cannot override it.
+  assert.deepEqual(parseArgs(['--base', 'x', '--author', 'Ahmed-M-Hussein'], { GITHUB_ACTIONS: 'true', PR_AUTHOR: 'someone' }), { ref: 'x', author: 'someone' });
+  assert.deepEqual(parseArgs(['--base', 'x', '--author', 'Ahmed-M-Hussein'], { GITHUB_ACTIONS: 'true' }), { ref: 'x', author: '' });
+  const ignored = cli({ GITHUB_ACTIONS: 'true', PR_AUTHOR: 'drive-by-contributor' }, ['--author', 'Ahmed-M-Hussein']);
+  assert.equal(ignored.status, 1);
+  assert.match(ignored.stderr, /--author is ignored in GitHub Actions/);
+  assert.match(ignored.stderr, /slack: only a maintainer can record Tested in app/);
   const usage = spawnSync(process.execPath, [join(root, 'tools', 'check-pack-changes.mjs')], { encoding: 'utf8' });
   assert.equal(usage.status, 2);
   assert.match(usage.stderr, /Usage/);
@@ -119,11 +126,16 @@ test('the maintainers list comes from the base branch, so a pull request cannot 
   repo.write('tools/maintainers.json', { maintainers: ['Ahmed-M-Hussein', 'attacker'] });
   repo.meta('slack', addTested);
   assert.match(runCheck({ base: repo.dir, ref: 'HEAD', author: 'attacker' }).errors.join(), /only a maintainer can record Tested in app/);
+  // SEC-2: a base without tools/maintainers.json has no maintainers (fail closed); the pull
+  // request's own copy is never used.
   repo.remove('tools/maintainers.json');
   repo.commit('drop maintainers');
   repo.write('tools/maintainers.json', { maintainers: ['first'] });
+  repo.meta('zoom', addTested);
   const r = runCheck({ base: repo.dir, ref: 'HEAD', author: 'first' });
-  assert.match(r.warnings.join(), /first introduction/);
+  assert.match(r.warnings.join(), /tools\/maintainers\.json is not on HEAD, so nobody counts as a maintainer/);
+  assert.deepEqual(r.errors, ['zoom: only a maintainer can record Tested in app ("first" is not in tools/maintainers.json)']);
+  assert.deepEqual(runCheck({ base: repo.dir, ref: 'HEAD', author: 'Ahmed-M-Hussein' }).errors.length, 1, 'not even the real maintainer, until the base has the list');
   assert.throws(() => runCheck({ base: repo.dir, ref: 'no-such-ref', author: 'x' }), /cannot read no-such-ref/);
   repo.write('packs/zoom.meta.json', '{ broken');
   assert.throws(() => runCheck({ base: repo.dir, ref: 'HEAD', author: 'x' }), /working tree packs\/zoom\.meta\.json is not valid JSON/);

@@ -20,10 +20,10 @@ Marketplace metadata lives only in `packs/<id>.meta.json` and is copied into `ca
 
 | Field | Format |
 |---|---|
-| `tags` | Up to 8 slugs from `packs/tags.json` (add a new tag there first) |
+| `tags` | Up to 8 slugs from `packs/tags.json`. A new tag needs its own pull request first: the check uses the base branch's `packs/tags.json` |
 | `version` | Semantic version `x.y.z` |
 | `added`, `updated` | `YYYY-MM-DD`; `updated` is not before `added` |
-| `sources` | Up to 10 `https` links to vendor documentation. The host (or host and path prefix) must be in `packs/source-domains.json`. No credentials or ports |
+| `sources` | Up to 10 `https` links to vendor documentation. The host (or host and path prefix) must be in `packs/source-domains.json` on the base branch (add a new host in its own pull request first). No credentials or ports |
 | `assumptions`, `platformNote` | Plain text (max 500 and 200 characters): no markup, URLs, file paths or control characters |
 | `macEquivalent` | The id of another published pack that supports Mac |
 | `minControlsJustification` | `{ "reason": "...", "approvedBy": "<maintainer login>", "date": "YYYY-MM-DD" }`. `approvedBy` must be in `tools/maintainers.json` |
@@ -62,7 +62,7 @@ Every pack in `catalog.json` has `verification.level`:
 
 The level is derived and never raised automatically: a hand-written `level` that does not match the records fails validation. `untested` is not used for marketplace packs; it only describes packs outside the marketplace, such as generator exports (OI-7, assumed as proposed in the BRD).
 
-The "Validate packs" workflow runs `node tools/check-pack-changes.mjs --base origin/<base branch>` with the pull request author. Adding, changing or removing a `tested` record, or a `minControlsJustification`, fails with "only a maintainer can record Tested in app" unless the author is in `tools/maintainers.json` on the base branch. Run it locally with `--author <your login>`.
+The "Validate packs" workflow runs the base branch's copy of the tools against your pull request: `build-catalog.mjs --validate --root <your checkout>` and `check-pack-changes.mjs --base origin/<base branch>`, with the pull request author taken from GitHub (`PR_AUTHOR`; `--author` is ignored in CI). So the rules, `pack-schema.js`, `tools/quality-config.json`, `tools/maintainers.json`, `packs/tags.json` and `packs/source-domains.json` are always the base branch's: changing them in your pull request has no effect on its own check. Adding, changing or removing a `tested` record, or a `minControlsJustification`, fails with "only a maintainer can record Tested in app" unless the author is in `tools/maintainers.json` on the base branch. If the base branch has no `tools/maintainers.json`, nobody counts as a maintainer. Run it locally with `--author <your login>`. Changes to `.github/`, `tools/`, `pack-schema.js`, the vocabularies, `packs/changelog.json` and meta files need the maintainer's review (`.github/CODEOWNERS`).
 
 ## Versions and change notes
 

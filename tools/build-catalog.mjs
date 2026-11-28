@@ -1,10 +1,16 @@
 import schema from '../pack-schema.js';
 // Validates every pack in packs/ against the pack marketplace contract and writes catalog.json.
-// Usage: node tools/build-catalog.mjs [--check | --validate] [--release]
+// Usage: node tools/build-catalog.mjs [--check | --validate] [--release] [--root <dir>]
 //   (no flag)   validate and rewrite catalog.json
 //   --check     validate and fail if catalog.json is out of date
 //   --validate  validate only, never touches catalog.json (used for pull requests)
 //   --release   also fail while tools/quality-baseline.json lists any failure (Release 1 needs it empty)
+//   --root      the tree to validate (packs/, packs/changelog.json, tools/quality-baseline.json,
+//               catalog.json). Defaults to the repository this script lives in. The rules always
+//               come from this script's own repository: pack-schema.js, tools/lib,
+//               tools/quality-config.json, tools/maintainers.json, packs/tags.json and
+//               packs/source-domains.json. CI runs the base branch's copy with --root set to the
+//               pull request checkout, so a pull request cannot weaken its own gate (SEC-1).
 // Every mode runs the catalogue quality gate (US-28): a failure not listed in the baseline fails,
 // and so does a baseline entry that has been fixed but not removed (ratchet).
 // Optional metadata (US-27) is validated from packs/<id>.meta.json and copied into catalog.json.
@@ -37,11 +43,11 @@ export function loadVocabulary(base = root) {
  * Reads and validates every pack. Returns { packs, errors, records } where packs are the
  * catalog.json entries and records keep the parsed meta and pack for the quality gate.
  */
-export function buildCatalog(base = root) {
+export function buildCatalog(base = root, { config = base } = {}) {
   const dir = resolve(base, 'packs');
   const errors = [];
   const fail = (id, msg) => errors.push(`${id}: ${msg}`);
-  const vocab = loadVocabulary(base);
+  const vocab = loadVocabulary(config);
   const files = readdirSync(dir).filter((f) => f.endsWith('.nitrohub-pack.json')).sort();
 
   // First pass: read everything, so cross-pack references (macEquivalent) can be checked.
@@ -85,9 +91,12 @@ export function buildCatalog(base = root) {
   return { packs, errors, records: raw, vocab };
 }
 
-/** Runs the quality gate on validated records. Returns { errors, tolerated, baselineSize }. */
-export function qualityGate(records, base = root, { release = false } = {}) {
-  const config = readJson(resolve(base, 'tools', 'quality-config.json'));
+/**
+ * Runs the quality gate on validated records. Returns { errors, tolerated, baselineSize }.
+ * The rules (quality-config.json) come from config; the baseline comes from the tree (base).
+ */
+export function qualityGate(records, base = root, { release = false, config: configBase = base } = {}) {
+  const config = readJson(resolve(configBase, 'tools', 'quality-config.json'));
   const baselinePath = resolve(base, 'tools', 'quality-baseline.json');
   const baseline = existsSync(baselinePath) ? readJson(baselinePath) : { failures: {} };
   return applyBaseline(evaluateQuality(records, config), baseline, { release });
@@ -95,18 +104,26 @@ export function qualityGate(records, base = root, { release = false } = {}) {
 
 export const catalogText = (packs) => JSON.stringify({ version: 1, packs }, null, 2) + '\n';
 
-/** Runs the command line. Returns { code, out, err } so tests can call it without a child process. */
+/**
+ * Runs the command line. Returns { code, out, err } so tests can call it without a child process.
+ * base holds the rules; --root <dir> (when given) is the tree that is validated.
+ */
 export function run(args, base = root) {
   const out = [];
   const err = [];
+  const at = args.indexOf('--root');
+  if (at >= 0 && (!args[at + 1] || args[at + 1].startsWith('--'))) return { code: 2, out, err: ['Usage: node tools/build-catalog.mjs [--check | --validate] [--release] [--root <dir>]'] };
+  const config = base;
+  if (at >= 0) base = resolve(args[at + 1]);
+  if (at >= 0 && !existsSync(resolve(base, 'packs'))) return { code: 1, out, err: [`Catalog invalid: ${base} has no packs/ folder`] };
   const check = args.includes('--check');
   const validateOnly = args.includes('--validate');
   const release = args.includes('--release');
   let result, gate;
   try {
-    result = buildCatalog(base);
+    result = buildCatalog(base, { config });
     if (result.errors.length) return { code: 1, out, err: [`Catalog invalid:\n- ${result.errors.join('\n- ')}`] };
-    gate = qualityGate(result.records, base, { release });
+    gate = qualityGate(result.records, base, { release, config });
   } catch (error) { return { code: 1, out, err: [`Catalog invalid: ${error.message}`] }; }
   const { packs } = result;
   if (gate.errors.length) return { code: 1, out, err: [`Quality gate failed:\n- ${gate.errors.join('\n- ')}`] };

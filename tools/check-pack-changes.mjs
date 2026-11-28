@@ -1,9 +1,13 @@
 // Pull request check: compares packs/ with the base branch (US-29, US-30, US-28 ratchet).
 // Usage: node tools/check-pack-changes.mjs --base <git ref> [--author <github login>]
 //   --base    the branch the pull request merges into, for example origin/main
-//   --author  the pull request author; defaults to the PR_AUTHOR environment variable
-// Run it from the repository root (it reads git and packs/ in the current directory).
+//   --author  the pull request author, for local runs; defaults to the PR_AUTHOR environment
+//             variable. In GitHub Actions (GITHUB_ACTIONS=true) --author is ignored and only
+//             PR_AUTHOR (set by the workflow from the pull request event) is used (SEC-1).
+// Run it from the repository root (it reads git and packs/ in the current directory). In CI the
+// workflow runs the base branch's copy of this script against the pull request tree (SEC-1).
 // The maintainers list is read from the base ref, so a pull request cannot add its own author.
+// When the base ref has no tools/maintainers.json, there are no maintainers (fail closed, SEC-2).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -62,16 +66,14 @@ const readTree = (base, path) => (existsSync(resolve(base, path)) ? lf(readFileS
 /** Gathers both sides and runs the rules. Returns { errors, warnings }. */
 export function runCheck({ base = root, ref, author }) {
   const warnings = [];
-  let maintainersText = showAt(base, ref, 'tools/maintainers.json');
-  if (maintainersText === null) {
-    warnings.push(`tools/maintainers.json is not on ${ref}; using the working tree copy (first introduction)`);
-    maintainersText = readTree(base, 'tools/maintainers.json');
-  }
+  // Never fall back to the working tree copy: the pull request controls it (SEC-2).
+  const maintainersText = showAt(base, ref, 'tools/maintainers.json');
+  if (maintainersText === null) warnings.push(`tools/maintainers.json is not on ${ref}, so nobody counts as a maintainer for this check`);
   const input = {
     base: packsAt(base, ref),
     head: packsInTree(base),
     author,
-    maintainers: new Set(parse(maintainersText, 'tools/maintainers.json')?.maintainers ?? []),
+    maintainers: new Set(parse(maintainersText, `${ref} tools/maintainers.json`)?.maintainers ?? []),
     baseBaseline: parse(showAt(base, ref, 'tools/quality-baseline.json'), `${ref} tools/quality-baseline.json`),
     headBaseline: parse(readTree(base, 'tools/quality-baseline.json'), 'tools/quality-baseline.json'),
     baseChangelog: parse(showAt(base, ref, 'packs/changelog.json'), `${ref} packs/changelog.json`),
@@ -80,8 +82,10 @@ export function runCheck({ base = root, ref, author }) {
   return { errors: checkPackChanges(input), warnings };
 }
 
+/** Command-line options. In GitHub Actions the author comes from PR_AUTHOR only (SEC-1). */
 export function parseArgs(argv, env = process.env) {
   const value = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
+  if (env.GITHUB_ACTIONS === 'true') return { ref: value('--base'), author: env.PR_AUTHOR || '' };
   return { ref: value('--base'), author: value('--author') || env.PR_AUTHOR || '' };
 }
 
@@ -90,6 +94,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (!ref) { console.error('Usage: node tools/check-pack-changes.mjs --base <git ref> [--author <login>]'); process.exit(2); }
   let result;
   try { result = runCheck({ base: process.cwd(), ref, author }); } catch (error) { console.error(`check-pack-changes: ${error.message}`); process.exit(1); }
+  if (process.env.GITHUB_ACTIONS === 'true' && process.argv.includes('--author')) result.warnings.unshift('--author is ignored in GitHub Actions; the author comes from PR_AUTHOR');
   for (const w of result.warnings) console.warn(`Warning: ${w}`);
   if (result.errors.length) { console.error(`Pack changes need attention:\n- ${result.errors.join('\n- ')}`); process.exit(1); }
   console.log(`Pack changes against ${ref} are complete.`);
