@@ -14,6 +14,31 @@ The generator imports, edits, and exports version 2 controls and preserves neste
 
 Run `node tools/build-catalog.mjs --validate`. Generate catalog hashes and counts with `node tools/build-catalog.mjs`. Marketplace source packs are authoritative; NitroHub's `tools/sync-control-packs.mjs` refreshes both agents' bundled copies. Review evidence and icon coverage are recorded in `docs/control-pack-review.md` and `docs/control-icon-coverage.json`.
 
+## Optional pack metadata (meta file only)
+
+Marketplace metadata lives only in `packs/<id>.meta.json` and is copied into `catalog.json`. The pack file and `pack-schema.js` never change for it, so released agents are unaffected (OI-9, NFR-13). Every field below is optional; a meta file with only the original fields stays valid. Unknown meta fields fail validation.
+
+| Field | Format |
+|---|---|
+| `tags` | Up to 8 slugs from `packs/tags.json` (add a new tag there first) |
+| `version` | Semantic version `x.y.z` |
+| `added`, `updated` | `YYYY-MM-DD`; `updated` is not before `added` |
+| `sources` | Up to 10 `https` links to vendor documentation. The host (or host and path prefix) must be in `packs/source-domains.json`. No credentials or ports |
+| `assumptions`, `platformNote` | Plain text (max 500 and 200 characters): no markup, URLs, file paths or control characters |
+| `macEquivalent` | The id of another published pack that supports Mac |
+| `minControlsJustification` | `{ "reason": "...", "approvedBy": "<maintainer login>", "date": "YYYY-MM-DD" }`. `approvedBy` must be in `tools/maintainers.json` |
+| `verification` | `{ "tested": [{ "platform": "mac", "date": "YYYY-MM-DD", "appVersion": "1.8.0" }] }`. `level` may be omitted: it is derived (see below) |
+
+```json
+{
+  "name": "Zoom", "category": "Gaming and chat", "description": "...", "color": "#2D8CFF", "icon": "gamepad",
+  "platforms": ["windows"], "match": ["Zoom"], "author": "NitroHub", "official": true,
+  "tags": ["meetings", "voice-chat"], "version": "1.1.0", "added": "2026-11-01", "updated": "2026-12-01",
+  "sources": ["https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050"],
+  "assumptions": "Zoom Workplace desktop app with the default keymap; the meeting window must be focused."
+}
+```
+
 
 ## Original version 1 submission reference
 

@@ -23,7 +23,10 @@
       "items": 17,
       "formatVersion": 2,
       "file": "packs/ableton.nitrohub-pack.json",
-      "sha256": "bc87800545ed9c1d4035ac4d1df7d041306b41e0ccdde52806d5f67b63fae81c"
+      "sha256": "bc87800545ed9c1d4035ac4d1df7d041306b41e0ccdde52806d5f67b63fae81c",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "acrobat",
@@ -49,7 +52,10 @@
       "items": 13,
       "formatVersion": 2,
       "file": "packs/acrobat.nitrohub-pack.json",
-      "sha256": "2926b381ea10f09ec348b979a40af6fedd1a0ed3289bb124573ca1d59f6a9e7c"
+      "sha256": "2926b381ea10f09ec348b979a40af6fedd1a0ed3289bb124573ca1d59f6a9e7c",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "androidstudio",
@@ -70,7 +76,10 @@
       "items": 22,
       "formatVersion": 2,
       "file": "packs/androidstudio.nitrohub-pack.json",
-      "sha256": "7dac046bc940ecbde84db86645f23ca256f06fcc0288663b8b1ca74dcfa21aff"
+      "sha256": "7dac046bc940ecbde84db86645f23ca256f06fcc0288663b8b1ca74dcfa21aff",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "audacity",
@@ -91,7 +100,10 @@
       "items": 15,
       "formatVersion": 2,
       "file": "packs/audacity.nitrohub-pack.json",
-      "sha256": "a8a3dfc0aa24c54e5083e7a2fb76d473bf2adfc86fe02c5d7261a5e585c82b3d"
+      "sha256": "a8a3dfc0aa24c54e5083e7a2fb76d473bf2adfc86fe02c5d7261a5e585c82b3d",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "blender",
@@ -113,7 +125,10 @@
       "items": 19,
       "formatVersion": 2,
       "file": "packs/blender.nitrohub-pack.json",
-      "sha256": "e4d8cfda3f49a48714d71dc3bf5f30eae38b38b75d0ab29b96b48c362aa73b41"
+      "sha256": "e4d8cfda3f49a48714d71dc3bf5f30eae38b38b75d0ab29b96b48c362aa73b41",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "canva",
@@ -134,7 +149,10 @@
       "items": 16,
       "formatVersion": 2,
       "file": "packs/canva.nitrohub-pack.json",
-      "sha256": "1706c01966372864eddbc40d6a8dacf363ea8a8a28edd2476e78bbd9d5c03c96"
+      "sha256": "1706c01966372864eddbc40d6a8dacf363ea8a8a28edd2476e78bbd9d5c03c96",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "chatgpt",
@@ -155,7 +173,10 @@
       "items": 10,
       "formatVersion": 2,
       "file": "packs/chatgpt.nitrohub-pack.json",
-      "sha256": "2fc287338425ca963a08e510c49307f26dd2ddcc28626ad0af7b5663b8f74330"
+      "sha256": "2fc287338425ca963a08e510c49307f26dd2ddcc28626ad0af7b5663b8f74330",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "chrome",
@@ -177,7 +198,10 @@
       "items": 18,
       "formatVersion": 2,
       "file": "packs/chrome.nitrohub-pack.json",
-      "sha256": "b64fb60e0e417dc077ef5bbf6c0f737dab633fd4537cf22203163b90773a7193"
+      "sha256": "b64fb60e0e417dc077ef5bbf6c0f737dab633fd4537cf22203163b90773a7193",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "claude",
@@ -198,7 +222,10 @@
       "items": 5,
       "formatVersion": 2,
       "file": "packs/claude.nitrohub-pack.json",
-      "sha256": "62a7576dd21fc1a36305b6a81938e92e344d3a358059b242cbed6efe987c70d7"
+      "sha256": "62a7576dd21fc1a36305b6a81938e92e344d3a358059b242cbed6efe987c70d7",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "cursor",
@@ -218,7 +245,10 @@
       "items": 13,
       "formatVersion": 2,
       "file": "packs/cursor.nitrohub-pack.json",
-      "sha256": "12a4855c3f863ecb3b8786b365739fd017696394cb084a10c65b84c93db5253d"
+      "sha256": "12a4855c3f863ecb3b8786b365739fd017696394cb084a10c65b84c93db5253d",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "discord",
@@ -239,7 +269,10 @@
       "items": 14,
       "formatVersion": 2,
       "file": "packs/discord.nitrohub-pack.json",
-      "sha256": "c6c61668eb5730bcddc2702ce337b969b7fc6939573d4c427bca909fccd87ed1"
+      "sha256": "c6c61668eb5730bcddc2702ce337b969b7fc6939573d4c427bca909fccd87ed1",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "docker",
@@ -261,7 +294,10 @@
       "items": 2,
       "formatVersion": 2,
       "file": "packs/docker.nitrohub-pack.json",
-      "sha256": "17fc150ad474d5f5638dcbdecc5b3c73a6cf620e27d0a2a2d0290bd39776cf5b"
+      "sha256": "17fc150ad474d5f5638dcbdecc5b3c73a6cf620e27d0a2a2d0290bd39776cf5b",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "edge",
@@ -283,7 +319,10 @@
       "items": 20,
       "formatVersion": 2,
       "file": "packs/edge.nitrohub-pack.json",
-      "sha256": "221dad452f6fec1065b51611c86be3391a91e1ec9ad0337f6127e2c4e1a14116"
+      "sha256": "221dad452f6fec1065b51611c86be3391a91e1ec9ad0337f6127e2c4e1a14116",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "excel",
@@ -305,7 +344,10 @@
       "items": 21,
       "formatVersion": 2,
       "file": "packs/excel.nitrohub-pack.json",
-      "sha256": "2c4a4117c4bc8b535f972014a83b96b02b18648af54b0943a286fccdea12a224"
+      "sha256": "2c4a4117c4bc8b535f972014a83b96b02b18648af54b0943a286fccdea12a224",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "explorer",
@@ -326,7 +368,10 @@
       "items": 13,
       "formatVersion": 2,
       "file": "packs/explorer.nitrohub-pack.json",
-      "sha256": "db53f8fe50df102c5d1a69b2c6f3c0fc85f862bf9648469d6ddee4089cd98bb9"
+      "sha256": "db53f8fe50df102c5d1a69b2c6f3c0fc85f862bf9648469d6ddee4089cd98bb9",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "figma",
@@ -347,7 +392,10 @@
       "items": 24,
       "formatVersion": 2,
       "file": "packs/figma.nitrohub-pack.json",
-      "sha256": "dc1a04eec068ed7d12589b806fa1ae3144336e4f489887a8530fb270eefa258c"
+      "sha256": "dc1a04eec068ed7d12589b806fa1ae3144336e4f489887a8530fb270eefa258c",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "firefox",
@@ -368,7 +416,10 @@
       "items": 20,
       "formatVersion": 2,
       "file": "packs/firefox.nitrohub-pack.json",
-      "sha256": "e90be549849d7a283351e19d3d448abfa8cb4d4efa14623aaef3473bbfcaf838"
+      "sha256": "e90be549849d7a283351e19d3d448abfa8cb4d4efa14623aaef3473bbfcaf838",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "flstudio",
@@ -392,7 +443,10 @@
       "items": 14,
       "formatVersion": 2,
       "file": "packs/flstudio.nitrohub-pack.json",
-      "sha256": "02dfe0570cbb2fa29b9a176cbe9ffbb53c50db44da8b73318e133095ec6f760b"
+      "sha256": "02dfe0570cbb2fa29b9a176cbe9ffbb53c50db44da8b73318e133095ec6f760b",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "gamebar",
@@ -414,7 +468,10 @@
       "items": 2,
       "formatVersion": 2,
       "file": "packs/gamebar.nitrohub-pack.json",
-      "sha256": "d887e1c8048fe7a4866f1d0732fda0c072aee3412a76fcf7b152d5a90326e5e7"
+      "sha256": "d887e1c8048fe7a4866f1d0732fda0c072aee3412a76fcf7b152d5a90326e5e7",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "githubdesktop",
@@ -435,7 +492,10 @@
       "items": 14,
       "formatVersion": 2,
       "file": "packs/githubdesktop.nitrohub-pack.json",
-      "sha256": "74759fba8d4b9025042ec4b2f3b282477cd96229cad998195b5e021e2f01bb87"
+      "sha256": "74759fba8d4b9025042ec4b2f3b282477cd96229cad998195b5e021e2f01bb87",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "illustrator",
@@ -457,7 +517,10 @@
       "items": 26,
       "formatVersion": 2,
       "file": "packs/illustrator.nitrohub-pack.json",
-      "sha256": "e22cff0f2ad90ebdc0143da8bf2018e8b6a57536c9a79b11601e007d8f34741e"
+      "sha256": "e22cff0f2ad90ebdc0143da8bf2018e8b6a57536c9a79b11601e007d8f34741e",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "jetbrains",
@@ -487,7 +550,10 @@
       "items": 22,
       "formatVersion": 2,
       "file": "packs/jetbrains.nitrohub-pack.json",
-      "sha256": "3e2710191ef49079591220884c7677e48ff30a03c8f2b1f23dd2dc91d234221a"
+      "sha256": "3e2710191ef49079591220884c7677e48ff30a03c8f2b1f23dd2dc91d234221a",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "notepadpp",
@@ -508,7 +574,10 @@
       "items": 15,
       "formatVersion": 2,
       "file": "packs/notepadpp.nitrohub-pack.json",
-      "sha256": "4eaccbdcb4da24667d689c6cf6829b8dba56e775f71cc42bd85d252b4e002fa3"
+      "sha256": "4eaccbdcb4da24667d689c6cf6829b8dba56e775f71cc42bd85d252b4e002fa3",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "notion",
@@ -529,7 +598,10 @@
       "items": 13,
       "formatVersion": 2,
       "file": "packs/notion.nitrohub-pack.json",
-      "sha256": "9a9b0c1b6ebbb0d4cc8de0a99a6a00c8f37e7e21c2fe4dee4e7829d0fe3ea2ce"
+      "sha256": "9a9b0c1b6ebbb0d4cc8de0a99a6a00c8f37e7e21c2fe4dee4e7829d0fe3ea2ce",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "obs",
@@ -552,7 +624,10 @@
       "items": 7,
       "formatVersion": 2,
       "file": "packs/obs.nitrohub-pack.json",
-      "sha256": "df33436c8208302dc3321b945585fbce06ce5238ca3bfef6c119e498837906cc"
+      "sha256": "df33436c8208302dc3321b945585fbce06ce5238ca3bfef6c119e498837906cc",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "obsidian",
@@ -573,7 +648,10 @@
       "items": 16,
       "formatVersion": 2,
       "file": "packs/obsidian.nitrohub-pack.json",
-      "sha256": "ecc8faa77c007b031b3876259372d4ca2ebba7448b87bd169f9cfa008f0c1cd2"
+      "sha256": "ecc8faa77c007b031b3876259372d4ca2ebba7448b87bd169f9cfa008f0c1cd2",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "outlook",
@@ -596,7 +674,10 @@
       "items": 17,
       "formatVersion": 2,
       "file": "packs/outlook.nitrohub-pack.json",
-      "sha256": "7f58a4706ef5e1dac5bbecd53e0fcf64ae79e175cfce7676aab46278f94f8da9"
+      "sha256": "7f58a4706ef5e1dac5bbecd53e0fcf64ae79e175cfce7676aab46278f94f8da9",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "photoshop",
@@ -618,7 +699,10 @@
       "items": 28,
       "formatVersion": 2,
       "file": "packs/photoshop.nitrohub-pack.json",
-      "sha256": "b411239e55565db280e7f5f22e5eb43af0344081d52946c80d59078248eebe1f"
+      "sha256": "b411239e55565db280e7f5f22e5eb43af0344081d52946c80d59078248eebe1f",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "postman",
@@ -639,7 +723,10 @@
       "items": 13,
       "formatVersion": 2,
       "file": "packs/postman.nitrohub-pack.json",
-      "sha256": "e25517ddccdb2db99d0ab49a2b37afc27d4af4674ba20164b303c6afa0893d25"
+      "sha256": "e25517ddccdb2db99d0ab49a2b37afc27d4af4674ba20164b303c6afa0893d25",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "powerpoint",
@@ -661,7 +748,10 @@
       "items": 13,
       "formatVersion": 2,
       "file": "packs/powerpoint.nitrohub-pack.json",
-      "sha256": "ef4ab66830e55316d803de12d21a29ba4da21111bfe39dce060a422d1c9f9996"
+      "sha256": "ef4ab66830e55316d803de12d21a29ba4da21111bfe39dce060a422d1c9f9996",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "powertoys",
@@ -683,7 +773,10 @@
       "items": 3,
       "formatVersion": 2,
       "file": "packs/powertoys.nitrohub-pack.json",
-      "sha256": "5441a77283048268ea7120fa9b9608f070b79df4b511cb1f84337360d8aa2868"
+      "sha256": "5441a77283048268ea7120fa9b9608f070b79df4b511cb1f84337360d8aa2868",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "premiere",
@@ -707,7 +800,10 @@
       "items": 25,
       "formatVersion": 2,
       "file": "packs/premiere.nitrohub-pack.json",
-      "sha256": "5400417a78ccd0dcd7d4249f94c004c3dc65ddb1ea20c9b30b7c9aa0a848a846"
+      "sha256": "5400417a78ccd0dcd7d4249f94c004c3dc65ddb1ea20c9b30b7c9aa0a848a846",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "resolve",
@@ -729,7 +825,10 @@
       "items": 27,
       "formatVersion": 2,
       "file": "packs/resolve.nitrohub-pack.json",
-      "sha256": "c5adceef4b66ce9cbb6e9227b1af3f07e9838691ec957d345d069794bf0f8a53"
+      "sha256": "c5adceef4b66ce9cbb6e9227b1af3f07e9838691ec957d345d069794bf0f8a53",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "slack",
@@ -750,7 +849,10 @@
       "items": 13,
       "formatVersion": 2,
       "file": "packs/slack.nitrohub-pack.json",
-      "sha256": "0ad642b6e64af9a42846e9298666353d5f49ea33b923ecd631cd0988c7fc5c40"
+      "sha256": "0ad642b6e64af9a42846e9298666353d5f49ea33b923ecd631cd0988c7fc5c40",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "spotify",
@@ -771,7 +873,10 @@
       "items": 11,
       "formatVersion": 2,
       "file": "packs/spotify.nitrohub-pack.json",
-      "sha256": "e685d6a9ed1ff6147d6218dad4bd69ca326459385a9501a630e77e47911ab591"
+      "sha256": "e685d6a9ed1ff6147d6218dad4bd69ca326459385a9501a630e77e47911ab591",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "steam",
@@ -792,7 +897,10 @@
       "items": 4,
       "formatVersion": 2,
       "file": "packs/steam.nitrohub-pack.json",
-      "sha256": "42f4a6abdfdd205925cb81bb82ed4cc7a1b21e6c0d12ba695e0a6f0c7f95e381"
+      "sha256": "42f4a6abdfdd205925cb81bb82ed4cc7a1b21e6c0d12ba695e0a6f0c7f95e381",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "sublime",
@@ -813,7 +921,10 @@
       "items": 17,
       "formatVersion": 2,
       "file": "packs/sublime.nitrohub-pack.json",
-      "sha256": "5b05329cf17525f369c6f554e479099c31b1ff1658bb4fdf42d75cce368787d2"
+      "sha256": "5b05329cf17525f369c6f554e479099c31b1ff1658bb4fdf42d75cce368787d2",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "taskmanager",
@@ -834,7 +945,10 @@
       "items": 5,
       "formatVersion": 2,
       "file": "packs/taskmanager.nitrohub-pack.json",
-      "sha256": "fffb3c6b5025f7e2f2f63c9566631d8fbe9a985b6eb74f23665771bedf3848ef"
+      "sha256": "fffb3c6b5025f7e2f2f63c9566631d8fbe9a985b6eb74f23665771bedf3848ef",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "teams",
@@ -856,7 +970,10 @@
       "items": 17,
       "formatVersion": 2,
       "file": "packs/teams.nitrohub-pack.json",
-      "sha256": "84ee4e38d675cdcd8965c2e0f3c6ddd24d6868d959485e3980133879326037e1"
+      "sha256": "84ee4e38d675cdcd8965c2e0f3c6ddd24d6868d959485e3980133879326037e1",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "terminal",
@@ -879,7 +996,10 @@
       "items": 22,
       "formatVersion": 2,
       "file": "packs/terminal.nitrohub-pack.json",
-      "sha256": "b3d7177f2aa27500c8db8d6ee2951abef847e109567750cab6c0f92200100e0f"
+      "sha256": "b3d7177f2aa27500c8db8d6ee2951abef847e109567750cab6c0f92200100e0f",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "todoist",
@@ -900,7 +1020,10 @@
       "items": 6,
       "formatVersion": 2,
       "file": "packs/todoist.nitrohub-pack.json",
-      "sha256": "2b5c3ac7310c662ed84a890c28986a2f147c79a49220e65a7ebd356269c86ede"
+      "sha256": "2b5c3ac7310c662ed84a890c28986a2f147c79a49220e65a7ebd356269c86ede",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "unity",
@@ -923,7 +1046,10 @@
       "items": 24,
       "formatVersion": 2,
       "file": "packs/unity.nitrohub-pack.json",
-      "sha256": "2360a68845020fe2e54dc7b636ced0689f5bcb0a7b4e3b4dd9137bfa17249c83"
+      "sha256": "2360a68845020fe2e54dc7b636ced0689f5bcb0a7b4e3b4dd9137bfa17249c83",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "unreal",
@@ -947,7 +1073,10 @@
       "items": 18,
       "formatVersion": 2,
       "file": "packs/unreal.nitrohub-pack.json",
-      "sha256": "5da4a53a6fdfd71b6bf832ca7ffaf4679c18bec68b86bb74255b6f6260b44de3"
+      "sha256": "5da4a53a6fdfd71b6bf832ca7ffaf4679c18bec68b86bb74255b6f6260b44de3",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "visualstudio",
@@ -970,7 +1099,10 @@
       "items": 16,
       "formatVersion": 2,
       "file": "packs/visualstudio.nitrohub-pack.json",
-      "sha256": "d06bc333f82c1042e6f1853f3a0b02e157b87f55fe639bb46110f8c23ae05d7d"
+      "sha256": "d06bc333f82c1042e6f1853f3a0b02e157b87f55fe639bb46110f8c23ae05d7d",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "vlc",
@@ -992,7 +1124,10 @@
       "items": 21,
       "formatVersion": 2,
       "file": "packs/vlc.nitrohub-pack.json",
-      "sha256": "4842733d917f52c8a661362479df4bb991d2ca6a3edc7decc168e53c44b393d1"
+      "sha256": "4842733d917f52c8a661362479df4bb991d2ca6a3edc7decc168e53c44b393d1",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "vscode",
@@ -1013,7 +1148,10 @@
       "items": 30,
       "formatVersion": 2,
       "file": "packs/vscode.nitrohub-pack.json",
-      "sha256": "4933e459ec3dad4016293ad635b73d7c74b072e6ce88b8531c60c4b0a8ba11bf"
+      "sha256": "4933e459ec3dad4016293ad635b73d7c74b072e6ce88b8531c60c4b0a8ba11bf",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "whatsapp",
@@ -1033,7 +1171,10 @@
       "items": 11,
       "formatVersion": 2,
       "file": "packs/whatsapp.nitrohub-pack.json",
-      "sha256": "1ae0f5bfe198fd219b2e139aaf451e4ddfc0904f9c39f5346cd0293d736c3e68"
+      "sha256": "1ae0f5bfe198fd219b2e139aaf451e4ddfc0904f9c39f5346cd0293d736c3e68",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "windowssettings",
@@ -1053,7 +1194,10 @@
       "items": 3,
       "formatVersion": 2,
       "file": "packs/windowssettings.nitrohub-pack.json",
-      "sha256": "d6f8edf067d917d744e74a078d632493dddb17fe3fa1476b2823a76e85ff831b"
+      "sha256": "d6f8edf067d917d744e74a078d632493dddb17fe3fa1476b2823a76e85ff831b",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "word",
@@ -1075,7 +1219,10 @@
       "items": 24,
       "formatVersion": 2,
       "file": "packs/word.nitrohub-pack.json",
-      "sha256": "9596576ac907a00d60092ed7745174df3b85e7c654576a88d7775ae9a84927ac"
+      "sha256": "9596576ac907a00d60092ed7745174df3b85e7c654576a88d7775ae9a84927ac",
+      "verification": {
+        "level": "schema-validated"
+      }
     },
     {
       "id": "zoom",
@@ -1097,7 +1244,10 @@
       "items": 12,
       "formatVersion": 2,
       "file": "packs/zoom.nitrohub-pack.json",
-      "sha256": "a95e7143fd2439cd929ad375d549126e47f3765cf804413b71a513d4b2862b72"
+      "sha256": "a95e7143fd2439cd929ad375d549126e47f3765cf804413b71a513d4b2862b72",
+      "verification": {
+        "level": "schema-validated"
+      }
     }
   ]
 }

@@ -4,67 +4,105 @@ import schema from '../pack-schema.js';
 //   (no flag)   validate and rewrite catalog.json
 //   --check     validate and fail if catalog.json is out of date
 //   --validate  validate only, never touches catalog.json (used for pull requests)
+// Optional metadata (US-27) is validated from packs/<id>.meta.json and copied into catalog.json.
+// Pack files and pack-schema.js are unchanged by it (OI-9, NFR-13).
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
+import { ID, validateMeta, catalogFields } from './lib/pack-meta.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dir = resolve(root, 'packs');
-const check = process.argv.includes('--check');
-const validateOnly = process.argv.includes('--validate');
+export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const CATEGORIES = ['Development', 'Creative', 'Gaming and chat', 'Microsoft Office', 'Notes and documents', 'Windows tools', 'Browsers', 'AI', 'Streaming and media', 'Game development', 'Community'];
-const TYPES = new Set(['app', 'obs', 'gaming', 'system', 'stats', 'metric', 'media', 'notes', 'group', 'shortcut']);
-const ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
-const MODS = new Set(['primary', 'alt', 'shift']);
-const KEYS = new Set([...'abcdefghijklmnopqrstuvwxyz0123456789', ...Array.from({ length: 20 }, (_, i) => `f${i + 1}`),
-  'enter', 'escape', 'tab', 'space', 'backspace', 'delete', 'up', 'down', 'left', 'right', 'home', 'end', 'pageup', 'pagedown',
-  'minus', 'equal', 'comma', 'period', 'slash', 'backslash', 'semicolon', 'quote', 'bracketleft', 'bracketright', 'grave']);
-const SYSTEM = new Set(['play-pause', 'next-track', 'previous-track', 'desktop-previous', 'desktop-next', 'volume-up', 'volume-down', 'mute']);
-const METRIC = new Set(['cpu', 'memory', 'disk', 'battery', 'network', 'thermal', 'gpu']);
-const OBS = new Set(['outputs', 'scenes', 'audio', 'sources', 'status']);
-const GAMING = new Set(['favorites', 'session', 'audio', 'discord', 'twitch', 'soundboard', 'lighting', 'feedback']);
-const ITEM_FIELDS = new Set(['type', 'label', 'span', 'obsPanel', 'gamingPanel', 'appName', 'systemAction', 'metricKind', 'items', 'keys']);
-const errors = [];
-const fail = (id, msg) => errors.push(`${id}: ${msg}`);
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
-function validatePack(id, bytes) {
-  try { return schema.validate(JSON.parse(bytes.toString('utf8')), {bytes: bytes.length, official: true}); }
-  catch(error) { fail(id, error.message); return 0; }
+/** Vocabularies the meta files are checked against. */
+export function loadVocabulary(base = root) {
+  const tags = readJson(resolve(base, 'packs', 'tags.json'));
+  const sources = readJson(resolve(base, 'packs', 'source-domains.json'));
+  const maintainers = readJson(resolve(base, 'tools', 'maintainers.json'));
+  return {
+    tags: new Set(Object.keys(tags.tags ?? {})),
+    sources: sources.allowed ?? [],
+    maintainers: new Set(maintainers.maintainers ?? []),
+  };
 }
 
-const files = readdirSync(dir).filter((f) => f.endsWith('.nitrohub-pack.json')).sort();
-const packs = [];
-for (const file of files) {
-  const id = file.replace('.nitrohub-pack.json', '');
-  if (!ID.test(id)) { fail(id, 'id must match ^[a-z0-9][a-z0-9-]{0,47}$'); continue; }
-  const bytes = readFileSync(resolve(dir, file));
-  const items = validatePack(id, bytes);
-  const metaPath = resolve(dir, `${id}.meta.json`);
-  if (!existsSync(metaPath)) { fail(id, 'missing packs/<id>.meta.json'); continue; }
-  const m = JSON.parse(readFileSync(metaPath, 'utf8'));
-  if (!CATEGORIES.includes(m.category)) fail(id, `category must be one of: ${CATEGORIES.join(', ')}`);
-  if (typeof m.name !== 'string' || !m.name || m.name.length > 60) fail(id, 'meta.name required (max 60)');
-  if (typeof m.description !== 'string' || m.description.length > 200) fail(id, 'meta.description required (max 200)');
-  if (!/^#[0-9A-Fa-f]{6}$/.test(m.color ?? '')) fail(id, 'meta.color must be #RRGGBB');
-  if (!Array.isArray(m.platforms) || !m.platforms.length || !m.platforms.every((p) => ['windows', 'mac'].includes(p))) fail(id, 'meta.platforms must be a non-empty list of windows/mac');
-  if (typeof m.author !== 'string' || !m.author) fail(id, 'meta.author required');
-  packs.push({
-    id, name: m.name, category: m.category, description: m.description, color: m.color, icon: m.icon ?? 'app', platforms: m.platforms,
-    match: m.match ?? [], author: m.author, official: m.official === true, items: items ?? 0,
-    formatVersion: JSON.parse(bytes.toString('utf8')).version, file: `packs/${file}`, sha256: createHash('sha256').update(bytes).digest('hex'),
-  });
-}
-if (errors.length) { console.error(`Catalog invalid:\n- ${errors.join('\n- ')}`); process.exit(1); }
+/**
+ * Reads and validates every pack. Returns { packs, errors, records } where packs are the
+ * catalog.json entries and records keep the parsed meta and pack for the quality gate.
+ */
+export function buildCatalog(base = root) {
+  const dir = resolve(base, 'packs');
+  const errors = [];
+  const fail = (id, msg) => errors.push(`${id}: ${msg}`);
+  const vocab = loadVocabulary(base);
+  const files = readdirSync(dir).filter((f) => f.endsWith('.nitrohub-pack.json')).sort();
 
-if (validateOnly) { console.log(`Validated ${packs.length} packs.`); process.exit(0); }
-const next = JSON.stringify({ version: 1, packs }, null, 2) + '\n';
-const target = resolve(root, 'catalog.json');
-if (check) {
-  if (!existsSync(target) || readFileSync(target, 'utf8') !== next) { console.error('catalog.json is out of date. Run: node tools/build-catalog.mjs'); process.exit(1); }
-  console.log(`catalog.json is up to date (${packs.length} packs).`);
-} else {
-  writeFileSync(target, next);
-  console.log(`Wrote catalog.json with ${packs.length} packs.`);
+  // First pass: read everything, so cross-pack references (macEquivalent) can be checked.
+  const raw = [];
+  for (const file of files) {
+    const id = file.replace('.nitrohub-pack.json', '');
+    if (!ID.test(id)) { fail(id, 'id must match ^[a-z0-9][a-z0-9-]{0,47}$'); continue; }
+    const bytes = readFileSync(resolve(dir, file));
+    let pack = null;
+    let items = 0;
+    try { pack = JSON.parse(bytes.toString('utf8')); items = schema.validate(pack, { bytes: bytes.length, official: true }); }
+    catch (error) { fail(id, error.message); }
+    const metaPath = resolve(dir, `${id}.meta.json`);
+    if (!existsSync(metaPath)) { fail(id, 'missing packs/<id>.meta.json'); continue; }
+    let meta;
+    try { meta = readJson(metaPath); } catch (error) { fail(id, `meta file is not valid JSON (${error.message})`); continue; }
+    raw.push({ id, file, bytes, pack, items, meta });
+  }
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.meta.json'))) {
+    const id = f.replace('.meta.json', '');
+    if (!files.includes(`${id}.nitrohub-pack.json`)) fail(id, 'meta file has no matching pack file');
+  }
+
+  const macPacks = new Set(raw.filter((r) => Array.isArray(r.meta.platforms) && r.meta.platforms.includes('mac')).map((r) => r.id));
+  const packs = [];
+  for (const r of raw) {
+    errors.push(...validateMeta(r.id, r.meta, { ...vocab, macPacks }));
+    const m = r.meta;
+    packs.push({
+      id: r.id, name: m.name, category: m.category, description: m.description, color: m.color, icon: m.icon ?? 'app', platforms: m.platforms,
+      match: m.match ?? [], author: m.author, official: m.official === true, items: r.items ?? 0,
+      formatVersion: r.pack?.version, file: `packs/${r.file}`, sha256: createHash('sha256').update(r.bytes).digest('hex'),
+      ...catalogFields(m),
+    });
+  }
+  return { packs, errors, records: raw, vocab };
+}
+
+export const catalogText = (packs) => JSON.stringify({ version: 1, packs }, null, 2) + '\n';
+
+/** Runs the command line. Returns { code, out, err } so tests can call it without a child process. */
+export function run(args, base = root) {
+  const out = [];
+  const err = [];
+  const check = args.includes('--check');
+  const validateOnly = args.includes('--validate');
+  let result;
+  try { result = buildCatalog(base); } catch (error) { return { code: 1, out, err: [`Catalog invalid: ${error.message}`] }; }
+  const { packs, errors } = result;
+  if (errors.length) return { code: 1, out, err: [`Catalog invalid:\n- ${errors.join('\n- ')}`] };
+  if (validateOnly) { out.push(`Validated ${packs.length} packs.`); return { code: 0, out, err }; }
+  const next = catalogText(packs);
+  const target = resolve(base, 'catalog.json');
+  if (check) {
+    if (!existsSync(target) || readFileSync(target, 'utf8') !== next) { err.push('catalog.json is out of date. Run: node tools/build-catalog.mjs'); return { code: 1, out, err }; }
+    out.push(`catalog.json is up to date (${packs.length} packs).`);
+  } else {
+    writeFileSync(target, next);
+    out.push(`Wrote catalog.json with ${packs.length} packs.`);
+  }
+  return { code: 0, out, err };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const r = run(process.argv.slice(2));
+  for (const line of r.out) console.log(line);
+  for (const line of r.err) console.error(line);
+  process.exit(r.code);
 }
