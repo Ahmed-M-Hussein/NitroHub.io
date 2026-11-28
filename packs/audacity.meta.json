@@ -16,5 +16,12 @@
   "tags": [
     "audio-editing",
     "recording"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://manual.audacityteam.org/man/keyboard_shortcut_reference.html"
+  ],
+  "assumptions": "Audacity 3.x standard shortcuts; Audacity 4 uses different transport defaults. Custom keymaps need local review. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

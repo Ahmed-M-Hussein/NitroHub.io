@@ -16,5 +16,12 @@
   "tags": [
     "chat",
     "voice-chat"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide"
+  ],
+  "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

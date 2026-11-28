@@ -18,5 +18,12 @@
   "tags": [
     "game-engine",
     "3d"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://docs.unity3d.com/Manual/UnityHotkeys.html"
+  ],
+  "assumptions": "Host CPU monitoring during editor work; no gamepad emulation or fabricated transform API. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

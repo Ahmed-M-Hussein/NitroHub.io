@@ -18,5 +18,12 @@
   "tags": [
     "streaming",
     "recording"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md"
+  ],
+  "assumptions": "Existing OBS panels retain real integration-backed scene/audio state. New host CPU meter does not pretend to be an OBS audio meter. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

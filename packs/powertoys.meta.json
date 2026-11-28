@@ -17,5 +17,12 @@
   "tags": [
     "system",
     "productivity"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://learn.microsoft.com/windows/powertoys/run"
+  ],
+  "assumptions": "PowerToys Run must be enabled. Result arrows apply while the launcher is open. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

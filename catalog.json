@@ -28,6 +28,13 @@
         "music-production",
         "audio-editing"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://www.ableton.com/en/manual/live-keyboard-shortcuts/"
+      ],
+      "assumptions": "Live default keymap; single-key shortcuts require the appropriate MIDI-keyboard mode. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -61,6 +68,13 @@
         "pdf",
         "documents"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://helpx.adobe.com/acrobat/desktop/get-started/preferences-and-settings/keyboard-shortcuts.html"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -164,6 +178,13 @@
         "coding",
         "keyboard-heavy"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://developer.android.com/studio/intro/keyboard-shortcuts"
+      ],
+      "assumptions": "Windows default keymap. macOS shortcuts differ substantially; this pack no longer advertises automatic Mac parity. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -192,6 +213,13 @@
         "audio-editing",
         "recording"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://manual.audacityteam.org/man/keyboard_shortcut_reference.html"
+      ],
+      "assumptions": "Audacity 3.x standard shortcuts; Audacity 4 uses different transport defaults. Custom keymaps need local review. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -221,6 +249,13 @@
         "3d",
         "animation"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://docs.blender.org/manual/en/latest/interface/keymap/introduction.html"
+      ],
+      "assumptions": "Default Blender keymap; context-sensitive shortcuts. No invented absolute camera or parameter bindings. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -249,6 +284,13 @@
         "design",
         "beginner-friendly"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://www.canva.com/help/canva-keyboard-shortcuts/"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -277,6 +319,13 @@
         "ai",
         "writing"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ],
+      "assumptions": "Desktop/web chat UI; quick-launch shortcuts differ by OS and are not presented as portable. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -306,6 +355,13 @@
         "browsing",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.google.com/chrome/answer/157179"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -334,6 +390,13 @@
         "ai",
         "writing"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.claude.com/en/articles/10065433-installing-claude-desktop"
+      ],
+      "assumptions": "Conversation scrolling uses native desktop scrolling. Global quick-entry bindings require local configuration. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -361,6 +424,13 @@
         "coding",
         "ai"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://docs.cursor.com/advanced/keyboard-shortcuts"
+      ],
+      "assumptions": "Windows VS Code-compatible keymap; AI sidepanel labels corrected. macOS terminal and navigation bindings need a separate keymap. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -389,6 +459,13 @@
         "chat",
         "voice-chat"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/31232432266647-Discord-Commands-Shortcuts-and-Navigation-Guide"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -418,6 +495,13 @@
         "containers",
         "coding"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://docs.docker.com/desktop/use-desktop/"
+      ],
+      "assumptions": "Host CPU meter is explicitly host telemetry, not Docker container CPU usage. Docker command execution remains local configuration. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -447,6 +531,13 @@
         "browsing",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge"
+      ],
+      "assumptions": "Windows default bindings. Collections and other optional features depend on Edge version. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -476,6 +567,13 @@
         "spreadsheets",
         "documents"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel"
+      ],
+      "assumptions": "Windows Excel desktop keymap; AutoSum, filter, row and sheet shortcuts differ on Mac. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -504,6 +602,13 @@
         "file-management",
         "system"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-gb/accessibility/windows/keyboard-shortcuts-in-windows"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -532,6 +637,13 @@
         "design",
         "ui-design"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://help.figma.com/hc/en-us/articles/360040328653-Use-Figma-products-with-a-keyboard"
+      ],
+      "assumptions": "Canvas pan arrow bindings require nothing selected; with a selection they move objects. Relative zoom does not claim a readable zoom percentage. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -594,6 +706,13 @@
         "browsing",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/keyboard-shortcuts-perform-firefox-tasks-quickly"
+      ],
+      "assumptions": "Windows desktop keymap. macOS uses different function-key and browser-tool bindings. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -625,6 +744,13 @@
         "music-production",
         "audio-editing"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm"
+      ],
+      "assumptions": "Default keymap; typing-keyboard-to-piano mode changes single-key behavior. Record is R; Ctrl+R exports audio and F9 opens the mixer. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -654,6 +780,13 @@
         "gaming",
         "recording"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.xbox.com/en-US/help/games-apps/game-setup-and-play/get-to-know-game-bar-on-windows-10"
+      ],
+      "assumptions": "Host CPU meter complements the Xbox launcher. Global Windows-key Game Bar commands are not fabricated as portable shortcuts. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -718,6 +851,13 @@
         "version-control",
         "coding"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://docs.github.com/en/desktop/overview/github-desktop-keyboard-shortcuts"
+      ],
+      "assumptions": "Windows desktop keymap; Mac commit/fetch/window actions have distinct bindings. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -747,6 +887,13 @@
         "illustration",
         "design"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://helpx.adobe.com/illustrator/using/default-keyboard-shortcuts.html"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -818,6 +965,13 @@
         "coding",
         "keyboard-heavy"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://www.jetbrains.com/help/idea/mastering-keyboard-shortcuts.html"
+      ],
+      "assumptions": "Default Windows IntelliJ keymap; not the default macOS keymap. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -883,6 +1037,13 @@
         "coding",
         "keyboard-heavy"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://npp-user-manual.org/docs/shortcuts/"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -911,6 +1072,13 @@
         "notes",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://www.notion.com/help/keyboard-shortcuts"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -941,6 +1109,13 @@
         "streaming",
         "recording"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md"
+      ],
+      "assumptions": "Existing OBS panels retain real integration-backed scene/audio state. New host CPU meter does not pretend to be an OBS audio meter. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -969,6 +1144,13 @@
         "notes",
         "writing"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://help.obsidian.md/hotkeys"
+      ],
+      "assumptions": "Default hotkeys can be customized in Obsidian; local review remains necessary. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -999,6 +1181,13 @@
         "email",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-us/accessibility/outlook/keyboard-shortcuts-for-outlook"
+      ],
+      "assumptions": "Classic Outlook for Windows keymap; new Outlook and macOS differ. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1028,6 +1217,13 @@
         "photo-editing",
         "design"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://helpx.adobe.com/photoshop/using/default-keyboard-shortcuts.html"
+      ],
+      "assumptions": "Current default Photoshop undo semantics; legacy Step Backward label corrected. Tools require canvas focus. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1091,6 +1287,13 @@
         "api-testing",
         "coding"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://learning.postman.com/docs/getting-started/installation/settings/shortcut-settings"
+      ],
+      "assumptions": "Desktop default shortcuts are customizable; platform overrides must be checked in Postman Settings. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1120,6 +1323,13 @@
         "presentations",
         "documents"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations"
+      ],
+      "assumptions": "Windows presentation keymap. Navigation requires slideshow focus. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1149,6 +1359,13 @@
         "system",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://learn.microsoft.com/windows/powertoys/run"
+      ],
+      "assumptions": "PowerToys Run must be enabled. Result arrows apply while the launcher is open. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1180,6 +1397,13 @@
         "video-editing",
         "keyboard-heavy"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html"
+      ],
+      "assumptions": "Relative single-frame jogging uses Left/Right with timeline focus; no absolute timecode is invented. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1209,6 +1433,13 @@
         "video-editing",
         "color-grading"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://documents.blackmagicdesign.com/UserManuals/DaVinciResolveReferenceManual.pdf"
+      ],
+      "assumptions": "Default DaVinci Resolve keyboard preset; timeline must have focus. Other keyboard presets differ. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1237,6 +1468,13 @@
         "chat",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1265,6 +1503,13 @@
         "media-playback",
         "music"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.spotify.com/article/keyboard-shortcuts/"
+      ],
+      "assumptions": "Application volume rocker uses Spotify keys. Global playback and system mute remain explicitly labeled as system actions. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1293,6 +1538,13 @@
         "gaming",
         "chat"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://help.steampowered.com/en/faqs/view/3978-072C-18DF-FBF9"
+      ],
+      "assumptions": "Overlay and screenshot bindings require Steam overlay enabled and a supported focused game. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1321,6 +1573,13 @@
         "coding",
         "keyboard-heavy"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://www.sublimetext.com/docs/key_bindings.html"
+      ],
+      "assumptions": "Windows default key bindings; Mac navigation and build bindings differ. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1349,6 +1608,13 @@
         "system",
         "monitoring"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows"
+      ],
+      "assumptions": "Real host memory meter. End task remains an explicit single action and is never repeated. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1378,6 +1644,13 @@
         "meetings",
         "chat"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-us/accessibility/teams/keyboard-shortcuts-for-microsoft-teams"
+      ],
+      "assumptions": "Windows desktop Teams keymap. No push-to-talk binding is invented from the mute toggle. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1408,6 +1681,13 @@
         "terminal",
         "coding"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/terminal/customize-settings/key-bindings"
+      ],
+      "assumptions": "Windows Terminal default keymap, not macOS Terminal. Commands are never represented as shell scripts inside portable packs. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1436,6 +1716,13 @@
         "tasks",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://www.todoist.com/help/todoist/features/use-keyboard-shortcuts-in-todoist-Wyovn2"
+      ],
+      "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1466,6 +1753,13 @@
         "game-engine",
         "3d"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://docs.unity3d.com/Manual/UnityHotkeys.html"
+      ],
+      "assumptions": "Host CPU monitoring during editor work; no gamepad emulation or fabricated transform API. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1497,6 +1791,13 @@
         "game-engine",
         "3d"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://dev.epicgames.com/documentation/unreal-engine/viewport-controls-in-unreal-engine"
+      ],
+      "assumptions": "Host CPU monitoring. Viewport movement shortcuts depend on focus and mouse state, so no misleading joystick is installed. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1527,6 +1828,13 @@
         "coding",
         "keyboard-heavy"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://learn.microsoft.com/en-us/visualstudio/ide/default-keyboard-shortcuts-in-visual-studio"
+      ],
+      "assumptions": "Visual Studio for Windows default keymap. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1556,6 +1864,13 @@
         "media-playback",
         "keyboard-heavy"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/hotkeys.html"
+      ],
+      "assumptions": "VLC 3 desktop Windows defaults. Mac VLC bindings differ; volume is application volume, not system volume. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1584,6 +1899,13 @@
         "coding",
         "keyboard-heavy"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://code.visualstudio.com/docs/reference/default-keybindings"
+      ],
+      "assumptions": "Windows default bindings. macOS terminal/comment/debug combinations need a separate verified keymap. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1611,6 +1933,13 @@
         "chat",
         "voice-chat"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://faq.whatsapp.com/6204576529560565/?cms_platform=windows-desktop"
+      ],
+      "assumptions": "Windows desktop keymap; web and Mac bindings differ. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1638,6 +1967,13 @@
         "system",
         "productivity"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-us/windows/change-screen-brightness-and-color-in-windows"
+      ],
+      "assumptions": "Built-in output volume and brightness APIs. Unsupported displays report a readable hardware limitation. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1667,6 +2003,13 @@
         "writing",
         "documents"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+      ],
+      "assumptions": "Windows Word desktop keymap. Mac font-size and review shortcuts differ. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }
@@ -1696,6 +2039,13 @@
         "meetings",
         "voice-chat"
       ],
+      "version": "1.0.0",
+      "added": "2026-11-09",
+      "updated": "2026-11-22",
+      "sources": [
+        "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050"
+      ],
+      "assumptions": "Windows Zoom desktop keymap. Hold Space temporarily unmutes only when already muted and that Zoom option is enabled. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ.",
       "verification": {
         "level": "schema-validated"
       }

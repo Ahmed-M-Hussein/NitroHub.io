@@ -17,5 +17,12 @@
   "tags": [
     "containers",
     "coding"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://docs.docker.com/desktop/use-desktop/"
+  ],
+  "assumptions": "Host CPU meter is explicitly host telemetry, not Docker container CPU usage. Docker command execution remains local configuration. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

@@ -17,5 +17,12 @@
   "tags": [
     "media-playback",
     "keyboard-heavy"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/hotkeys.html"
+  ],
+  "assumptions": "VLC 3 desktop Windows defaults. Mac VLC bindings differ; volume is application volume, not system volume. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

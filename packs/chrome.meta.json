@@ -17,5 +17,12 @@
   "tags": [
     "browsing",
     "productivity"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://support.google.com/chrome/answer/157179"
+  ],
+  "assumptions": "Default desktop keymap; focused application required. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

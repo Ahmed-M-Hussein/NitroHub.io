@@ -28,17 +28,15 @@ function addPack(r, id, { controls = 12, description = 'Start, stop and review Q
 
 // ---------------------------------------------------------------- US-27
 
-test('US-27 Scenario: Pack without new fields stays valid (the 50 packs awaiting the US-31 backfill, CLI)', () => {
-  // US-33 (Sprint 3) gave every pack its tags; the 50 original packs have no other optional field
-  // until US-31. New packs (Sprint 3 onwards) carry the full metadata and are left out here.
+test('US-27 Scenario: Pack without new fields stays valid (CLI; since the US-31 backfill a copy drops the fields)', () => {
+  // US-31 (Sprint 4) backfilled every pack, so no committed meta file lacks the optional fields.
   const metas = readdirSync(join(repo, 'packs')).filter((f) => f.endsWith('.meta.json'))
     .filter((f) => JSON.parse(readFileSync(join(repo, 'packs', f), 'utf8')).version === undefined);
-  assert.equal(metas.length, 50);
-  for (const f of metas) {
-    const keys = Object.keys(JSON.parse(readFileSync(join(repo, 'packs', f), 'utf8')));
-    assert.deepEqual(keys.filter((k) => ![...ORIGINAL_FIELDS, 'tags'].includes(k)), [], `${f} has only the original fields and tags`);
-  }
+  assert.deepEqual(metas, []);
   const r = makePrRepo();
+  r.meta('zoom', (m) => Object.fromEntries(Object.entries(m).filter(([k]) => [...ORIGINAL_FIELDS, 'tags'].includes(k))));
+  const b = r.json('tools/quality-baseline.json');
+  r.write('tools/quality-baseline.json', { ...b, failures: { ...b.failures, 'updated-missing': ['zoom'], 'version-missing': ['zoom'] } });
   const v = r.run('build-catalog.mjs', ['--validate']);
   assert.equal(v.code, 0, v.all);
   assert.match(v.out, new RegExp(`Validated ${packCount()} packs\\.`));
@@ -209,11 +207,12 @@ test('US-28 rules beyond the scenarios: tags, version, date, duplicate, sentence
 test('US-28 ratchet: the committed baseline matches today\'s failures exactly (167 entries after US-33, BR-19 thin list)', () => {
   const b = JSON.parse(readFileSync(join(repo, 'tools', 'quality-baseline.json'), 'utf8')).failures;
   const total = Object.values(b).reduce((n, ids) => n + ids.length, 0);
-  assert.equal(total, 167);
+  assert.equal(total, 67);
   assert.equal(b['min-controls'].length, 9);
   assert.equal(b['windows-only-note'].length, 8);
   assert.equal(b['tags-min'], undefined, 'US-33 fixed every tags-min failure, so the rule left the baseline');
-  for (const rule of ['description-generic', 'version-missing', 'updated-missing']) assert.equal(b[rule].length, 50, rule);
+  assert.equal(b['description-generic'].length, 50);
+  for (const rule of ['version-missing', 'updated-missing']) assert.equal(b[rule], undefined, `US-31 fixed every ${rule} failure`);
 });
 
 // ---------------------------------------------------------------- US-29

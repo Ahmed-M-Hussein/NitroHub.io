@@ -17,5 +17,12 @@
   "tags": [
     "gaming",
     "recording"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://support.xbox.com/en-US/help/games-apps/game-setup-and-play/get-to-know-game-bar-on-windows-10"
+  ],
+  "assumptions": "Host CPU meter complements the Xbox launcher. Global Windows-key Game Bar commands are not fabricated as portable shortcuts. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

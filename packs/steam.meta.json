@@ -16,5 +16,12 @@
   "tags": [
     "gaming",
     "chat"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://help.steampowered.com/en/faqs/view/3978-072C-18DF-FBF9"
+  ],
+  "assumptions": "Overlay and screenshot bindings require Steam overlay enabled and a supported focused game. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

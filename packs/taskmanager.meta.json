@@ -16,5 +16,12 @@
   "tags": [
     "system",
     "monitoring"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows"
+  ],
+  "assumptions": "Real host memory meter. End task remains an explicit single action and is never repeated. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

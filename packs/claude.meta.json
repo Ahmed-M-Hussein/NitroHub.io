@@ -16,5 +16,12 @@
   "tags": [
     "ai",
     "writing"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://support.claude.com/en/articles/10065433-installing-claude-desktop"
+  ],
+  "assumptions": "Conversation scrolling uses native desktop scrolling. Global quick-entry bindings require local configuration. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

@@ -69,6 +69,9 @@ test('a new pack needs a version, an added date and an "added" note', () => {
 
 test('enrolment: the first version can be backfilled without a note, unless the pack file changed', () => {
   const repo = makeRepo();
+  // The committed packs are backfilled since US-31 (Sprint 4); rebuild the pre-backfill base.
+  for (const id of ['slack', 'zoom']) repo.meta(id, ({ version, added, updated, sources, assumptions, ...m }) => m);
+  repo.commit('before the US-31 backfill');
   repo.meta('slack', (m) => ({ ...m, version: '1.0.0', added: '2026-01-01', updated: '2026-11-01', assumptions: 'Slack desktop app with the default keymap.' }));
   assert.deepEqual(check(repo), [], 'US-31 backfill passes');
   changeZoomPack(repo);

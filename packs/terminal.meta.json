@@ -18,5 +18,12 @@
   "tags": [
     "terminal",
     "coding"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/terminal/customize-settings/key-bindings"
+  ],
+  "assumptions": "Windows Terminal default keymap, not macOS Terminal. Commands are never represented as shell scripts inside portable packs. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

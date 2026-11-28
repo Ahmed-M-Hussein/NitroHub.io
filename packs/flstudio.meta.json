@@ -19,5 +19,12 @@
   "tags": [
     "music-production",
     "audio-editing"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm"
+  ],
+  "assumptions": "Default keymap; typing-keyboard-to-piano mode changes single-key behavior. Record is R; Ctrl+R exports audio and F9 opens the mixer. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

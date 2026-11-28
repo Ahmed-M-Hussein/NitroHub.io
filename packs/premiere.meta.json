@@ -19,5 +19,12 @@
   "tags": [
     "video-editing",
     "keyboard-heavy"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html"
+  ],
+  "assumptions": "Relative single-frame jogging uses Left/Right with timeline focus; no absolute timecode is invented. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

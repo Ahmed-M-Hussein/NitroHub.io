@@ -26,11 +26,21 @@ const full = () => ({
 test('Scenario: Pack without new fields stays valid', () => {
   assert.deepEqual(validateMeta('zoom', base(), ctx), []);
   const site = makePackSite();
-  // US-33 gave every existing pack its tags; the other optional fields come with US-31 (backfill).
-  for (const f of ['zoom', 'docker', 'excel']) assert.deepEqual(Object.keys(site.json(`packs/${f}.meta.json`)).sort(), [...BASE_FIELDS, 'tags'].sort(), `${f} has only the original fields and tags`);
+  // Since US-31 (Sprint 4) every committed pack has the optional fields, so a copy drops them again.
+  // The meta files stay valid: the only failures are the quality-gate rules for a missing version
+  // and updated date, which the baseline no longer tolerates.
+  for (const f of ['zoom', 'docker', 'excel']) site.meta(f, (m) => Object.fromEntries(Object.entries(m).filter(([k]) => [...BASE_FIELDS, 'tags'].includes(k))));
   const r = run(['--validate'], site.dir);
-  assert.equal(r.code, 0, r.err.join('\n'));
-  assert.match(r.out.join('\n'), new RegExp(`Validated ${packCount()} packs`));
+  assert.equal(r.code, 1);
+  const errors = r.err.join('\n');
+  assert.doesNotMatch(errors, /meta\./, 'no meta field error');
+  for (const f of ['zoom', 'docker', 'excel']) assert.match(errors, new RegExp(`${f}: version missing \\[version-missing\\]`));
+  // With those gate entries tolerated again (as before US-31), the copy validates.
+  const b = site.json('tools/quality-baseline.json');
+  site.write('tools/quality-baseline.json', { ...b, failures: { ...b.failures, 'updated-missing': ['docker', 'excel', 'zoom'], 'version-missing': ['docker', 'excel', 'zoom'] } });
+  const ok = run(['--validate'], site.dir);
+  assert.equal(ok.code, 0, ok.err.join('\n'));
+  assert.match(ok.out.join('\n'), new RegExp(`Validated ${packCount()} packs`));
 });
 
 test('Scenario: Pack with new fields is published to the catalogue (pack bytes and SHA-256 unchanged)', () => {

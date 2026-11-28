@@ -16,5 +16,12 @@
   "tags": [
     "design",
     "ui-design"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://help.figma.com/hc/en-us/articles/360040328653-Use-Figma-products-with-a-keyboard"
+  ],
+  "assumptions": "Canvas pan arrow bindings require nothing selected; with a selection they move objects. Relative zoom does not claim a readable zoom percentage. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

@@ -16,5 +16,12 @@
   "tags": [
     "media-playback",
     "music"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://support.spotify.com/article/keyboard-shortcuts/"
+  ],
+  "assumptions": "Application volume rocker uses Spotify keys. Global playback and system mute remain explicitly labeled as system actions. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

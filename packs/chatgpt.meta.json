@@ -16,5 +16,12 @@
   "tags": [
     "ai",
     "writing"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  ],
+  "assumptions": "Desktop/web chat UI; quick-launch shortcuts differ by OS and are not presented as portable. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

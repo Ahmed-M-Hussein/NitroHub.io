@@ -15,5 +15,12 @@
   "tags": [
     "coding",
     "ai"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://docs.cursor.com/advanced/keyboard-shortcuts"
+  ],
+  "assumptions": "Windows VS Code-compatible keymap; AI sidepanel labels corrected. macOS terminal and navigation bindings need a separate keymap. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

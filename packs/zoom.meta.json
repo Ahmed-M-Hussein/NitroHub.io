@@ -17,5 +17,12 @@
   "tags": [
     "meetings",
     "voice-chat"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067050"
+  ],
+  "assumptions": "Windows Zoom desktop keymap. Hold Space temporarily unmutes only when already muted and that Zoom option is enabled. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

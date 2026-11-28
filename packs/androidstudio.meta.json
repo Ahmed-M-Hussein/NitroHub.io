@@ -16,5 +16,12 @@
   "tags": [
     "coding",
     "keyboard-heavy"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://developer.android.com/studio/intro/keyboard-shortcuts"
+  ],
+  "assumptions": "Windows default keymap. macOS shortcuts differ substantially; this pack no longer advertises automatic Mac parity. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

@@ -25,5 +25,12 @@
   "tags": [
     "coding",
     "keyboard-heavy"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://www.jetbrains.com/help/idea/mastering-keyboard-shortcuts.html"
+  ],
+  "assumptions": "Default Windows IntelliJ keymap; not the default macOS keymap. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }

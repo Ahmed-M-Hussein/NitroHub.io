@@ -17,5 +17,12 @@
   "tags": [
     "writing",
     "documents"
-  ]
+  ],
+  "version": "1.0.0",
+  "added": "2026-11-09",
+  "updated": "2026-11-22",
+  "sources": [
+    "https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word"
+  ],
+  "assumptions": "Windows Word desktop keymap. Mac font-size and review shortcuts differ. Default shortcuts as reviewed in November 2026; the app version was not recorded at review time, and custom keymaps or other keyboard layouts may differ."
 }
