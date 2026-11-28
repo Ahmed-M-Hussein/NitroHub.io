@@ -1,5 +1,6 @@
 // Site-consistency check (US-4). One command for everything that keeps the site consistent:
-//   - old name ("NitroDeck") only where tools/old-name-allowlist.json allows it (US-1)
+//   - old name ("NitroDeck") only where tools/old-name-allowlist.json allows it (US-1), in the
+//     published files and in the text sources of docs/video-production (DEF-5; binaries skipped)
 //   - shared facts are current, URL facts are safe, and count claims are bound (sync-facts --check)
 //   - shared navigation and footer are current (sync-layout --check)
 //   - relative links and #anchors resolve; no script links
@@ -29,6 +30,26 @@ export function siteFiles(base = root) {
   return existsSync(resolve(base, GUIDE)) ? [...files, GUIDE] : files;
 }
 
+export const VIDEO_DIR = 'docs/video-production';
+/** Text source types in VIDEO_DIR. Anything else there (compiled .pyc, media) is not scanned. */
+export const VIDEO_TEXT = /.(md|txt|cs|ps1|psm1|py|sh|js|mjs|json|csv|srt|vtt|ya?ml|html|css)$/i;
+
+/** Text sources of the video production folder, recursively, as repository paths (DEF-5). */
+export function videoSources(base = root) {
+  const out = [];
+  const walk = (rel) => {
+    const abs = resolve(base, rel);
+    if (!existsSync(abs)) return;
+    for (const e of readdirSync(abs, { withFileTypes: true })) {
+      const child = `${rel}/${e.name}`;
+      if (e.isDirectory()) walk(child);
+      else if (e.isFile() && VIDEO_TEXT.test(e.name)) out.push(child);
+    }
+  };
+  walk(VIDEO_DIR);
+  return out.sort();
+}
+
 /** Runs every rule. Returns { failures, warnings } as "file:line: message" strings. */
 export function checkSite({ base = root, release = false } = {}) {
   const failures = [];
@@ -39,7 +60,7 @@ export function checkSite({ base = root, release = false } = {}) {
 
   // Old name (US-1).
   const allowlist = JSON.parse(read('tools/old-name-allowlist.json'));
-  for (const f of files) {
+  for (const f of [...files, ...videoSources(base)]) {
     for (const r of findOldNameRefs(read(f), f, allowlist)) if (!r.entry) failures.push(`${f}:${r.line}: old name "${r.token}" is not on tools/old-name-allowlist.json`);
   }
   for (const p of pages) for (const v of visibleOldName(read(p))) failures.push(`${p}: a <${v.tag}> shows the old name: "${v.text}"`);

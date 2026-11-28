@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { findOldNameRefs, visibleOldName, allowedBy } from '../tools/lib/old-name.mjs';
 import { loadFacts } from '../tools/sync-facts.mjs';
+import { videoSources } from '../tools/check-site.mjs';
 import { root, read, pages, translations } from './helpers.mjs';
 
 const allowlist = JSON.parse(read('tools/old-name-allowlist.json'));
@@ -73,4 +74,13 @@ test('Site repository renamed to NitroHub.io; the app releases URL stays a relea
   assert.equal(facts.releasesUrl, 'https://github.com/Ahmed-M-Hussein/NitroDeck/releases', 'the app releases URL is unchanged until OI-1');
   assert.notEqual(facts.releasesUrlConfirmed, true);
   assert.ok(allowlist.entries.every((e) => !/NitroDeck\.io/i.test(e.match)), 'no allowlist entry for the old site repository or Pages address');
+});
+
+test('DEF-5: the video production sources use the renamed Pages address; no old name in their text', () => {
+  const files = videoSources();
+  assert.ok(files.length >= 7, files.join(', '));
+  const refs = files.flatMap((f) => findOldNameRefs(read(f), f, allowlist));
+  assert.deepEqual(refs.map((r) => `${r.file}:${r.line} ${r.token}`), []);
+  assert.match(read('docs/video-production/MotionFilm.cs'), /"ahmed-m-hussein\.github\.io\/NitroHub\.io\/"/);
+  assert.match(read('docs/video-production/build-film.ps1'), /'ahmed-m-hussein\.github\.io\/'[^\n]*\n[^\n]*'NitroHub\.io\/'/);
 });

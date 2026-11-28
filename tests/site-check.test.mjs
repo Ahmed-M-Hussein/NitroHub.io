@@ -2,7 +2,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { linksWithoutNoopener, relativeLinks, splitTarget, anchorsIn, developerTerms, visibleText, developerTermsInScript, parseTags, markupOnly, blankBlocks } from '../tools/lib/site-check.mjs';
-import { checkSite, siteFiles } from '../tools/check-site.mjs';
+import { checkSite, siteFiles, videoSources, VIDEO_TEXT } from '../tools/check-site.mjs';
 import { read } from './helpers.mjs';
 import { makeSite, repo } from './integration/site-copy.mjs';
 import { cpSync } from 'node:fs';
@@ -168,4 +168,26 @@ test('SEC-4: the scanners stay linear on unterminated input (timing bound)', () 
   // under a second for all of them, even on a slow CI runner.
   assert.ok(ms < 3000, `scanners took ${Math.round(ms)} ms`);
   assert.equal(blankBlocks('a<script>x</script>b<script>y', /<script\b/i, '</script>'), 'a                  b<script>y');
+});
+
+test('DEF-5: the old-name check scans the text sources of docs/video-production, not binaries', () => {
+  const s = site();
+  cpSync(join(repo, 'docs', 'video-production'), s.path('docs/video-production'), { recursive: true });
+  assert.equal(checkSite({ base: s.dir }).failures.length, 0, 'the committed video sources pass');
+  const files = videoSources(s.dir);
+  assert.ok(files.includes('docs/video-production/MotionFilm.cs') && files.includes('docs/video-production/build-film.ps1') && files.includes('docs/video-production/90-second-film.md'));
+  assert.ok(files.every((f) => VIDEO_TEXT.test(f)), 'only text sources are listed');
+  assert.ok(!files.some((f) => f.endsWith('.pyc')), 'compiled Python is not scanned');
+
+  s.edit('docs/video-production/MotionFilm.cs', (t) => t.replace('ahmed-m-hussein.github.io/NitroHub.io/', 'ahmed-m-hussein.github.io/NitroDeck.io/'));
+  s.edit('docs/video-production/build-film.ps1', (t) => t.replace("'NitroHub.io/'", "'NitroDeck.io/'"));
+  s.write('docs/video-production/__pycache__/fake.cpython-315.pyc', 'NitroDeck binary');
+  const text = checkSite({ base: s.dir }).failures.join('\n');
+  assert.match(text, /docs\/video-production\/MotionFilm\.cs:\d+: old name "ahmed-m-hussein\.github\.io\/NitroDeck\.io\/" is not on tools\/old-name-allowlist\.json/);
+  assert.match(text, /docs\/video-production\/build-film\.ps1:\d+: old name "NitroDeck\.io\/" is not on/);
+  assert.doesNotMatch(text, /\.pyc/);
+});
+
+test('DEF-5: a site copy without docs/video-production still passes (the folder is optional)', () => {
+  assert.deepEqual(videoSources(site().dir), []);
 });
