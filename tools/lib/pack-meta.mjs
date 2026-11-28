@@ -37,6 +37,20 @@ export function isDate(value) {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
 }
 
+/** Days a date may lie ahead of the checking machine's UTC date (time zones, DEF-1). */
+export const FUTURE_TOLERANCE_DAYS = 1;
+
+/**
+ * True for a valid YYYY-MM-DD date later than today (UTC) plus FUTURE_TOLERANCE_DAYS. An "added",
+ * "updated" or exclusion date records something that already happened, so it cannot be in the
+ * future (DEF-1). `now` is injectable for tests.
+ */
+export function isFutureDate(value, now = new Date()) {
+  if (!isDate(value)) return false;
+  const limit = new Date(now.getTime() + FUTURE_TOLERANCE_DAYS * 86_400_000).toISOString().slice(0, 10);
+  return value > limit;
+}
+
 /** Compares two x.y.z versions. Returns -1, 0 or 1. */
 export function compareSemver(a, b) {
   const pa = a.split('.').map(Number);
@@ -97,6 +111,7 @@ export function verificationLevel(meta) {
  *   sources      vendor allowlist entries (packs/source-domains.json)
  *   maintainers  Set of GitHub logins that may approve a justification (tools/maintainers.json)
  *   macPacks     Set of pack ids that support Mac (for macEquivalent)
+ *   now          optional Date used as "today" for the future-date check (defaults to the clock)
  * Returns a list of "<id>: meta.<field> ..." error strings (empty when valid).
  */
 export function validateMeta(id, m, ctx) {
@@ -127,7 +142,10 @@ export function validateMeta(id, m, ctx) {
     }
   }
   if (m.version !== undefined && (typeof m.version !== 'string' || !SEMVER.test(m.version))) fail('version', 'must be a semantic version x.y.z');
-  for (const field of ['added', 'updated']) if (m[field] !== undefined && !isDate(m[field])) fail(field, 'must be a date YYYY-MM-DD');
+  for (const field of ['added', 'updated']) {
+    if (m[field] !== undefined && !isDate(m[field])) fail(field, 'must be a date YYYY-MM-DD');
+    else if (isFutureDate(m[field], ctx.now)) fail(field, 'must not be in the future');
+  }
   if (isDate(m.added) && isDate(m.updated) && m.updated < m.added) fail('updated', 'must not be before added');
 
   if (m.sources !== undefined) {

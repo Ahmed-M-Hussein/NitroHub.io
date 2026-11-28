@@ -18,7 +18,7 @@ function ci(r, author) {
   const changes = r.run('check-pack-changes.mjs', ['--base', 'origin/main'], { PR_AUTHOR: author });
   return { validate, changes, ok: validate.code === 0 && changes.code === 0 };
 }
-const note = (pack, version, type = 'changed', date = '2026-12-01') => ({ pack, version, date, type, note: `QA ${type} note for ${pack}` });
+const note = (pack, version, type = 'changed', date = '2026-11-15') => ({ pack, version, date, type, note: `QA ${type} note for ${pack}` });
 const addNotes = (r, ...entries) => r.write('packs/changelog.json', { ...r.json('packs/changelog.json'), entries: [...r.json('packs/changelog.json').entries, ...entries] });
 
 test('the committed site passes both validate.yml steps when nothing changes', () => {
@@ -30,9 +30,9 @@ test('the committed site passes both validate.yml steps when nothing changes', (
 
 // ---------------------------------------------------------------- US-29
 
-test('US-29 Scenario: Tested in app needs a maintainer (mac, 2026-12-10, app 1.8.0) via PR_AUTHOR, as CI passes it', () => {
+test('US-29 Scenario: Tested in app needs a maintainer (mac, 2026-11-24, app 1.8.0) via PR_AUTHOR, as CI passes it', () => {
   const r = makePrRepo();
-  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' }] } }));
+  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' }] } }));
   const bad = ci(r, 'drive-by-contributor');
   assert.equal(bad.validate.code, 0, 'the record itself is well formed');
   assert.equal(bad.changes.code, 1);
@@ -45,12 +45,12 @@ test('US-29 Scenario: Tested in app needs a maintainer (mac, 2026-12-10, app 1.8
   const good = ci(r, MAINTAINER);
   assert.ok(good.ok, good.changes.all);
   assert.equal(r.run('build-catalog.mjs').code, 0);
-  assert.deepEqual(r.json('catalog.json').packs.find((p) => p.id === 'slack').verification, { level: 'tested-in-app', tested: [{ platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' }] });
+  assert.deepEqual(r.json('catalog.json').packs.find((p) => p.id === 'slack').verification, { level: 'tested-in-app', tested: [{ platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' }] });
 });
 
 test('US-29: a pull request cannot make its author a maintainer, nor remove or edit a recorded test', () => {
   const r = makePrRepo();
-  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' }] } }));
+  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' }] } }));
   r.write('tools/maintainers.json', { ...r.json('tools/maintainers.json'), maintainers: [MAINTAINER, 'drive-by-contributor'] });
   const out = ci(r, 'drive-by-contributor');
   assert.equal(out.changes.code, 1, 'the maintainers list is read from origin/main');
@@ -59,7 +59,7 @@ test('US-29: a pull request cannot make its author a maintainer, nor remove or e
   // The maintainer's record is merged; a contributor then edits it, then removes it.
   r.write('tools/maintainers.json', JSON.parse(readFileSync(join(repo, 'tools', 'maintainers.json'), 'utf8')));
   r.merge('maintainer records a test');
-  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-12-11', appVersion: '1.9.0' }] } }));
+  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-11-25', appVersion: '1.9.0' }] } }));
   assert.match(ci(r, 'drive-by-contributor').changes.err, /slack: only a maintainer can record Tested in app/);
   r.meta('slack', (m) => { const { verification, ...rest } = m; return rest; });
   assert.match(ci(r, 'drive-by-contributor').changes.err, /slack: only a maintainer can record Tested in app/);
@@ -68,7 +68,7 @@ test('US-29: a pull request cannot make its author a maintainer, nor remove or e
 
 test('US-28/BR-19: only a maintainer can add a minControlsJustification in a pull request', () => {
   const r = makePrRepo();
-  r.meta('docker', (m) => ({ ...m, minControlsJustification: { reason: 'Docker Desktop exposes few actions.', approvedBy: MAINTAINER, date: '2026-12-01' } }));
+  r.meta('docker', (m) => ({ ...m, minControlsJustification: { reason: 'Docker Desktop exposes few actions.', approvedBy: MAINTAINER, date: '2026-11-15' } }));
   r.unbaseline('docker', 'min-controls');
   const out = ci(r, 'drive-by-contributor');
   assert.equal(out.validate.code, 0, out.validate.all);
@@ -80,7 +80,7 @@ test('US-28/BR-19: only a maintainer can add a minControlsJustification in a pul
 test('US-28 ratchet: a pull request that adds a baseline entry to hide a new failure is rejected', () => {
   const r = makePrRepo();
   r.write('packs/qathin.nitrohub-pack.json', { format: 'nitrohub-pack', version: 2, title: 'QA Thin', items: qaShortcuts(3) });
-  r.write('packs/qathin.meta.json', { name: 'QA Thin', category: 'Development', description: 'Run three QA tasks.', color: '#123456', icon: 'code', platforms: ['mac'], match: ['QA Thin'], author: 'NitroHub', official: true, tags: ['ai', 'coding'], version: '1.0.0', added: '2026-12-01', updated: '2026-12-01' });
+  r.write('packs/qathin.meta.json', { name: 'QA Thin', category: 'Development', description: 'Run three QA tasks.', color: '#123456', icon: 'code', platforms: ['mac'], match: ['QA Thin'], author: 'NitroHub', official: true, tags: ['ai', 'coding'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15' });
   addNotes(r, note('qathin', '1.0.0', 'added'));
   assert.match(ci(r, MAINTAINER).validate.err, /qathin: below 8 meaningful controls/);
   const b = r.json('tools/quality-baseline.json');

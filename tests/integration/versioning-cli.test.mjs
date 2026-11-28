@@ -14,7 +14,7 @@ function ci(r, author) {
   const changes = r.run('check-pack-changes.mjs', ['--base', 'origin/main'], { PR_AUTHOR: author });
   return { validate, changes, ok: validate.code === 0 && changes.code === 0 };
 }
-const note = (pack, version, type = 'changed', date = '2026-12-01') => ({ pack, version, date, type, note: `QA ${type} note for ${pack}` });
+const note = (pack, version, type = 'changed', date = '2026-11-15') => ({ pack, version, date, type, note: `QA ${type} note for ${pack}` });
 const addNotes = (r, ...entries) => r.write('packs/changelog.json', { ...r.json('packs/changelog.json'), entries: [...r.json('packs/changelog.json').entries, ...entries] });
 
 /** main has zoom enrolled at 1.0.0 (as after the US-31 backfill). */
@@ -33,7 +33,7 @@ const changeZoom = (r) => r.pack('zoom', (p) => ({ ...p, items: [...p.items, ...
 test('US-30 Scenario: Change with bump and note passes (zoom 1.0.0 to 1.1.0, new date, changelog entry)', () => {
   const r = enrolledRepo();
   changeZoom(r);
-  r.meta('zoom', (m) => ({ ...m, version: '1.1.0', updated: '2026-12-01' }));
+  r.meta('zoom', (m) => ({ ...m, version: '1.1.0', updated: '2026-11-15' }));
   addNotes(r, note('zoom', '1.1.0'));
   const out = ci(r, 'drive-by-contributor');
   assert.ok(out.ok, out.validate.all + out.changes.all);
@@ -78,7 +78,7 @@ test('US-30 Scenario: Removed pack is recorded (a changelog entry of type "remov
 test('US-30: history cannot be rewritten, versions cannot go down, and a new pack needs an "added" note', () => {
   const r = enrolledRepo();
   changeZoom(r);
-  r.meta('zoom', (m) => ({ ...m, version: '1.1.0', updated: '2026-12-01' }));
+  r.meta('zoom', (m) => ({ ...m, version: '1.1.0', updated: '2026-11-15' }));
   addNotes(r, note('zoom', '1.1.0'));
   r.merge('zoom 1.1.0');
 
@@ -93,7 +93,7 @@ test('US-30: history cannot be rewritten, versions cannot go down, and a new pac
   r.git('checkout', '--', 'packs/zoom.meta.json');
 
   r.write('packs/qanew.nitrohub-pack.json', { format: 'nitrohub-pack', version: 2, title: 'QA New', items: qaShortcuts(10) });
-  r.write('packs/qanew.meta.json', { name: 'QA New', category: 'Development', description: 'Run ten QA tasks from the deck.', color: '#123456', icon: 'code', platforms: ['mac'], match: ['QA New'], author: 'NitroHub', official: true, tags: ['ai', 'coding'], version: '1.0.0', added: '2026-12-01', updated: '2026-12-01' });
+  r.write('packs/qanew.meta.json', { name: 'QA New', category: 'Development', description: 'Run ten QA tasks from the deck.', color: '#123456', icon: 'code', platforms: ['mac'], match: ['QA New'], author: 'NitroHub', official: true, tags: ['ai', 'coding'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15' });
   let out = ci(r, 'drive-by-contributor');
   assert.equal(out.validate.code, 0, out.validate.all);
   assert.match(out.changes.err, /qanew: add a changelog entry of type "added"/);

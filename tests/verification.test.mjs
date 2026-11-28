@@ -14,7 +14,7 @@ import { makePackSite, removePackSites } from './pack-site.mjs';
 import { makeRepo, removeRepos } from './git-repo.mjs';
 
 after(() => { removePackSites(); removeRepos(); });
-const tested = { platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' };
+const tested = { platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' };
 const addTested = (m) => ({ ...m, verification: { tested: [tested] } });
 
 test('Scenario: Schema-validated is automatic', () => {
@@ -92,7 +92,7 @@ test('tested records: structure is validated', () => {
   assert.match(e({ tested: ['mac'] }), /tested\[0\] must be an object/);
   const bad = e({ tested: [{ platform: 'ios', date: '2026-12-32', appVersion: 'latest', by: 'me' }] });
   for (const re of [/tested\[0\]\.by is not a known field/, /tested\[0\]\.platform must be windows or mac/, /tested\[0\]\.date must be a date/, /tested\[0\]\.appVersion must be an app version/]) assert.match(bad, re);
-  assert.equal(e({ tested: [{ platform: 'windows', date: '2026-12-10', appVersion: '1.8' }] }), '');
+  assert.equal(e({ tested: [{ platform: 'windows', date: '2026-11-24', appVersion: '1.8' }] }), '');
 });
 
 test('maintainer-only rules: unit level', () => {
@@ -103,7 +103,7 @@ test('maintainer-only rules: unit level', () => {
   assert.deepEqual(checkMaintainerOnly({ base: m({}), head: m({ verification: { tested: [] } }), author: 'x', maintainers }), []);
   assert.equal(checkMaintainerOnly({ base: m(addTested({})), head: m({}), author: 'x', maintainers }).length, 1);
   assert.deepEqual(checkMaintainerOnly({ base: m(addTested({})), head: new Map(), author: 'x', maintainers }), [], 'a removed pack is handled by the version rules');
-  const j = { reason: 'r', approvedBy: 'boss', date: '2026-12-01' };
+  const j = { reason: 'r', approvedBy: 'boss', date: '2026-11-15' };
   assert.match(checkMaintainerOnly({ base: m({}), head: m({ minControlsJustification: j }), author: 'x', maintainers }).join(), /only a maintainer can approve a minControlsJustification/);
   assert.deepEqual(checkMaintainerOnly({ base: m({}), head: m({ minControlsJustification: j }), author: 'boss', maintainers }), []);
 });

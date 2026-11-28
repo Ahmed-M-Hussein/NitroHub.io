@@ -92,7 +92,7 @@ function runJob(workspace, author) {
   return { result: failed ? 'failure' : 'success', steps, log, step: (re) => steps.find((s) => re.test(s.name)) };
 }
 
-const tested = (r, id) => r.meta(id, (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' }] } }));
+const tested = (r, id) => r.meta(id, (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' }] } }));
 
 test('validate.yml: the step parser sees the expected job (guards the simulation itself)', { skip }, () => {
   const steps = workflowSteps(readFileSync(join(repo, '.github', 'workflows', 'validate.yml'), 'utf8'));

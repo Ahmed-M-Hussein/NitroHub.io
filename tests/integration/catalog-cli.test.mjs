@@ -22,7 +22,7 @@ function addPack(r, id, { controls = 12, description = 'Start, stop and review Q
   r.write(`packs/${id}.nitrohub-pack.json`, { format: 'nitrohub-pack', version: 2, title: 'QA App', items: qaShortcuts(controls) });
   r.write(`packs/${id}.meta.json`, {
     name: 'QA App', category: 'Development', description, color: '#123456', icon: 'code', platforms: ['windows', 'mac'],
-    match: ['QA App'], author: 'NitroHub', official: true, tags, version: '1.0.0', added: '2026-12-01', updated: '2026-12-01', ...extra,
+    match: ['QA App'], author: 'NitroHub', official: true, tags, version: '1.0.0', added: '2026-11-15', updated: '2026-11-15', ...extra,
   });
 }
 
@@ -49,7 +49,7 @@ test('US-27 Scenario: Pack with new fields is published to the catalogue; pack b
   const before = r.bytes('packs/zoom.nitrohub-pack.json');
   const committed = r.json('catalog.json').packs.find((p) => p.id === 'zoom');
   const tags = someTags(3);
-  r.meta('zoom', (m) => ({ ...m, tags, version: '1.2.0', added: '2026-11-01', updated: '2026-12-01', verification: { level: 'schema-validated' } }));
+  r.meta('zoom', (m) => ({ ...m, tags, version: '1.2.0', added: '2026-11-01', updated: '2026-11-15', verification: { level: 'schema-validated' } }));
   // zoom's version, updated and tags failures are now fixed, so the ratchet needs their entries removed.
   r.unbaseline('zoom', 'version-missing', 'updated-missing', 'tags-min');
   const w = r.run('build-catalog.mjs');
@@ -57,7 +57,7 @@ test('US-27 Scenario: Pack with new fields is published to the catalogue; pack b
   const entry = r.json('catalog.json').packs.find((p) => p.id === 'zoom');
   assert.deepEqual(entry.tags, tags);
   assert.equal(entry.version, '1.2.0');
-  assert.equal(entry.updated, '2026-12-01');
+  assert.equal(entry.updated, '2026-11-15');
   assert.equal(entry.added, '2026-11-01');
   assert.deepEqual(entry.verification, { level: 'schema-validated' });
   assert.ok(r.bytes('packs/zoom.nitrohub-pack.json').equals(before), 'pack file bytes unchanged');
@@ -80,7 +80,7 @@ test('US-27 Scenario: Unsafe values are rejected, naming the field and pack id (
     [{ assumptions: 'Reads C:\\Users\\me\\secrets.txt' }, /zoom: meta\.assumptions must not contain file paths/],
     [{ version: '1.2' }, /zoom: meta\.version must be a semantic version/],
     [{ updated: '2026-02-30' }, /zoom: meta\.updated must be a date/],
-    [{ added: '2026-12-02', updated: '2026-12-01' }, /zoom: meta\.updated must not be before added/],
+    [{ added: '2026-11-16', updated: '2026-11-15' }, /zoom: meta\.updated must not be before added/],
     [{ macEquivalent: 'zoom' }, /zoom: meta\.macEquivalent must name a different pack/],
     [{ unexpected: 1 }, /zoom: meta\.unexpected is not a known meta field/],
   ];
@@ -145,7 +145,7 @@ test('US-28 Scenario: New thin pack is rejected with "below 8 meaningful control
   assert.match(v.err, /thinapp: below 8 meaningful controls \(5 of 8/);
 
   // An approved justification (maintainer) is accepted; one approved by anybody else is not.
-  r.meta('thinapp', (m) => ({ ...m, minControlsJustification: { reason: 'The app has only five actions.', approvedBy: 'someone-else', date: '2026-12-01' } }));
+  r.meta('thinapp', (m) => ({ ...m, minControlsJustification: { reason: 'The app has only five actions.', approvedBy: 'someone-else', date: '2026-11-15' } }));
   v = r.run('build-catalog.mjs', ['--validate']);
   assert.equal(v.code, 1);
   assert.match(v.err, /minControlsJustification\.approvedBy "someone-else" is not in tools\/maintainers\.json/);
@@ -239,7 +239,7 @@ test('US-29 Scenario: Level is never raised automatically (no record means never
   assert.equal(r.run('build-catalog.mjs').code, 0);
   assert.equal(r.json('catalog.json').packs.find((p) => p.id === 'zoom').verification.level, 'schema-validated', 'an empty record list is not a test');
   // A record for a platform the pack does not support is refused (zoom is Windows only).
-  r.meta('zoom', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' }] } }));
+  r.meta('zoom', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' }] } }));
   const v = r.run('build-catalog.mjs', ['--validate']);
   assert.equal(v.code, 1);
   assert.match(v.err, /zoom: meta\.verification\.tested\[0\]\.platform "mac" is not one of the pack's platforms/);

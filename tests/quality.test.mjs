@@ -12,7 +12,7 @@ const config = JSON.parse(read('tools/quality-config.json'));
 const completeMeta = (over = {}) => ({
   name: 'Test App', category: 'Development', description: 'Run, debug and test projects from the deck. Needs the editor focused.',
   color: '#123456', icon: 'code', platforms: ['windows', 'mac'], match: ['Test App'], author: 'NitroHub', official: true,
-  tags: ['coding', 'keyboard-heavy', 'productivity'], version: '1.0.0', added: '2026-12-01', updated: '2026-12-01', ...over,
+  tags: ['coding', 'keyboard-heavy', 'productivity'], version: '1.0.0', added: '2026-11-15', updated: '2026-11-15', ...over,
 });
 const rec = (id, meta, pack = packWith(12)) => ({ id, meta, pack });
 const others = [rec('other1', completeMeta({ description: 'Other one.' })), rec('other2', completeMeta({ description: 'Other two.' }))];
@@ -113,7 +113,7 @@ test('tags, version, updated date, Windows-only note and category size', () => {
 });
 
 test('an approved justification lets a thin pack pass', () => {
-  const j = { reason: 'The app exposes few actions.', approvedBy: 'Ahmed-M-Hussein', date: '2026-12-01' };
+  const j = { reason: 'The app exposes few actions.', approvedBy: 'Ahmed-M-Hussein', date: '2026-11-15' };
   assert.deepEqual(rulesFor('t', [rec('t', completeMeta({ minControlsJustification: j }), packWith(3)), ...others]), []);
   assert.deepEqual(evaluateQuality([rec('t', completeMeta(), packWith(3))], {}).map((f) => f.rule), ['category-size', 'min-controls'], 'defaults apply without config');
 });

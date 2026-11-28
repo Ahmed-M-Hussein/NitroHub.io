@@ -46,7 +46,7 @@ test('SEC-1: a pull request that edits the gate code and the maintainers list ca
   const { r, baseTools, prTools, gate } = prWithBase();
   r.write('tools/lib/pack-changes.mjs', r.read('tools/lib/pack-changes.mjs').replace('const isMaintainer = Boolean(author) && maintainers.has(author);', 'const isMaintainer = true;'));
   r.write('tools/maintainers.json', { ...r.json('tools/maintainers.json'), maintainers: ['Ahmed-M-Hussein', 'drive-by-contributor'] });
-  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' }] } }));
+  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' }] } }));
   // The pull request's own (tampered) tools would pass: this is the risk SEC-1 describes.
   assert.equal(gate(prTools, 'drive-by-contributor').changes.code, 0);
   // The base copy does not, and --author cannot name the maintainer in Actions.
@@ -78,7 +78,7 @@ test('SEC-2: a base branch without tools/maintainers.json has no maintainers (fa
   r.remove('tools/maintainers.json');
   r.merge('drop the maintainers list');
   r.write('tools/maintainers.json', { maintainers: ['Ahmed-M-Hussein'] });
-  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' }] } }));
+  r.meta('slack', (m) => ({ ...m, verification: { tested: [{ platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' }] } }));
   const out = gate(baseTools, 'Ahmed-M-Hussein');
   assert.equal(out.changes.code, 1, out.changes.all);
   assert.match(out.changes.all, /tools\/maintainers\.json is not on origin\/main, so nobody counts as a maintainer/);

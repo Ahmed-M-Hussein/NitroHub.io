@@ -18,9 +18,9 @@ const ctx = { ...vocab, macPacks: new Set(['chrome', 'slack']) };
 const base = () => ({ name: 'Zoom', category: 'Communication', description: 'Meeting controls.', color: '#2D8CFF', icon: 'gamepad', platforms: ['windows', 'mac'], match: ['Zoom'], author: 'NitroHub', official: true });
 const errorsFor = (patch) => validateMeta('zoom', { ...base(), ...patch }, ctx);
 const full = () => ({
-  tags: ['meetings', 'chat', 'voice-chat'], version: '1.2.0', added: '2026-11-01', updated: '2026-12-01',
+  tags: ['meetings', 'chat', 'voice-chat'], version: '1.2.0', added: '2026-11-01', updated: '2026-11-15',
   sources: ['https://support.zoom.com/hc/en/article?id=zm_kb'], assumptions: 'Zoom desktop app, default keymap, meeting window focused.',
-  verification: { tested: [{ platform: 'mac', date: '2026-12-10', appVersion: '1.8.0' }] },
+  verification: { tested: [{ platform: 'mac', date: '2026-11-24', appVersion: '1.8.0' }] },
 });
 
 test('Scenario: Pack without new fields stays valid', () => {
@@ -38,14 +38,14 @@ test('Scenario: Pack with new fields is published to the catalogue (pack bytes a
   const before = site.read('packs/zoom.nitrohub-pack.json');
   run([], site.dir);
   const oldEntry = site.json('catalog.json').packs.find((p) => p.id === 'zoom');
-  site.meta('zoom', (m) => ({ ...m, tags: ['meetings', 'chat', 'voice-chat'], version: '1.2.0', updated: '2026-12-01', verification: { level: 'schema-validated' } }));
+  site.meta('zoom', (m) => ({ ...m, tags: ['meetings', 'chat', 'voice-chat'], version: '1.2.0', updated: '2026-11-15', verification: { level: 'schema-validated' } }));
   site.unbaseline('zoom', 'tags-min', 'version-missing', 'updated-missing'); // fixed failures leave the baseline (US-28)
   const r = run([], site.dir);
   assert.equal(r.code, 0, r.err.join('\n'));
   const entry = site.json('catalog.json').packs.find((p) => p.id === 'zoom');
   assert.deepEqual(entry.tags, ['meetings', 'chat', 'voice-chat']);
   assert.equal(entry.version, '1.2.0');
-  assert.equal(entry.updated, '2026-12-01');
+  assert.equal(entry.updated, '2026-11-15');
   assert.deepEqual(entry.verification, { level: 'schema-validated' });
   assert.equal(site.read('packs/zoom.nitrohub-pack.json'), before, 'pack file bytes unchanged');
   assert.equal(entry.sha256, oldEntry.sha256, 'SHA-256 unchanged');
@@ -74,7 +74,7 @@ test('Scenario: Pack file is untouched by the feature (pack-schema.js field list
 });
 
 test('a complete meta file with every optional field is valid and published', () => {
-  const m = { ...base(), ...full(), platformNote: 'Works with the Zoom Workplace desktop app.', macEquivalent: 'slack', minControlsJustification: { reason: 'Few useful actions.', approvedBy: 'Ahmed-M-Hussein', date: '2026-12-01' } };
+  const m = { ...base(), ...full(), platformNote: 'Works with the Zoom Workplace desktop app.', macEquivalent: 'slack', minControlsJustification: { reason: 'Few useful actions.', approvedBy: 'Ahmed-M-Hussein', date: '2026-11-15' } };
   assert.deepEqual(validateMeta('zoom', m, ctx), []);
   const out = catalogFields(m);
   assert.deepEqual(Object.keys(out), OPTIONAL_FIELDS);
@@ -103,7 +103,7 @@ test('tags: slug, vocabulary, duplicates and limit', () => {
 test('version and dates', () => {
   for (const v of ['1.2', 'v1.0.0', '01.0.0', '1.0.0-beta', 1]) assert.match(errorsFor({ version: v }).join(), /semantic version/, String(v));
   assert.match(errorsFor({ updated: '2026-02-30' }).join(), /meta\.updated must be a date/);
-  assert.match(errorsFor({ added: '2026-12-02', updated: '2026-12-01' }).join(), /must not be before added/);
+  assert.match(errorsFor({ added: '2026-11-16', updated: '2026-11-15' }).join(), /must not be before added/);
   assert.equal(isDate('2024-02-29'), true);
   assert.equal(isDate('2026-13-01'), false);
   assert.equal(isDate(20261201), false);
@@ -150,7 +150,7 @@ test('minControlsJustification needs a reason, a maintainer approval and a date'
   assert.match(e, /minControlsJustification\.reason must be non-empty/);
   assert.match(e, /"someone-else" is not in tools\/maintainers\.json/);
   assert.match(e, /minControlsJustification\.date must be a date/);
-  assert.match(errorsFor({ minControlsJustification: { reason: 'x', approvedBy: 'bad login!', date: '2026-12-01' } }).join(), /must be a GitHub login/);
+  assert.match(errorsFor({ minControlsJustification: { reason: 'x', approvedBy: 'bad login!', date: '2026-11-15' } }).join(), /must be a GitHub login/);
 });
 
 test('meta files that do not parse, or have no pack file, fail validation', () => {

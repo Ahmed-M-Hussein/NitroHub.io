@@ -8,7 +8,7 @@
 // Inputs are plain data so the rules can be unit-tested without git:
 //   base, head  Map<id, { pack: string|null, meta: object|null }> (pack text normalised to LF)
 
-import { ID, SEMVER, isDate, compareSemver, plainTextError } from './pack-meta.mjs';
+import { ID, SEMVER, isDate, isFutureDate, compareSemver, plainTextError } from './pack-meta.mjs';
 
 const json = (v) => JSON.stringify(v ?? null);
 
@@ -49,8 +49,8 @@ export function checkBaselineShrinks(baseBaseline, headBaseline) {
 export const DISPLAY_FIELDS = ['name', 'category', 'description', 'color', 'icon', 'platforms', 'match', 'author', 'official', 'tags', 'sources', 'assumptions', 'platformNote', 'macEquivalent'];
 export const CHANGE_TYPES = ['added', 'changed', 'removed'];
 
-/** Validates packs/changelog.json. Returns error strings. */
-export function validateChangelog(cl) {
+/** Validates packs/changelog.json. Returns error strings. `now` is "today" for date checks. */
+export function validateChangelog(cl, now = new Date()) {
   const errors = [];
   if (!cl || typeof cl !== 'object' || !Array.isArray(cl.entries)) return ['packs/changelog.json must be an object with an "entries" list'];
   const seen = new Set();
@@ -68,7 +68,7 @@ export function validateChangelog(cl) {
     if (seen.has(key)) errors.push(`${at} repeats ${key}`);
     seen.add(key);
   });
-  errors.push(...validateExclusions(cl.excluded));
+  errors.push(...validateExclusions(cl.excluded, now));
   return errors;
 }
 
@@ -78,7 +78,7 @@ export function validateChangelog(cl) {
  * build-catalog also checks that an excluded pack id is not published at the same time.
  */
 export const EXCLUSION_FIELDS = ['app', 'pack', 'story', 'date', 'reason'];
-export function validateExclusions(list) {
+export function validateExclusions(list, now = new Date()) {
   if (list === undefined) return [];
   if (!Array.isArray(list)) return ['packs/changelog.json "excluded" must be a list'];
   const errors = [];
@@ -94,6 +94,7 @@ export function validateExclusions(list) {
     seen.add(x.pack);
     if (typeof x.story !== 'string' || !/^US-\d+$/.test(x.story)) errors.push(`${at}.story must be a story id such as US-43`);
     if (!isDate(x.date)) errors.push(`${at}.date must be a date YYYY-MM-DD`);
+    else if (isFutureDate(x.date, now)) errors.push(`${at}.date must not be in the future`);
     const reasonError = plainTextError(x.reason, 500);
     if (reasonError) errors.push(`${at}.reason ${reasonError}`);
   });
