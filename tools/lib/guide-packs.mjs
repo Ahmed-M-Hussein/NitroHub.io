@@ -6,7 +6,7 @@
 //   |---|---|
 //   | Safari | Mac |
 //   <!-- pack-list:end -->
-// The site-consistency check (tools/check-site.mjs) compares it with catalog.json: both must list
+// The site-consistency check (tools/check-site.mjs) compares it with the official packs: both must list
 // the same packs (by name) with the same platforms, so the guide's pack list and Mac count cannot
 // drift from the marketplace. Every pull request that adds, removes or renames a pack, or changes
 // its platforms, updates this table in the same change.
@@ -46,38 +46,45 @@ export function parsePackList(text) {
 }
 
 /**
- * Compares the guide's pack list with catalog.json. Returns error strings that name each pack:
- * a catalogue pack missing from the guide, a guide row with no catalogue pack, a repeated row,
- * and different platforms (which would make the Mac count differ).
+ * The official packs of a catalogue. Only these must appear in the guide table (CONTRIBUTING:
+ * "every official pack"); a pack with official: false is a community pack (WQ-7).
  */
-export function comparePackList(rows, catalog) {
+export const officialPacks = (catalog) => (catalog?.packs ?? []).filter((p) => p.official !== false);
+
+/**
+ * Compares the guide's pack list with a catalogue. Returns error strings that name each pack:
+ * an official pack missing from the guide, a guide row with no official pack, a repeated row,
+ * and different platforms (which would make the Mac count differ). source names where the
+ * catalogue came from in the messages.
+ */
+export function comparePackList(rows, catalog, { source = 'catalog.json' } = {}) {
   const errors = [];
-  const packs = new Map((catalog?.packs ?? []).map((p) => [p.name, p]));
+  const packs = new Map(officialPacks(catalog).map((p) => [p.name, p]));
   const seen = new Map();
   for (const r of rows) {
     if (seen.has(r.name)) { errors.push(`${r.line}: pack list repeats "${r.name}" (also line ${seen.get(r.name)})`); continue; }
     seen.set(r.name, r.line);
     const p = packs.get(r.name);
-    if (!p) { errors.push(`${r.line}: pack list names "${r.name}", which is not an official pack in catalog.json`); continue; }
+    if (!p) { errors.push(`${r.line}: pack list names "${r.name}", which is not an official pack in ${source}`); continue; }
     const want = platformText(p.platforms ?? []);
-    if (r.platforms !== want) errors.push(`${r.line}: pack list shows "${r.name}" on ${r.platforms}, catalog.json has ${want}`);
+    if (r.platforms !== want) errors.push(`${r.line}: pack list shows "${r.name}" on ${r.platforms}, ${source} has ${want}`);
   }
   for (const [name, p] of packs) {
-    if (!seen.has(name)) errors.push(`pack list is missing "${name}" (${p.id}) from catalog.json; add the row: | ${name} | ${platformText(p.platforms ?? [])} |`);
+    if (!seen.has(name)) errors.push(`pack list is missing "${name}" (${p.id}) from ${source}; add the row: | ${name} | ${platformText(p.platforms ?? [])} |`);
   }
   return errors;
 }
 
 /** The marked table for a catalogue, sorted by name (used to write or repair the guide). */
 export function renderPackList(catalog) {
-  const rows = [...(catalog?.packs ?? [])].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
+  const rows = [...officialPacks(catalog)].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
     .map((p) => `| ${p.name} | ${platformText(p.platforms ?? [])} |`);
   return [START, '| Pack | Platforms |', '|---|---|', ...rows, END].join('\n');
 }
 
 /** Runs the check on the guide text. Returns error strings ("<line>: ..." or plain). */
-export function checkGuidePackList(text, catalog) {
+export function checkGuidePackList(text, catalog, options) {
   const { found, rows, errors } = parsePackList(text);
   if (!found) return errors;
-  return [...errors, ...comparePackList(rows, catalog)];
+  return [...errors, ...comparePackList(rows, catalog, options)];
 }

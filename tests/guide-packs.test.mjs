@@ -96,3 +96,15 @@ test('check-site: an unreadable catalog.json is reported for the pack list check
   const { failures } = checkSite({ base: site.dir });
   assert.ok(failures.some((f) => /^catalog\.json: cannot read it to check the feature guide pack list/.test(f)), failures.join('\n'));
 });
+
+test('WQ-7: community packs (official: false) are neither required nor accepted in the guide table', () => {
+  const mixed = { packs: [...cat.packs, { id: 'd', name: 'Delta', platforms: ['mac'], official: false }] };
+  assert.deepEqual(checkGuidePackList(renderPackList(cat), mixed), []);
+  assert.equal(renderPackList(mixed), renderPackList(cat));
+  assert.deepEqual(comparePackList([{ name: 'Delta', platforms: 'Mac', line: 3 }], mixed), ['3: pack list names "Delta", which is not an official pack in catalog.json',
+    'pack list is missing "Alpha" (a) from catalog.json; add the row: | Alpha | Windows, Mac |',
+    'pack list is missing "Beta" (b) from catalog.json; add the row: | Beta | Mac |',
+    'pack list is missing "Gamma" (c) from catalog.json; add the row: | Gamma | Windows |']);
+  // The source label names where the catalogue came from.
+  assert.deepEqual(comparePackList([], { packs: [{ id: 'x', name: 'X', platforms: ['mac'] }] }, { source: 'packs/' }), ['pack list is missing "X" (x) from packs/; add the row: | X | Mac |']);
+});

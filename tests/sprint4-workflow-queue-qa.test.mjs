@@ -268,7 +268,7 @@ test('WQ-5: a pack PR that follows CONTRIBUTING (guide row added, catalog.json l
   assert.equal(r.code, 0, r.all);
 });
 
-test('WQ-7: the guide pack-list check only requires official packs (a merged community pack does not break check-site)', { todo: 'WQ-7: comparePackList compares every catalog.json pack, official or not' }, async () => {
+test('WQ-7: the guide pack-list check only requires official packs (a merged community pack does not break check-site)', async () => {
   const { checkGuidePackList } = await import('../tools/lib/guide-packs.mjs');
   const catalog = JSON.parse(read('catalog.json'));
   const community = { ...catalog.packs[0], id: 'community-x', name: 'Community X', official: false };
