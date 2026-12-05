@@ -89,7 +89,7 @@ An app on a planned pack list (BR-21, BR-31) that cannot be published, for examp
 
 ## Feature guide pack list (US-46)
 
-`docs/feature-guide.md` lists every official pack with its platforms in the table between `<!-- pack-list:start -->` and `<!-- pack-list:end -->`. `node tools/check-site.mjs` compares that table with `catalog.json` and fails, naming the pack, when a pack is missing, unknown, repeated or shows different platforms (which would make the guide's Mac count wrong). A pull request that adds, removes or renames a pack, or changes its platforms, updates the table in the same pull request; the error message gives the row to add. Run `node tools/sync-facts.mjs` too, so the stamped pack and Mac counts match.
+`docs/feature-guide.md` lists every official pack with its platforms in the table between `<!-- pack-list:start -->` and `<!-- pack-list:end -->`. Community packs (`official: false`) are not listed there. `node tools/check-site.mjs` compares that table with the official packs in `packs/` (it builds the catalogue in memory, exactly as `tools/build-catalog.mjs` would, and writes nothing) and fails, naming the pack, when a pack is missing, unknown, repeated or shows different platforms (which would make the guide's Mac count wrong). It does not read `catalog.json`, which is only rebuilt after the merge. So a pull request that adds, removes or renames an official pack, or changes its platforms, updates the table in the same pull request; the error message gives the row to add. Run `node tools/sync-facts.mjs` too: the stamped pack and Mac counts are also derived from `packs/`, so the pull request carries the new counts. Do not edit `catalog.json` (see "By hand" below).
 
 ## Catalogue releases: compatibility check (US-32)
 
@@ -176,5 +176,7 @@ node tools/build-catalog.mjs --validate
 ```
 
 You do not need to update `catalog.json`. A workflow rebuilds it after your pull request is merged. The "Validate packs" check runs the same validation on your pull request.
+
+For an official pack, also add its row to the feature guide pack list and run `node tools/sync-facts.mjs` in the same pull request (see "Feature guide pack list" above); both read `packs/`, not `catalog.json`. The "Site checks" check fails on your pull request if you forget, and its message gives the row and the counts to change. If you used the generator's upload button and cannot run the tools, a maintainer adds them to your pull request before merging. Community packs need neither.
 
 Reviewers look for: shortcuts that really exist in the app, clear labels, and no surprises. Please test the pack in NitroHub on at least one platform first.

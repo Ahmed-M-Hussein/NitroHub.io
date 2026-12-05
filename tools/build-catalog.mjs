@@ -120,6 +120,19 @@ export function qualityGate(records, base = root, { release = false, config: con
 export const catalogText = (packs) => JSON.stringify({ version: 1, packs }, null, 2) + '\n';
 
 /**
+ * The catalogue that the pack sources in <base>/packs produce, built in memory: nothing is written
+ * and validation errors are left to the pack gate (validate.yml). The site checks (check-site,
+ * sync-facts) use it instead of catalog.json, because catalog.json is only rebuilt after a pack
+ * pull request is merged (catalog.yml): a pack PR that updates the feature guide and the stamped
+ * counts passes on the PR itself, and one that forgets them fails on the PR itself (WQ-5).
+ * Returns null when base has no packs/ folder (a site-only copy); callers then read catalog.json.
+ */
+export function sourceCatalog(base = root) {
+  if (pathKind(resolve(base, 'packs')) !== 'directory') return null;
+  return { version: 1, packs: buildCatalog(base).packs };
+}
+
+/**
  * Runs the command line. Returns { code, out, err } so tests can call it without a child process.
  * base holds the rules; --root <dir> (when given) is the tree that is validated.
  */

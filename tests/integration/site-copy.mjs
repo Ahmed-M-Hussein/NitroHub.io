@@ -9,14 +9,19 @@ import { fileURLToPath } from 'node:url';
 
 export const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** Copies the published root files, tools/ and docs/feature-guide.md into a new temp folder. */
-export function makeSite() {
+/**
+ * Copies the published root files, tools/ and docs/feature-guide.md into a new temp folder.
+ * With { packs: true } it also copies packs/, so the site checks read the pack sources (WQ-5);
+ * without it the copy has no packs/ and they read catalog.json.
+ */
+export function makeSite({ packs = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'nh-qa-'));
   for (const f of readdirSync(repo)) {
     const p = join(repo, f);
     if (statSync(p).isFile()) cpSync(p, join(dir, f));
   }
   cpSync(join(repo, 'tools'), join(dir, 'tools'), { recursive: true });
+  if (packs) cpSync(join(repo, 'packs'), join(dir, 'packs'), { recursive: true });
   mkdirSync(join(dir, 'docs'));
   cpSync(join(repo, 'docs', 'feature-guide.md'), join(dir, 'docs', 'feature-guide.md'));
   const site = {

@@ -6,11 +6,11 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { read } from './helpers.mjs';
-import { makeSite } from './integration/site-copy.mjs';
+import { makeSite, repo } from './integration/site-copy.mjs';
 
 const cleanup = [];
 after(() => { for (const f of cleanup.splice(0)) f(); });
@@ -309,12 +309,66 @@ test('WQ-2: the catalog.yml header comment describes GitHub concurrency accurate
   assert.match(header, /github-actions app must be allowed to bypass/);
 });
 
-test('WQ-5: a pack PR that follows CONTRIBUTING (guide row added, catalog.json left to the bot) passes site.yml\'s check-site', { todo: 'WQ-5: check-site compares the guide pack table with the PR\'s catalog.json, which CONTRIBUTING says not to update' }, () => {
-  assert.match(read('CONTRIBUTING.md'), /You do not need to update `catalog.json`/);
-  const site = makeSite();
+/**
+ * A pack pull request in a site copy that has packs/: a new pack (a copy of Ableton Live) is added
+ * and catalog.json is left alone, as CONTRIBUTING says. The guide row is added by addRow().
+ */
+function packPr({ official = true } = {}) {
+  const site = makeSite({ packs: true });
+  cpSync(join(repo, 'assets'), join(site.dir, 'assets'), { recursive: true }); // pages link to images
   cleanup.push(() => site.remove());
-  // CONTRIBUTING:92 requires the new pack's row in the guide table in the same PR.
-  site.edit('docs/feature-guide.md', (s) => s.replace('| Ableton Live | Windows, Mac |', '| AAA New Pack | Windows, Mac |\n| Ableton Live | Windows, Mac |'));
+  const catalogBefore = site.read('catalog.json');
+  site.write('packs/aaanewpack.nitrohub-pack.json', site.read('packs/ableton.nitrohub-pack.json'));
+  const meta = JSON.parse(site.read('packs/ableton.meta.json'));
+  site.write('packs/aaanewpack.meta.json', JSON.stringify({ ...meta, name: 'AAA New Pack', official }, null, 2) + '\n');
+  return { site, catalogBefore, count: JSON.parse(catalogBefore).packs.length };
+}
+const addRow = (site) => site.edit('docs/feature-guide.md', (s) => s.replace('| Ableton Live | Windows, Mac |', '| AAA New Pack | Windows, Mac |\n| Ableton Live | Windows, Mac |'));
+
+test('WQ-5: a pack PR that follows CONTRIBUTING (guide row added, counts synced, catalog.json left to the bot) passes site.yml\'s check-site', () => {
+  const contributing = read('CONTRIBUTING.md');
+  assert.match(contributing, /You do not need to update `catalog.json`/);
+  // The two CONTRIBUTING rules agree: the guide check reads packs/, never catalog.json.
+  assert.match(contributing, /compares that table with the official packs in `packs\/`/);
+  assert.match(contributing, /It does not read `catalog.json`, which is only rebuilt after the merge/);
+  assert.doesNotMatch(contributing, /compares that table with `catalog.json`/);
+  const { site, catalogBefore, count } = packPr();
+  addRow(site);
+  const sync = site.run('sync-facts.mjs');
+  assert.equal(sync.code, 0, sync.all);
+  assert.ok(site.read('docs/feature-guide.md').includes(`<span data-fact="packCount">${count + 1}</span>`), 'the counts follow packs/');
+  const r = site.run('check-site.mjs');
+  assert.equal(r.code, 0, r.all);
+  assert.equal(site.read('catalog.json'), catalogBefore, 'catalog.json is left to catalog.yml');
+});
+
+test('WQ-5: a pack PR that forgets the guide row or the counts fails check-site on the PR itself, naming the fix', () => {
+  const { site, count } = packPr();
+  let r = site.run('check-site.mjs');
+  assert.equal(r.code, 1);
+  assert.match(r.err, /docs\/feature-guide\.md: pack list is missing "AAA New Pack" \(aaanewpack\) from packs\/; add the row: \| AAA New Pack \| Windows, Mac \|/);
+  addRow(site);
+  r = site.run('check-site.mjs');
+  assert.equal(r.code, 1);
+  assert.doesNotMatch(r.err, /pack list/);
+  assert.match(r.err, new RegExp(`data-fact "packCount" \\(text\\) shows "${count}", expected "${count + 1}"`));
+});
+
+test('WQ-5: after the merge, catalog.yml\'s rebuild of catalog.json leaves check-site green for the next PR', async () => {
+  const { catalogText, sourceCatalog } = await import('../tools/build-catalog.mjs');
+  const { site } = packPr();
+  addRow(site);
+  assert.equal(site.run('sync-facts.mjs').code, 0);
+  // What catalog.yml commits after the merge: catalog.json rebuilt from the merged packs/.
+  site.write('catalog.json', catalogText(sourceCatalog(site.dir).packs));
+  assert.match(site.read('catalog.json'), /"name": "AAA New Pack"/);
+  const r = site.run('check-site.mjs');
+  assert.equal(r.code, 0, r.all);
+});
+
+test('WQ-5 + WQ-7: a community pack PR (official: false) needs no guide row', () => {
+  const { site } = packPr({ official: false });
+  assert.equal(site.run('sync-facts.mjs').code, 0);
   const r = site.run('check-site.mjs');
   assert.equal(r.code, 0, r.all);
 });

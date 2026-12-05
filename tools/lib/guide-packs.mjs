@@ -6,10 +6,11 @@
 //   |---|---|
 //   | Safari | Mac |
 //   <!-- pack-list:end -->
-// The site-consistency check (tools/check-site.mjs) compares it with the official packs: both must list
-// the same packs (by name) with the same platforms, so the guide's pack list and Mac count cannot
-// drift from the marketplace. Every pull request that adds, removes or renames a pack, or changes
-// its platforms, updates this table in the same change.
+// The site-consistency check (tools/check-site.mjs) compares it with the official packs (not
+// official: false, WQ-7) that the pack sources in packs/ produce (WQ-5): both must list the same
+// packs (by name) with the same platforms, so the guide's pack list and Mac count cannot drift
+// from the marketplace. Every pull request that adds, removes or renames a pack, or changes its
+// platforms, updates this table in the same change.
 
 export const START = '<!-- pack-list:start -->';
 export const END = '<!-- pack-list:end -->';

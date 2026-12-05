@@ -1,5 +1,6 @@
-// Stamps the shared site facts (site-facts.json plus counts derived from catalog.json) into every
-// page that binds them with data-fact, data-fact-href or data-fact-require (US-2).
+// Stamps the shared site facts (site-facts.json plus counts derived from the packs in packs/, or
+// catalog.json in a tree without packs/) into every page that binds them with data-fact,
+// data-fact-href or data-fact-require (US-2).
 // Usage: node tools/sync-facts.mjs [--check]
 //   (no flag)  rewrite the pages in place
 //   --check    fail if any page is out of date; never writes (used in CI)
@@ -10,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve, dirname, relative } from 'node:path';
 import { applyFacts, resolveFacts, releaseBlockers, findUnboundCounts, validateFacts, classifyCounts } from './lib/facts.mjs';
 import { oneLine } from './lib/pack-meta.mjs';
+import { sourceCatalog } from './build-catalog.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -22,10 +24,18 @@ export function factFiles(base = root) {
   return existsSync(guide) ? [...pages, guide] : pages;
 }
 
+/**
+ * The catalogue the counts are derived from: the pack sources in packs/ (built in memory, so a
+ * pack pull request stamps the counts its packs produce, before catalog.yml rebuilds catalog.json
+ * after the merge, WQ-5), or catalog.json in a tree without packs/ (a site-only copy).
+ */
+export function factCatalog(base = root) {
+  return sourceCatalog(base) ?? JSON.parse(readFileSync(resolve(base, 'catalog.json'), 'utf8'));
+}
+
 export function loadFacts(base = root) {
   const siteFacts = JSON.parse(readFileSync(resolve(base, 'site-facts.json'), 'utf8'));
-  const catalog = JSON.parse(readFileSync(resolve(base, 'catalog.json'), 'utf8'));
-  return resolveFacts(siteFacts, catalog);
+  return resolveFacts(siteFacts, factCatalog(base));
 }
 
 /** The count-claim allowlist (claims that cannot hold markup), or an empty list. */

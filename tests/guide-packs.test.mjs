@@ -1,5 +1,6 @@
 // US-46: the feature guide pack list and Mac count agree with the catalogue (BR-21, BR-13, NFR-10).
-// The marked table in docs/feature-guide.md is compared with catalog.json by the site-consistency
+// The marked table in docs/feature-guide.md is compared with the packs in packs/ (or catalog.json in a
+// copy without packs/, WQ-5) by the site-consistency
 // check (tools/check-site.mjs). From US-46 on, every pack pull request updates that table.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,6 +8,8 @@ import { START, END, platformText, parsePackList, comparePackList, renderPackLis
 import { checkSite } from '../tools/check-site.mjs';
 import { read } from './helpers.mjs';
 import { makeSite } from './integration/site-copy.mjs';
+import { rmSync } from 'node:fs';
+import { join } from 'node:path';
 
 const sites = [];
 after(() => { for (const s of sites.splice(0)) s.remove(); });
@@ -107,4 +110,35 @@ test('WQ-7: community packs (official: false) are neither required nor accepted 
     'pack list is missing "Gamma" (c) from catalog.json; add the row: | Gamma | Windows |']);
   // The source label names where the catalogue came from.
   assert.deepEqual(comparePackList([], { packs: [{ id: 'x', name: 'X', platforms: ['mac'] }] }, { source: 'packs/' }), ['pack list is missing "X" (x) from packs/; add the row: | X | Mac |']);
+});
+
+test('WQ-5: sourceCatalog builds catalog.json from packs/ in memory, and is null without packs/', async () => {
+  const { sourceCatalog, catalogText } = await import('../tools/build-catalog.mjs');
+  assert.equal(catalogText(sourceCatalog().packs), read('catalog.json'), 'the committed catalogue is what packs/ produces');
+  const site = makeSite();
+  sites.push(site);
+  assert.equal(sourceCatalog(site.dir), null);
+});
+
+test('WQ-5: with packs/ present, check-site checks the guide against the pack sources, not catalog.json', () => {
+  const site = makeSite({ packs: true });
+  sites.push(site);
+  // A stale catalog.json (the bot has not rebuilt it yet) does not affect the pack list check.
+  site.edit('catalog.json', (t) => { const c = JSON.parse(t); c.packs = c.packs.filter((p) => p.id !== 'keynote'); return JSON.stringify(c, null, 2) + '\n'; });
+  assert.deepEqual(checkSite({ base: site.dir }).failures.filter((f) => /pack list/.test(f)), []);
+  // Removing the pack from packs/ makes its guide row stale, named against packs/.
+  rmSync(join(site.dir, 'packs', 'keynote.nitrohub-pack.json'));
+  rmSync(join(site.dir, 'packs', 'keynote.meta.json'));
+  const failures = checkSite({ base: site.dir }).failures.filter((f) => /pack list/.test(f));
+  assert.equal(failures.length, 1, failures.join('\n'));
+  assert.match(failures[0], /^docs\/feature-guide\.md:\d+: pack list names "Keynote", which is not an official pack in packs\/$/);
+});
+
+test('WQ-5: unreadable pack sources are reported for the pack list check (no fallback to catalog.json)', () => {
+  const site = makeSite({ packs: true });
+  sites.push(site);
+  site.write('packs/tags.json', '{ not json');
+  const { failures } = checkSite({ base: site.dir });
+  assert.ok(failures.some((f) => /^packs\/: cannot read the pack sources to check the feature guide pack list/.test(f)), failures.join('\n'));
+  assert.equal(failures.some((f) => /pack list (is missing|names)/.test(f)), false);
 });

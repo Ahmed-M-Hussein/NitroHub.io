@@ -5,8 +5,8 @@
 //   - shared navigation and footer are current (sync-layout --check)
 //   - relative links and #anchors resolve; no script links
 //   - external links carry rel="noopener" (NFR-4)
-//   - the feature guide's marked pack list names the same packs, with the same platforms, as
-//     catalog.json (US-46), so its pack list and Mac count match the marketplace
+//   - the feature guide's marked pack list names the same official packs, with the same platforms,
+//     as the pack sources in packs/ (US-46, WQ-5), so its pack list and Mac count match the marketplace
 //   - no developer instructions (git clone, dotnet, npm install) on visitor pages, including the
 //     visitor text built by scripts (data.js and the i18n dictionaries) (D-15, BR-6, DEF-3)
 //   - release blockers: missing release facts and a non-empty quality baseline. Warnings normally;
@@ -21,6 +21,7 @@ import { baselineKeys } from './lib/quality.mjs';
 import { checkGuidePackList } from './lib/guide-packs.mjs';
 import { oneLine } from './lib/pack-meta.mjs';
 import { syncFacts } from './sync-facts.mjs';
+import { sourceCatalog } from './build-catalog.mjs';
 import { syncLayout } from './sync-layout.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -78,13 +79,22 @@ export function checkSite({ base = root, release = false } = {}) {
     if (!layout.ok) failures.push(...layout.messages);
   } catch (error) { failures.push(`sync-layout: ${error.message}`); }
 
-  // Feature guide pack list against the catalogue (US-46). A missing or renamed guide fails: the
-  // pack list check must never be skipped silently (Sprint 4 fix loop 1, DEF-3).
-  if (!files.includes(GUIDE)) failures.push(`${GUIDE}: missing; the feature guide must exist so its pack list can be checked against catalog.json (US-46)`);
+  // Feature guide pack list against the official packs (US-46). A missing or renamed guide fails:
+  // the pack list check must never be skipped silently (Sprint 4 fix loop 1, DEF-3).
+  // The packs come from the pack sources in packs/, built in memory, not from catalog.json: the
+  // catalogue is only rebuilt after a pack pull request is merged, so the PR that adds a pack and
+  // its guide row passes, and a PR that forgets the row fails on the PR itself (WQ-5). A tree with
+  // no packs/ folder (a site-only copy) is checked against catalog.json.
+  if (!files.includes(GUIDE)) failures.push(`${GUIDE}: missing; the feature guide must exist so its pack list can be checked against the packs (US-46)`);
   else {
     let catalog = null;
-    try { catalog = JSON.parse(read('catalog.json')); } catch (error) { failures.push(`catalog.json: cannot read it to check the feature guide pack list (${error.message})`); }
-    if (catalog) for (const e of checkGuidePackList(read(GUIDE), catalog)) failures.push(/^\d/.test(e) ? `${GUIDE}:${e}` : `${GUIDE}: ${e}`);
+    let source = 'packs/';
+    try { catalog = sourceCatalog(base); } catch (error) { catalog = undefined; failures.push(`packs/: cannot read the pack sources to check the feature guide pack list (${error.message})`); }
+    if (catalog === null) {
+      source = 'catalog.json';
+      try { catalog = JSON.parse(read('catalog.json')); } catch (error) { failures.push(`catalog.json: cannot read it to check the feature guide pack list (${error.message})`); }
+    }
+    if (catalog) for (const e of checkGuidePackList(read(GUIDE), catalog, { source })) failures.push(/^\d/.test(e) ? `${GUIDE}:${e}` : `${GUIDE}: ${e}`);
   }
 
   // Links, anchors, noopener and developer terms.
