@@ -228,3 +228,46 @@ Date: 2026-11-29. Branch `sprint/4`, starting from `3033fab`. Inputs: `docs/04-t
 - Not changed in this loop (outside the requested scope):
   - In `tools/check-site.mjs`, `VIDEO_TEXT` is `/.(md|...)$/`. It has the same kind of missing backslash as DEF-2, but it has no visible effect, because any character before the extension still matches.
   - Mac-only packs that use `backspace` still read "Backspace" (a Mac keyboard says "Delete").
+
+## Fix loop 2
+
+Source: [sprint-4-workflow-queue-test-report.md](../04-testing/sprint-4-workflow-queue-test-report.md) (targeted QA: workflow/queue content and `catalog.yml`), issue drafts in [sprint-4-workflow-queue-issues.md](../04-testing/sprint-4-workflow-queue-issues.md). Branch `sprint/4`, 2026-12-05. Nothing pushed, merged or tagged.
+
+### Fixes
+
+| Defect | Commit | Change | Files |
+|---|---|---|---|
+| (QA artefacts) | `bf453f2` | The QA report, the issue drafts and `tests/sprint4-workflow-queue-qa.test.mjs` committed as delivered (6 `todo` tests) | `docs/04-testing/sprint-4-workflow-queue-*.md`, `tests/sprint4-workflow-queue-qa.test.mjs` |
+| WQ-6 (Low) | `9500682` | The guide intro now sends the feature map to `index.html#map` and calls the features page the searchable version of the guide | `docs/feature-guide.md:5` |
+| WQ-7 (Medium) | `30f153f` | `officialPacks()` keeps packs with `official !== false`; `comparePackList` and `renderPackList` use it, so a community pack is neither required nor accepted in the guide table. `comparePackList` takes a `source` label for its messages | `tools/lib/guide-packs.mjs:53-81`, `tests/guide-packs.test.mjs` |
+| WQ-1 (Medium), WQ-2 (Low), WQ-3 (Low) | `deedabc` | Push step: commit, then up to 5 attempts of `push`; on rejection `fetch` + `rebase` onto `origin/main`; if the rebase conflicts (catalog.json changed on main too) abort, reset to `origin/main`, rebuild with `node tools/build-catalog.mjs` and commit again (or stop if already current); after 5 failures it reports an error and exits 1. The token is still a per-command `extraheader`, masked, never persisted; the fetch uses the same header. Header comment rewritten (one pending run per group, older pending runs superseded, each run checks out the tip of main, push retries handle races, WQ-4 bypass note). Paths filter is now `tools/lib/**` instead of three named lib files | `.github/workflows/catalog.yml:6-22, 28, 51-85`, `tests/integration/base-tools-cli.test.mjs` (SEC-5 test) |
+| WQ-4 (Medium, needs maintainer confirmation) | `375efc8` (+ header in `deedabc`) | Documented that `github-actions` must be on main's bypass list for the direct push, how to configure it (ruleset bypass list), what to do if the bot cannot be added (GitHub App / deploy key, or a bot PR: both need a workflow change), and how to verify it. No switch to a PR flow | `CONTRIBUTING.md:98-109`, `.github/workflows/catalog.yml:19-22` |
+| WQ-5 (High) | `39c1d87` | New `sourceCatalog(base)` in build-catalog builds the catalogue from `packs/` in memory (no writes; null when there is no `packs/`). check-site's guide pack-list check and sync-facts' derived counts (`packCount`, `macPackCount`, `windowsPackCount`) use it, so neither depends on the post-merge `catalog.json`. A tree without `packs/` (site-only copy) still reads `catalog.json`; unreadable pack sources are a failure, with no fallback. CONTRIBUTING's two rules now agree (guide row and sync-facts in the PR, `catalog.json` left to the bot; the generator flow is covered) | `tools/build-catalog.mjs:122-133`, `tools/check-site.mjs:82-98`, `tools/sync-facts.mjs:27-39`, `tools/lib/guide-packs.mjs:1-13`, `CONTRIBUTING.md:92, 180`, `tests/integration/site-copy.mjs` (`makeSite({ packs })`), `tests/guide-packs.test.mjs` |
+
+**Why sync-facts changed too (WQ-5).** The QA repro covers only the guide row. But the stamped counts had the same flaw: they were derived from `catalog.json`. A pack PR could not update them, and after the bot rebuilt the catalogue, the next site PR failed with `data-fact "packCount" shows 61, expected 62`. Both checks now read `packs/`.
+
+**Test changes beyond removing `todo`.**
+- WQ-5: the original repro used a site copy without `packs/` or `assets/` (so check-site failed on images too) and did not add a pack. It now adds a real pack (a copy of Ableton Live) to a copy with `packs/` and `assets/`. Four tests cover it: (1) the PR that follows CONTRIBUTING passes and leaves `catalog.json` alone; (2) a PR that forgets the row, then the counts, fails and names the fix; (3) main stays green after the bot rebuild; (4) a community pack needs no row.
+- WQ-1 adds a conflict-path test (catalog.json changed on main as well) and a static test: the loop is bounded and the token appears only as a masked header.
+- The push-step tests now run under `bash -eo pipefail`, like GitHub's run shell.
+- WQ-3 now walks build-catalog's imports transitively and matches them against the path globs.
+
+### Results
+
+- Full suite `node --test "tests/**/*.test.mjs"`: **416 tests, 413 pass, 0 fail, 3 skipped (SEC-9/SEC-10 file symlinks on Windows), 0 todo**, exit 0 (before: 407 / 398 pass / 3 skipped / 6 todo).
+- `tests/sprint4-workflow-queue-qa.test.mjs`: 24 tests, 24 pass, 0 todo.
+- Tool checks, all exit 0:
+  - `check-site` (with the 15 accepted release-blocker warnings);
+  - `sync-facts --check`, `sync-layout --check`;
+  - `build-catalog --check` and `--validate` (61 packs);
+  - `icon-coverage`;
+  - `check-pack-changes --base main`.
+- `check-site --release` exits 1 by design. The release blockers are unchanged from before this loop.
+
+### Notes and items for the maintainer
+
+- **WQ-4 needs confirmation.** The branch-protection settings of the GitHub repository cannot be checked from here. Confirm that `main` has a ruleset whose bypass list includes the GitHub Actions app. If the bot cannot be added there, the direct push cannot work, and the rebuild needs a GitHub App token, a deploy key or a bot PR (a reviewed workflow change). The 2026-11-29 smoke test saw no rebuild commit on `main`, which fits a refused push.
+- The catalog.yml conflict path rebuilds with the `tools/build-catalog.mjs` of the new tip of `main`. That code has already been merged, so it is the same trust level as the first build in the job.
+- After a clean rebase, the push step does not rebuild. If another pack change landed meanwhile, that merge queued its own catalog run, and that run rebuilds from the new tip.
+- Retry sleeps total at most 15 s, well inside the 10-minute job timeout.
+- A pack submitted only through the generator's upload button now fails "Site checks" until someone adds the guide row and the counts. This is intended: it fails on the PR, not on main. CONTRIBUTING says a maintainer adds them before merging.
