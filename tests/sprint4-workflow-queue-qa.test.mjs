@@ -1,0 +1,275 @@
+// QA (Sprint 4, targeted pass): "Workflows, actions and the queue" site content and the
+// catalog.yml concurrency / push behaviour. Tests that document an open defect carry
+// { todo: 'WQ-n ...' }: they state the expected behaviour, are reported, and do not fail the run.
+// Nothing here writes to the working tree.
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { read } from './helpers.mjs';
+import { makeSite } from './integration/site-copy.mjs';
+
+const cleanup = [];
+after(() => { for (const f of cleanup.splice(0)) f(); });
+
+// ---------- helpers ----------
+
+const guide = () => read('docs/feature-guide.md');
+
+/** GitHub heading slugs for a markdown document (code fences ignored, duplicates suffixed). */
+function slugs(md) {
+  const text = md.replace(/```[\s\S]*?```/g, '');
+  const seen = new Map();
+  const ids = new Set();
+  for (const m of text.matchAll(/^#{1,6} (.+)$/gm)) {
+    const base = m[1].trim().toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+    const n = seen.get(base);
+    seen.set(base, n == null ? 0 : n + 1);
+    ids.add(n == null ? base : `${base}-${n + 1}`);
+  }
+  return ids;
+}
+
+/** Loads i18n.js (and optionally i18n-features.js) in a vm; returns t(lang, key) with no English fallback. */
+function dictionaries({ features = true } = {}) {
+  const document = { title: '', documentElement: { dataset: {} }, querySelectorAll: () => [], querySelector: () => null, dispatchEvent() {} };
+  const window = {};
+  const ctx = { window, document, navigator: { language: 'en' }, localStorage: { getItem: () => null, setItem() {} }, CustomEvent: class {} };
+  runInNewContext(read('i18n.js'), ctx);
+  ctx.NDI18N = window.NDI18N;
+  if (features) runInNewContext(read('i18n-features.js'), ctx);
+  return (lang, key) => { window.NDI18N.set(lang); return window.NDI18N.t(key); };
+}
+
+/** data-i18n and data-i18n-attr keys in an HTML page. */
+function pageKeys(html) {
+  const keys = new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of html.matchAll(/data-i18n-attr="([^"]+)"/g)) for (const p of m[1].split(',')) keys.add(p.split('=')[1]);
+  return keys;
+}
+
+/** Runs deckui.js against a fake DOM for every profile; returns { keys passed to tr(), nav labels }. */
+function deckStrings() {
+  const used = new Set();
+  const mk = (tag) => ({ tag, className: '', children: [], dataset: {}, style: { setProperty() {} }, attrs: {}, textContent: '',
+    append(...k) { this.children.push(...k); }, replaceChildren() { this.children = []; }, setAttribute(a, v) { this.attrs[a] = v; },
+    addEventListener() {}, hasAttribute() { return false; }, classList: { add() {}, remove() {} } });
+  let host = null;
+  for (const profile of ['dev', 'creative', 'meeting']) {
+    host = mk('div'); host.dataset.profile = profile;
+    const h = host;
+    const document = { createElement: mk,querySelectorAll: (s) => (s === '.deckui' ? [h] : []), addEventListener() {}, hidden: false };
+    runInNewContext(read('deckui.js'), { window: { NDI18N: { t: (k) => { used.add(k); return `«${k}»`; } } }, document, matchMedia: () => ({ matches: true }), setInterval() {}, setTimeout() {} });
+  }
+  const nav = host.children.find((c) => c.className === 'du-nav');
+  return { used, nav: nav.children.map((c) => c.textContent) };
+}
+
+const catalogYml = () => read('.github/workflows/catalog.yml');
+
+// ---------- A. Site content ----------
+
+test('WQ-A1: the guide TOC entry "Workflows, actions and the queue" resolves to its section heading', () => {
+  const g = guide();
+  assert.match(g, /^7\. \[Workflows, actions and the queue\]\(#workflows-actions-and-the-queue\)$/m);
+  assert.match(g, /^## Workflows, actions and the queue$/m);
+  assert.ok(slugs(g).has('workflows-actions-and-the-queue'));
+});
+
+test('WQ-A2: every in-page anchor link in the feature guide resolves to a heading', () => {
+  const g = guide();
+  const ids = slugs(g);
+  const broken = [...g.matchAll(/\]\(#([^)]+)\)/g)].map((m) => m[1]).filter((a) => !ids.has(a));
+  assert.deepEqual(broken, []);
+});
+
+test('WQ-A3: the Queue page, Mac Preferences row, walkthrough step 9 and telemetry note agree on the queue', () => {
+  const g = guide();
+  assert.match(g, /^\| Queue \| Workflow queue, schedules and run history\. \|$/m);
+  assert.match(g, /^\| Mac Preferences \| Mac agent \| [^|]*\bWorkflows, Queue\b[^|]*\|$/m);
+  assert.match(g, /^9\. \*\*Build a workflow\.\*\* .*list variable sourced from Git branches.*condition.*Queue.*schedule/m);
+  assert.match(g, /global process, terminal, queue, calendar and screenshot telemetry is withheld/);
+  // Terms used in step 9 exist in the Workflows table.
+  const section = g.split('## Workflows, actions and the queue')[1].split('\n## ')[0];
+  for (const term of ['Conditions', 'Typed variables', '`gitBranches`', 'Queue', 'Scheduling', 'Run history']) assert.ok(section.includes(term), term);
+  // The architecture diagram and the mock-up name the same five tablet pages.
+  assert.match(g, /Home, Process, Queue,<br\/>Meetings, Settings/);
+});
+
+test('WQ-A4: the mock-up navigation (deckui.js) lists the guide\'s tablet pages, each through tr()', () => {
+  const { used, nav } = deckStrings();
+  assert.deepEqual(nav, ['«Home»', '«Process»', '«Queue»', '«Meetings»', '«Settings»']);
+  for (const k of ['Home', 'Process', 'Queue', 'Meetings', 'Settings', '2 jobs']) assert.ok(used.has(k), k);
+  const g = guide();
+  for (const page of ['Home', 'Process', 'Queue', 'Meetings', 'Settings']) assert.match(g, new RegExp(`^\\| ${page} \\| `, 'm'), page);
+});
+
+test('WQ-A5: the deck nav labels and the "Queue" / "2 jobs" chip have French and Arabic translations', () => {
+  const t = dictionaries({ features: false });
+  for (const k of ['Home', 'Process', 'Queue', 'Meetings', 'Settings', '2 jobs']) {
+    for (const lang of ['fr', 'ar']) assert.notEqual(t(lang, k), k, `${lang}: ${k}`);
+  }
+});
+
+test('WQ-A6: every deck string except brand/technical names is translated in Arabic (no untranslated English)', () => {
+  const t = dictionaries({ features: false });
+  const { used } = deckStrings();
+  const brandOrTech = new Set(['Lint', 'Git pull', 'CPU', 'Spotify', 'main', 'Web', 'PNG', 'deck.front']);
+  const missing = [...used].filter((k) => !brandOrTech.has(k) && !/^\d/.test(k) && t('ar', k) === k);
+  assert.deepEqual(missing, []);
+});
+
+test('WQ-A7: features.html, index.html and data.js have no missing FR or AR keys', () => {
+  const tf = dictionaries();
+  const ti = dictionaries({ features: false });
+  const miss = [];
+  for (const k of pageKeys(read('features.html'))) for (const l of ['fr', 'ar']) if (tf(l, k) === k) miss.push(`features.html ${l} ${k}`);
+  for (const k of pageKeys(read('index.html'))) for (const l of ['fr', 'ar']) if (ti(l, k) === k) miss.push(`index.html ${l} ${k}`);
+  const ctx = { window: {} };
+  runInNewContext(read('data.js'), ctx);
+  const strings = new Set(['All']);
+  for (const rows of Object.values(ctx.window.ND)) for (const row of rows) for (const s of row) strings.add(s);
+  for (const s of strings) for (const l of ['fr', 'ar']) if (tf(l, s) === s) miss.push(`data.js ${l} ${s}`);
+  assert.deepEqual(miss, []);
+});
+
+test('WQ-A8: the data.js Automation entries describe workflows, queue, schedules and progress, and are translated', () => {
+  const ctx = { window: {} };
+  runInNewContext(read('data.js'), ctx);
+  const auto = ctx.window.ND.features.filter((f) => f[0] === 'Automation');
+  assert.equal(auto.length, 2);
+  assert.match(auto[0][2], /workflows.*queue.*schedule.*progress/i);
+  const t = dictionaries();
+  assert.match(t('fr', auto[0][2]), /workflows.*file.*planifiez.*progression/i);
+  assert.match(t('ar', auto[0][2]), /سير عمل.*الطابور.*جدول/);
+  assert.equal(t('fr', 'Automation'), 'Automatisation');
+  assert.equal(t('ar', 'Automation'), 'الأتمتة');
+});
+
+test('WQ-A9: one word for "queue" per language across homepage, features page and mock-up', () => {
+  const t = dictionaries();
+  const ti = dictionaries({ features: false });
+  // FR: "file d'attente" / "en file"; AR: "الطابور".
+  for (const k of ['m5.3', 'comp.nd', 'b4.s', 'f2.alt', 'f2.p']) {
+    assert.match(ti('fr', k), /file/i, `fr ${k}`);
+    assert.match(ti('ar', k), /الطابور/, `ar ${k}`);
+  }
+  assert.match(t('fr', 'x.c2p'), /en file/);
+  assert.match(t('ar', 'x.c2p'), /الطابور/);
+  assert.equal(ti('fr', 'Queue'), "File d'attente");
+  assert.equal(ti('ar', 'Queue'), 'الطابور');
+});
+
+test('WQ-A10: the image the homepage uses for the queue exists', () => {
+  assert.match(read('index.html'), /src="assets\/media\/shot-queue\.jpg"/);
+  assert.doesNotThrow(() => read('assets/media/shot-queue.jpg'));
+});
+
+test('WQ-6: the guide\'s "explorable feature map" claim points at the page that has the map', { todo: 'WQ-6: the feature map (#map) is on index.html, the guide links features.html' }, () => {
+  const line = guide().split('\n').find((l) => l.includes('explorable feature map'));
+  const target = line.match(/\]\(\.\.\/([^)#]+)/)[1];
+  assert.match(read(target), /id="map"/);
+});
+
+// ---------- B. CI: catalog.yml concurrency and push ----------
+
+test('WQ-B1: catalog.yml serializes rebuilds (group "catalog", cancel-in-progress false) and checks out main', () => {
+  const y = catalogYml();
+  assert.match(y, /^concurrency:\n {2}group: catalog\n {2}cancel-in-progress: false$/m);
+  assert.match(y, /- uses: actions\/checkout@[0-9a-f]{40} # v[\d.]+\n {8}with:\n {10}ref: main\n {10}persist-credentials: false/);
+  assert.match(y, /^permissions:\n {2}contents: write\n\n/m);
+  assert.match(y, /^ {4}timeout-minutes: 10$/m);
+  assert.match(y, /^on:\n {2}push:\n {4}branches: \[main\]/m);
+});
+
+test('WQ-B2: validate.yml and site.yml do not share or cancel the catalog concurrency group and stay read-only', () => {
+  for (const f of ['validate.yml', 'site.yml']) {
+    const y = read(`.github/workflows/${f}`);
+    assert.doesNotMatch(y, /concurrency:/, f);
+    assert.match(y, /^permissions:\n {2}contents: read$/m, f);
+    assert.match(y, /^on:\n {2}pull_request:/m, f);
+    const code = y.split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
+    assert.doesNotMatch(code, /pull_request_target|git push/, f);
+  }
+});
+
+test('WQ-3: catalog.yml trigger paths cover every local module build-catalog.mjs imports', { todo: 'WQ-3: tools/lib/regular-file.mjs is imported but not in the paths filter' }, () => {
+  const paths = catalogYml().match(/paths: \[([^\]]+)\]/)[1].split(',').map((s) => s.trim().replace(/'/g, ''));
+  const imports = [...read('tools/build-catalog.mjs').matchAll(/from '\.\/(lib\/[^']+)'/g)].map((m) => `tools/${m[1]}`);
+  const missing = imports.filter((p) => !paths.includes(p));
+  assert.deepEqual(missing, []);
+});
+
+/** Extracts the "Commit catalog.json if it changed" run script from catalog.yml. */
+function pushScript() {
+  const y = catalogYml().replace(/\r\n/g, '\n');
+  const block = y.split('- name: Commit catalog.json if it changed')[1].split('run: |\n')[1];
+  return block.split('\n').filter((l) => l.startsWith('          ') || l === '').map((l) => l.slice(10)).join('\n');
+}
+
+/** Bare "origin" with main, plus a runner clone checked out at the tip (as actions/checkout ref: main). */
+function raceFixture() {
+  const dir = mkdtempSync(join(tmpdir(), 'nh-wq-'));
+  cleanup.push(() => rmSync(dir, { recursive: true, force: true }));
+  const git = (cwd, ...args) => {
+    const r = spawnSync('git', ['-c', 'user.name=T', '-c', 'user.email=t@example.com', '-c', 'core.autocrlf=false', ...args], { cwd, encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`);
+    return r.stdout.trim();
+  };
+  const origin = join(dir, 'origin.git'); const seed = join(dir, 'seed'); const runner = join(dir, 'runner'); const other = join(dir, 'other');
+  git(dir, 'init', '-q', '--bare', '-b', 'main', origin);
+  git(dir, 'clone', '-q', origin, seed);
+  writeFileSync(join(seed, 'catalog.json'), '{"packs":[]}\n');
+  writeFileSync(join(seed, 'README.md'), 'x\n');
+  git(seed, 'add', '-A'); git(seed, 'commit', '-q', '-m', 'base'); git(seed, 'push', '-q', 'origin', 'HEAD:main');
+  git(dir, 'clone', '-q', origin, runner);
+  git(dir, 'clone', '-q', origin, other);
+  return { dir, origin, runner, other, git };
+}
+
+test('WQ-B3: the catalog push step commits and pushes when nothing else moved main', () => {
+  const { runner, origin, git } = raceFixture();
+  writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
+  const r = spawnSync('bash', ['-c', pushScript()], { cwd: runner, encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'dummy' } });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(git(origin, 'log', '-1', '--format=%s', 'main'), 'Rebuild catalog.json');
+});
+
+test('WQ-1: a commit landing on main while the rebuild runs does not make the catalog push fail', { todo: 'WQ-1: no fetch/rebase/retry before git push; the push is rejected as non-fast-forward' }, () => {
+  const { runner, other, origin, git } = raceFixture();
+  // The runner has checked out main and rebuilt catalog.json ...
+  writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
+  // ... meanwhile a docs-only merge (outside the catalog paths filter, so no follow-up rebuild) lands on main.
+  writeFileSync(join(other, 'README.md'), 'docs change\n');
+  git(other, 'commit', '-q', '-am', 'docs'); git(other, 'push', '-q', 'origin', 'HEAD:main');
+  const r = spawnSync('bash', ['-c', pushScript()], { cwd: runner, encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'dummy' } });
+  assert.equal(r.status, 0, `push step failed:\n${r.stderr}`);
+  assert.equal(git(origin, 'show', 'main:catalog.json'), '{"packs":[1]}');
+});
+
+test('WQ-2: the catalog.yml header comment describes GitHub concurrency accurately', { todo: 'WQ-2: a pending run is cancelled when a newer one queues; comment says "never cancelled" and "cannot race on git push"' }, () => {
+  const header = catalogYml().split('\non:')[0];
+  assert.doesNotMatch(header, /never cancelled/);
+  assert.doesNotMatch(header, /cannot race on git push/);
+});
+
+test('WQ-5: a pack PR that follows CONTRIBUTING (guide row added, catalog.json left to the bot) passes site.yml\'s check-site', { todo: 'WQ-5: check-site compares the guide pack table with the PR\'s catalog.json, which CONTRIBUTING says not to update' }, () => {
+  assert.match(read('CONTRIBUTING.md'), /You do not need to update `catalog.json`/);
+  const site = makeSite();
+  cleanup.push(() => site.remove());
+  // CONTRIBUTING:92 requires the new pack's row in the guide table in the same PR.
+  site.edit('docs/feature-guide.md', (s) => s.replace('| Ableton Live | Windows, Mac |', '| AAA New Pack | Windows, Mac |\n| Ableton Live | Windows, Mac |'));
+  const r = site.run('check-site.mjs');
+  assert.equal(r.code, 0, r.all);
+});
+
+test('WQ-7: the guide pack-list check only requires official packs (a merged community pack does not break check-site)', { todo: 'WQ-7: comparePackList compares every catalog.json pack, official or not' }, async () => {
+  const { checkGuidePackList } = await import('../tools/lib/guide-packs.mjs');
+  const catalog = JSON.parse(read('catalog.json'));
+  const community = { ...catalog.packs[0], id: 'community-x', name: 'Community X', official: false };
+  const errors = checkGuidePackList(read('docs/feature-guide.md'), { ...catalog, packs: [...catalog.packs, community] });
+  assert.deepEqual(errors, []);
+});
