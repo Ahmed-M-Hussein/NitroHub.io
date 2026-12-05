@@ -95,6 +95,19 @@ An app on a planned pack list (BR-21, BR-31) that cannot be published, for examp
 
 Before a catalogue release (the merge to `main` that publishes added or changed packs), the maintainer imports every added or changed pack in the latest released Mac agent, Windows agent, iOS app and Android app, and records the results in `docs/06-release/pack-compat-<release>.json`. Follow `docs/pack-release-checklist.md`. `node tools/check-pack-compat.mjs --base <last release> --record <file>` holds the release (exit code 1) while any result is `fail` or `pending`, or a changed pack has no result. `--markdown` prints the table for the release note.
 
+## Catalogue rebuild and branch protection (maintainers, WQ-4)
+
+After a merge that changes `packs/`, `tools/build-catalog.mjs`, `tools/lib/`, `tools/*.json` or `pack-schema.js`, the "Rebuild catalog" workflow (`.github/workflows/catalog.yml`) regenerates `catalog.json` and pushes a `Rebuild catalog.json` commit straight to `main` as `github-actions[bot]`, using the workflow's `GITHUB_TOKEN`. If main moved in the meantime, the workflow rebases and retries the push up to five times.
+
+`validate.yml` relies on `main` being protected ("Require review from Code Owners" and required status checks). A protected `main` refuses that direct push unless the GitHub Actions bot may bypass the protection. Without the bypass, `catalog.json` on `main` (and so the marketplace) falls behind the packs, and the run fails at the push step. To configure it:
+
+1. Settings > Rules > Rulesets: protect `main` with a branch ruleset (pull request with Code Owner review, required status checks "Validate packs" and "Site checks").
+2. In that ruleset's **Bypass list**, add the **GitHub Actions** app with "Always allow". Keep the bypass list to that app (and repository admins if you want them).
+3. If your plan or settings do not offer GitHub Actions in the bypass list (for example with classic branch protection rules, where `github-actions[bot]` cannot be added), the direct push cannot work. Then either push with a dedicated GitHub App or deploy key that is on the bypass list, or change the workflow to open a pull request for the rebuild. Both are workflow changes that need review.
+4. Check it: merge a pack change and confirm a `Rebuild catalog.json` commit by `github-actions[bot]` appears on `main` (or that the run reports "catalog.json is already current").
+
+The bypass only covers this one job: it runs on `push` to `main` (never on pull requests), checks out `main`, and holds the write token only in the push step.
+
 
 ## Original version 1 submission reference
 
