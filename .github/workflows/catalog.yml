@@ -3,17 +3,29 @@ name: Rebuild catalog
 # After a pack is merged, regenerate catalog.json so contributors never have to.
 # Hardening (SEC-5):
 #   - timeout-minutes bounds the job that holds a write token.
-#   - The concurrency group runs rebuilds one at a time (queued, never cancelled), and each run
-#     checks out the current tip of main, so two quick merges cannot race on git push.
+#   - Concurrency (WQ-2): the "catalog" group runs one rebuild at a time and never cancels a run
+#     that has started (cancel-in-progress: false). GitHub keeps at most one PENDING run per group:
+#     when another merge queues a run, an older pending run is superseded and shows as cancelled.
+#     That loses nothing, because every run checks out the tip of main when it starts.
+#   - The group only serialises catalog runs. Other merges (docs, site pages) can still move main
+#     while a rebuild runs, so the push step fetches, rebases onto origin/main and retries a bounded
+#     number of times (WQ-1). If catalog.json itself conflicts, it rebuilds catalog.json from the
+#     new tip of main instead of failing.
 #   - The job must push, so it needs contents: write. The token is NOT persisted by checkout
 #     (persist-credentials: false), so build-catalog.mjs runs without any credential on disk; the
 #     token is handed to git only in the push step, as an HTTP header that is not stored in
-#     .git/config or in the remote URL.
+#     .git/config or in the remote URL, and is masked in the log.
 #   - Actions are pinned to full commit SHAs (SEC-3).
+# Branch protection (WQ-4): this job pushes the rebuild commit straight to main as
+# github-actions[bot]. If main is protected (Code Owner review and required status checks, which
+# validate.yml relies on), the github-actions app must be allowed to bypass that protection, or the
+# push is refused. See CONTRIBUTING.md, "Catalogue rebuild and branch protection".
 on:
   push:
     branches: [main]
-    paths: ['packs/**', 'tools/build-catalog.mjs', 'tools/lib/pack-meta.mjs', 'tools/lib/quality.mjs', 'tools/lib/pack-changes.mjs', 'tools/*.json', 'pack-schema.js']
+    # Everything that can change catalog.json or its validation: the packs and their vocabularies,
+    # the script, every module it imports (tools/lib/**), its rules (tools/*.json) and the schema.
+    paths: ['packs/**', 'tools/build-catalog.mjs', 'tools/lib/**', 'tools/*.json', 'pack-schema.js']
 
 permissions:
   contents: write
@@ -42,12 +54,32 @@ jobs:
         run: |
           if git diff --quiet -- catalog.json; then
             echo "catalog.json is already current."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add catalog.json
-            git commit -m "Rebuild catalog.json"
-            auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
-            echo "::add-mask::$auth"
-            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          header="http.https://github.com/.extraheader=AUTHORIZATION: basic $auth"
+          git add catalog.json
+          git commit -q -m "Rebuild catalog.json"
+          for attempt in 1 2 3 4 5; do
+            if git -c "$header" push origin HEAD:main; then exit 0; fi
+            echo "Push rejected (attempt $attempt of 5): main moved. Rebasing onto origin/main."
+            sleep "$attempt"
+            git -c "$header" fetch -q origin main
+            if ! git rebase -q origin/main; then
+              # catalog.json changed on main too: rebuild it from the new tip instead of failing.
+              git rebase --abort
+              git reset -q --hard origin/main
+              node tools/build-catalog.mjs
+              if git diff --quiet -- catalog.json; then
+                echo "catalog.json on main is already current."
+                exit 0
+              fi
+              git add catalog.json
+              git commit -q -m "Rebuild catalog.json"
+            fi
+          done
+          echo "::error::Could not push the catalog.json rebuild after 5 attempts; re-run this workflow."
+          exit 1

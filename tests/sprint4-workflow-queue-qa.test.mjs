@@ -6,7 +6,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { read } from './helpers.mjs';
@@ -198,12 +198,29 @@ test('WQ-B2: validate.yml and site.yml do not share or cancel the catalog concur
   }
 });
 
-test('WQ-3: catalog.yml trigger paths cover every local module build-catalog.mjs imports', { todo: 'WQ-3: tools/lib/regular-file.mjs is imported but not in the paths filter' }, () => {
+test('WQ-3: catalog.yml trigger paths cover every local module build-catalog.mjs imports (directly or through tools/lib)', () => {
   const paths = catalogYml().match(/paths: \[([^\]]+)\]/)[1].split(',').map((s) => s.trim().replace(/'/g, ''));
-  const imports = [...read('tools/build-catalog.mjs').matchAll(/from '\.\/(lib\/[^']+)'/g)].map((m) => `tools/${m[1]}`);
-  const missing = imports.filter((p) => !paths.includes(p));
-  assert.deepEqual(missing, []);
+  // GitHub path filters: ** matches across folders, * within one folder.
+  const globs = paths.map((g) => new RegExp(`^${g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*')}$`));
+  const covered = (f) => globs.some((g) => g.test(f));
+  // Every local module reachable from build-catalog.mjs, plus the schema it imports.
+  const seen = new Set();
+  const walk = (file) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    const dir = file.split('/').slice(0, -1).join('/');
+    for (const m of read(file).matchAll(/(?:from|import) '(\.{1,2}\/[^']+)'/g)) walk(join(dir, m[1]).replace(/\\/g, '/'));
+  };
+  walk('tools/build-catalog.mjs');
+  assert.ok(seen.has('tools/lib/regular-file.mjs') && seen.has('pack-schema.js'), [...seen].join(', '));
+  assert.deepEqual([...seen].filter((f) => !covered(f)), []);
+  // The data and rules it reads.
+  for (const f of ['packs/tags.json', 'packs/source-domains.json', 'packs/changelog.json', 'packs/zoom.meta.json', 'tools/quality-config.json', 'tools/maintainers.json', 'tools/quality-baseline.json']) assert.ok(covered(f), f);
+  assert.equal(covered('docs/feature-guide.md'), false);
 });
+
+/** Runs a script as GitHub's default run shell does (bash -eo pipefail). */
+const runStep = (script, cwd) => spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script], { cwd, encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'dummy' } });
 
 /** Extracts the "Commit catalog.json if it changed" run script from catalog.yml. */
 function pushScript() {
@@ -226,6 +243,9 @@ function raceFixture() {
   git(dir, 'clone', '-q', origin, seed);
   writeFileSync(join(seed, 'catalog.json'), '{"packs":[]}\n');
   writeFileSync(join(seed, 'README.md'), 'x\n');
+  // A stand-in for tools/build-catalog.mjs (used when catalog.json conflicts and is rebuilt).
+  mkdirSync(join(seed, 'tools'));
+  writeFileSync(join(seed, 'tools', 'build-catalog.mjs'), "import { writeFileSync } from 'node:fs';\nwriteFileSync('catalog.json', '{\"packs\":[\"rebuilt\"]}\\n');\n");
   git(seed, 'add', '-A'); git(seed, 'commit', '-q', '-m', 'base'); git(seed, 'push', '-q', 'origin', 'HEAD:main');
   git(dir, 'clone', '-q', origin, runner);
   git(dir, 'clone', '-q', origin, other);
@@ -235,27 +255,58 @@ function raceFixture() {
 test('WQ-B3: the catalog push step commits and pushes when nothing else moved main', () => {
   const { runner, origin, git } = raceFixture();
   writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
-  const r = spawnSync('bash', ['-c', pushScript()], { cwd: runner, encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'dummy' } });
+  const r = runStep(pushScript(), runner);
   assert.equal(r.status, 0, r.stderr);
   assert.equal(git(origin, 'log', '-1', '--format=%s', 'main'), 'Rebuild catalog.json');
 });
 
-test('WQ-1: a commit landing on main while the rebuild runs does not make the catalog push fail', { todo: 'WQ-1: no fetch/rebase/retry before git push; the push is rejected as non-fast-forward' }, () => {
+test('WQ-1: a commit landing on main while the rebuild runs does not make the catalog push fail', () => {
   const { runner, other, origin, git } = raceFixture();
   // The runner has checked out main and rebuilt catalog.json ...
   writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
   // ... meanwhile a docs-only merge (outside the catalog paths filter, so no follow-up rebuild) lands on main.
   writeFileSync(join(other, 'README.md'), 'docs change\n');
   git(other, 'commit', '-q', '-am', 'docs'); git(other, 'push', '-q', 'origin', 'HEAD:main');
-  const r = spawnSync('bash', ['-c', pushScript()], { cwd: runner, encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'dummy' } });
+  const r = runStep(pushScript(), runner);
   assert.equal(r.status, 0, `push step failed:\n${r.stderr}`);
   assert.equal(git(origin, 'show', 'main:catalog.json'), '{"packs":[1]}');
+  // The rebuild commit sits on top of the docs commit, which is kept.
+  assert.equal(git(origin, 'log', '--format=%s', '-2', 'main'), 'Rebuild catalog.json\ndocs');
+  assert.match(r.stdout, /Push rejected \(attempt 1 of 5\)/);
 });
 
-test('WQ-2: the catalog.yml header comment describes GitHub concurrency accurately', { todo: 'WQ-2: a pending run is cancelled when a newer one queues; comment says "never cancelled" and "cannot race on git push"' }, () => {
+test('WQ-1: when catalog.json also changed on main, the step rebuilds it from the new tip instead of failing', () => {
+  const { runner, other, origin, git } = raceFixture();
+  writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
+  // Another commit on main changed catalog.json too, so the rebase conflicts.
+  writeFileSync(join(other, 'catalog.json'), '{"packs":[2]}\n');
+  git(other, 'commit', '-q', '-am', 'other'); git(other, 'push', '-q', 'origin', 'HEAD:main');
+  const r = runStep(pushScript(), runner);
+  assert.equal(r.status, 0, `push step failed:\n${r.stderr}`);
+  assert.equal(git(origin, 'show', 'main:catalog.json'), '{"packs":["rebuilt"]}');
+  assert.equal(git(origin, 'log', '--format=%s', '-2', 'main'), 'Rebuild catalog.json\nother');
+  assert.equal(git(runner, 'status', '--porcelain'), '', 'no rebase left in progress');
+});
+
+test('WQ-1: the push retry loop is bounded and the token is only ever a masked header', () => {
+  const script = pushScript();
+  assert.match(script, /^for attempt in 1 2 3 4 5; do$/m);
+  assert.match(script, /^ {2}if git -c "\$header" push origin HEAD:main; then exit 0; fi$/m);
+  assert.match(script, /^ {2}git -c "\$header" fetch -q origin main$/m);
+  assert.match(script, /^exit 1$/m);
+  assert.ok(script.indexOf('::add-mask::') < script.indexOf('push origin'));
+});
+
+test('WQ-2: the catalog.yml header comment describes GitHub concurrency accurately', () => {
   const header = catalogYml().split('\non:')[0];
   assert.doesNotMatch(header, /never cancelled/);
   assert.doesNotMatch(header, /cannot race on git push/);
+  assert.match(header, /at most one PENDING run per group/);
+  assert.match(header, /older pending run is superseded/);
+  assert.match(header, /checks out the tip of main/);
+  assert.match(header, /fetches, rebases onto origin\/main and retries/);
+  // WQ-4: the header names the branch-protection bypass the push depends on.
+  assert.match(header, /github-actions app must be allowed to bypass/);
 });
 
 test('WQ-5: a pack PR that follows CONTRIBUTING (guide row added, catalog.json left to the bot) passes site.yml\'s check-site', { todo: 'WQ-5: check-site compares the guide pack table with the PR\'s catalog.json, which CONTRIBUTING says not to update' }, () => {

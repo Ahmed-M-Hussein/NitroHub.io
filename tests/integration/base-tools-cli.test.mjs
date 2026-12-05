@@ -134,9 +134,17 @@ test('SEC-5: catalog.yml has a timeout, a concurrency group, the pack-changes pa
   const yml = wf('catalog.yml');
   assert.match(yml, /timeout-minutes: 10/);
   assert.match(yml, /concurrency:\s*\n\s*group: catalog\s*\n\s*cancel-in-progress: false/);
-  assert.match(yml, /'tools\/lib\/pack-changes\.mjs'/);
+  // tools/lib/** covers pack-changes.mjs and every other module build-catalog.mjs imports (WQ-3).
+  assert.match(yml, /'tools\/lib\/\*\*'/);
   assert.match(yml, /persist-credentials: false/);
   assert.match(yml, /push origin HEAD:main/);
+  // The token only travels as a masked, per-command HTTP header, also for the WQ-1 fetch.
+  assert.match(yml, /echo "::add-mask::\$auth"/);
+  assert.match(yml, /header="http\.https:\/\/github\.com\/\.extraheader=AUTHORIZATION: basic \$auth"/);
+  const network = yml.split('\n').map((l) => l.trim()).filter((l) => /^(if )?git\b.*\b(push|fetch)\b/.test(l)).map((l) => l.replace(/^if /, ''));
+  assert.ok(network.length >= 2);
+  for (const cmd of network) assert.match(cmd, /^git -c "\$header" (push|fetch) /, cmd);
+  assert.doesNotMatch(yml, /git remote set-url|git config [^\n]*extraheader/);
 });
 
 test('SEC-1: CODEOWNERS covers the gate code, workflows, schema, vocabularies, change log and meta files', () => {
