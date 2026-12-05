@@ -2,7 +2,7 @@
 
 NitroHub turns an iPad (or Android tablet) into a programmable control deck for Mac and Windows computers. This guide lists every feature and service in the repository, every customization and configuration surface, how the pieces connect, and how to get from zero to a working deck.
 
-An interactive version of this guide, with an explorable feature map, is the [features page](../features.html).
+The explorable feature map is on the [home page](../index.html#map), and the [features page](../features.html) is an interactive, searchable version of this guide.
 
 Sources for this guide: the root README, `docs/` (protocol, security, architecture, AI, packs, USB, sharing), `apps/ipad`, `apps/mac-agent`, `apps/windows-agent`, `packages/protocol`, and `design/`. Where a feature is limited to one platform, the table says so.
 

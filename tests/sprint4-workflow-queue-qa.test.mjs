@@ -168,9 +168,11 @@ test('WQ-A10: the image the homepage uses for the queue exists', () => {
   assert.doesNotThrow(() => read('assets/media/shot-queue.jpg'));
 });
 
-test('WQ-6: the guide\'s "explorable feature map" claim points at the page that has the map', { todo: 'WQ-6: the feature map (#map) is on index.html, the guide links features.html' }, () => {
+test('WQ-6: the guide\'s "explorable feature map" claim points at the page that has the map', () => {
   const line = guide().split('\n').find((l) => l.includes('explorable feature map'));
-  const target = line.match(/\]\(\.\.\/([^)#]+)/)[1];
+  const [, target, fragment] = line.match(/\]\(\.\.\/([^)#]+)(?:#([^)]+))?\)/);
+  assert.equal(target, 'index.html');
+  assert.equal(fragment, 'map');
   assert.match(read(target), /id="map"/);
 });
 
