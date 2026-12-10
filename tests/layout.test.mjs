@@ -29,7 +29,9 @@ test('Scenario: Identical navigation and footer on every page, with aria-current
   assert.match(current('generator.html').join(), /href="generator\.html"/);
   assert.match(current('features.html').join(), /href="features\.html"/);
   assert.match(current('index.html').join(), /class="brand" href="\.\/"/);
-  for (const p of all) assert.equal(current(p).length, 1, `${p} has exactly one current link`);
+  // The terms page is reached from the footer, so no header link is current on it.
+  for (const p of all) assert.equal(current(p).length, p === 'terms.html' ? 0 : 1, `${p} current header links`);
+  assert.match(block(read('terms.html'), 'footer'), /<a href="terms\.html" aria-current="page"/);
 });
 
 test('the repository pages are in sync with tools/layout.json', () => {
