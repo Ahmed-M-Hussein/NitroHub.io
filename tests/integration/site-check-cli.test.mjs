@@ -47,7 +47,7 @@ test('US-4 Scenario: Clean pull request passes (features.html with a valid link,
   // The workflow runs it on a pull request touching features.html, with a 10-minute job limit.
   const wf = readFileSync(join(repo, '.github', 'workflows', 'site.yml'), 'utf8');
   assert.match(wf, /pull_request:/);
-  assert.match(wf, /'\*\*\.html'/);
+  assert.doesNotMatch(wf, /^\s*paths:/m); // required check: runs on every PR (WQ-10)
   assert.match(wf, /timeout-minutes:\s*([1-9]|10)\b/);
   assert.match(wf, /run: node tools\/check-site\.mjs\s*$/m);
 });

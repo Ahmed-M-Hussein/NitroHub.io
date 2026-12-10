@@ -101,7 +101,7 @@ After a merge that changes `packs/`, `tools/build-catalog.mjs`, `tools/lib/`, `t
 
 `validate.yml` relies on `main` being protected ("Require review from Code Owners" and required status checks). A protected `main` refuses that direct push unless the GitHub Actions bot may bypass the protection. Without the bypass, `catalog.json` on `main` (and so the marketplace) falls behind the packs, and the run fails at the push step. To configure it:
 
-1. Settings > Rules > Rulesets: protect `main` with a branch ruleset (pull request with Code Owner review, required status checks "Validate packs" and "Site checks").
+1. Settings > Rules > Rulesets: protect `main` with a branch ruleset (pull request with Code Owner review, required status checks `validate` and `site`, which are the job names of the "Validate packs" and "Site checks" workflows). Both workflows run on every pull request; do not add a `paths` filter to them, or a pull request that skips a required check stays pending.
 2. In that ruleset's **Bypass list**, add the **GitHub Actions** app with "Always allow". Keep the bypass list to that app (and repository admins if you want them).
 3. If your plan or settings do not offer GitHub Actions in the bypass list (for example with classic branch protection rules, where `github-actions[bot]` cannot be added), the direct push cannot work. Then either push with a dedicated GitHub App or deploy key that is on the bypass list, or change the workflow to open a pull request for the rebuild. Both are workflow changes that need review.
 4. Check it: merge a pack change and confirm a `Rebuild catalog.json` commit by `github-actions[bot]` appears on `main` (or that the run reports "catalog.json is already current").

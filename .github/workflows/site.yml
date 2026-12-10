@@ -5,9 +5,10 @@ name: Site checks
 # Actions are pinned to full commit SHAs with the version as a comment (SEC-3); Dependabot
 # (.github/dependabot.yml) proposes updates. This workflow runs the pull request's own code; it
 # guards site consistency, not trust decisions (those are in validate.yml, with base-branch tools).
+# No paths filter: this is a required check, and a required check that never runs blocks the
+# pull request (WQ-10).
 on:
   pull_request:
-    paths: ['**.html', '**.js', '**.mjs', '**.json', '**.css', '**.md', 'docs/**', 'tools/**', 'tests/**', '.github/workflows/site.yml']
 
 permissions:
   contents: read

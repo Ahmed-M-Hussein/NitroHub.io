@@ -36,14 +36,18 @@ export function isEmpty(value) {
   return value === null || value === undefined || value === '' || value === false;
 }
 
-/** Counts derived from the generated catalogue. */
+/**
+ * Counts derived from the generated catalogue. Only official packs count, so the stated numbers
+ * match the guide's pack table and a community pack PR changes no page (WQ-8).
+ */
 export function deriveFacts(catalog) {
   if (!catalog || !Array.isArray(catalog.packs)) throw new Error('catalog.json must contain a "packs" array');
   const has = (p, platform) => Array.isArray(p.platforms) && p.platforms.includes(platform);
+  const official = catalog.packs.filter((p) => p.official !== false);
   return {
-    packCount: catalog.packs.length,
-    macPackCount: catalog.packs.filter((p) => has(p, 'mac')).length,
-    windowsPackCount: catalog.packs.filter((p) => has(p, 'windows')).length,
+    packCount: official.length,
+    macPackCount: official.filter((p) => has(p, 'mac')).length,
+    windowsPackCount: official.filter((p) => has(p, 'windows')).length,
   };
 }
 

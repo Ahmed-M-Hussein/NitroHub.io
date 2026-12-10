@@ -271,3 +271,11 @@ Source: [sprint-4-workflow-queue-test-report.md](../04-testing/sprint-4-workflow
 - After a clean rebase, the push step does not rebuild. If another pack change landed meanwhile, that merge queued its own catalog run, and that run rebuilds from the new tip.
 - Retry sleeps total at most 15 s, well inside the 10-minute job timeout.
 - A pack submitted only through the generator's upload button now fails "Site checks" until someone adds the guide row and the counts. This is intended: it fails on the PR, not on main. CONTRIBUTING says a maintainer adds them before merging.
+
+## Fix loop 3 (2026-12-11): WQ-8 to WQ-10
+
+- **WQ-8:** the derived pack counts (`tools/lib/facts.mjs`) include official packs only, so they match the guide table and a community pack PR needs no page change.
+- **WQ-9:** the catalog push step retries only when `main` has moved. A refusal with `main` unchanged fails at once and points to the branch-protection bypass. No rebase after the fifth attempt.
+- **WQ-10:** `validate.yml` and `site.yml` no longer have a `paths` filter, so both can be required checks. CONTRIBUTING names them `validate` and `site`.
+
+Tests: the full run had 428 tests, 421 pass, 3 skipped and 4 failures. Two failures were assertions on the removed `paths` filters (updated). Two were Windows `EPERM` errors while deleting the temporary browser profile in `tests/e2e/content.test.mjs` and `download.test.mjs`. All four files pass when re-run on their own; the full suite was not re-run after that, and the full run did not exit before its 540 s limit. All tool checks exit 0. WQ-4 still needs the maintainer. Done without the sprint-developer and qa-tester agents, so there is no independent re-test.

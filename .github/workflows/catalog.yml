@@ -65,9 +65,16 @@ jobs:
           git commit -q -m "Rebuild catalog.json"
           for attempt in 1 2 3 4 5; do
             if git -c "$header" push origin HEAD:main; then exit 0; fi
-            echo "Push rejected (attempt $attempt of 5): main moved. Rebasing onto origin/main."
-            sleep "$attempt"
             git -c "$header" fetch -q origin main
+            # If this commit already sits on the tip of main, a retry cannot help.
+            if git merge-base --is-ancestor origin/main HEAD; then
+              echo "::error::Push refused although main has not moved. See the git error above; check main's branch protection bypass (CONTRIBUTING.md, WQ-4) and the token's permissions."
+              exit 1
+            fi
+            echo "Push rejected (attempt $attempt of 5): main moved."
+            if [ "$attempt" = 5 ]; then break; fi
+            echo "Rebasing onto origin/main."
+            sleep "$attempt"
             if ! git rebase -q origin/main; then
               # catalog.json changed on main too: rebuild it from the new tip instead of failing.
               git rebase --abort

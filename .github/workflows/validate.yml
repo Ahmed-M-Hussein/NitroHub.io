@@ -17,9 +17,10 @@ name: Validate packs
 # regular file, so a pull request cannot point the gate at other files through symlinks.
 # A pull request can still edit this workflow file. .github/CODEOWNERS plus "Require review from
 # Code Owners" and required status checks on main (a GitHub setting) are the control for that.
+# No paths filter: this is a required check, and a required check that never runs blocks the
+# pull request (WQ-10).
 on:
   pull_request:
-    paths: ['packs/**', 'tools/**', 'pack-schema.js', '.github/**']
 
 permissions:
   contents: read

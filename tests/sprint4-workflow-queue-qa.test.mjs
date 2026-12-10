@@ -399,15 +399,15 @@ test('WQ-1 re-test: the retry works from a shallow (depth 1) checkout, as action
   assert.equal(git(origin, 'log', '--format=%s', '-3', 'main'), 'Rebuild catalog.json\ndocs2\ndocs1');
 });
 
-test('WQ-1 re-test: a push that is always refused stops after 5 attempts, exits 1, and never prints the raw token or stores it', () => {
+test('WQ-1 re-test: a push that is always refused stops at once, exits 1, and never prints the raw token or stores it', () => {
   const { runner, origin, git } = raceFixture();
   rejectAll(origin);
   writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
   const token = 'ghs_QAreTestToken0123456789';
   const r = runStepWith(pushScript(), runner, token);
   assert.equal(r.status, 1);
-  assert.equal((r.stdout.match(/Push rejected \(attempt \d of 5\)/g) ?? []).length, 5);
-  assert.match(r.stdout, /::error::Could not push the catalog\.json rebuild after 5 attempts/);
+  assert.equal((r.stderr.match(/\[remote rejected\]/g) ?? []).length, 1, 'pushed once');
+  assert.match(r.stdout, /::error::Push refused although main has not moved/);
   assert.equal((r.stdout + r.stderr).includes(token), false, 'raw token printed');
   // The base64 header value appears only in the ::add-mask:: command, which the runner hides.
   const b64 = Buffer.from(`x-access-token:${token}`).toString('base64');
@@ -416,7 +416,7 @@ test('WQ-1 re-test: a push that is always refused stops after 5 attempts, exits 
   assert.equal(git(origin, 'log', '-1', '--format=%s', 'main'), 'base', 'origin unchanged');
 });
 
-test('WQ-9: a permanent push refusal (protected branch, auth) is not reported as "main moved" and is not retried with a "re-run" hint', { todo: 'WQ-9' }, () => {
+test('WQ-9: a permanent push refusal (protected branch, auth) is not reported as "main moved" and is not retried with a "re-run" hint', () => {
   const { runner, origin } = raceFixture();
   rejectAll(origin);
   writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
@@ -424,6 +424,22 @@ test('WQ-9: a permanent push refusal (protected branch, auth) is not reported as
   assert.equal(r.status, 1);
   assert.doesNotMatch(r.stdout, /main moved/);
   assert.doesNotMatch(r.stdout, /re-run this workflow/);
+});
+
+test('WQ-9: when main moves before every push, the step stops after 5 attempts without a last rebase', () => {
+  const { runner, other, git } = raceFixture();
+  // A client-side hook lands a new commit on main just before each push from the runner.
+  const hook = join(runner, '.git', 'hooks', 'pre-push');
+  const dir = other.replaceAll('\\', '/');
+  writeFileSync(hook, '#!/bin/sh\nunset GIT_DIR GIT_WORK_TREE GIT_CONFIG_PARAMETERS\ncd "' + dir + '" && git commit -q --allow-empty -m moved && git push -q origin HEAD:main\n');
+  spawnSync('chmod', ['+x', hook]);
+  writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
+  const r = runStep(pushScript(), runner);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.equal((r.stdout.match(/Push rejected \(attempt \d of 5\)/g) ?? []).length, 5);
+  assert.equal((r.stdout.match(/Rebasing onto origin\/main/g) ?? []).length, 4);
+  assert.match(r.stdout, /::error::Could not push the catalog\.json rebuild after 5 attempts/);
+  assert.notEqual(git(other, 'log', '-1', '--format=%s'), 'Rebuild catalog.json');
 });
 
 test('WQ-5 re-test: renaming an official pack or changing its platforms in packs/ fails check-site on the PR, and the checks write nothing', () => {
@@ -447,7 +463,7 @@ test('WQ-5 re-test: renaming an official pack or changing its platforms in packs
   assert.match(r.err, /pack list shows "Keynote" on Mac, packs\/ has Windows, Mac/);
 });
 
-test('WQ-8: a community pack PR that follows CONTRIBUTING ("Community packs need neither") passes check-site, and the guide\'s "official packs" count matches its table', { todo: 'WQ-8' }, () => {
+test('WQ-8: a community pack PR that follows CONTRIBUTING ("Community packs need neither") passes check-site, and the guide\'s "official packs" count matches its table', () => {
   const { site } = packPr({ official: false });
   // No guide row and no sync-facts run, as CONTRIBUTING.md:180 says.
   const r = site.run('check-site.mjs');

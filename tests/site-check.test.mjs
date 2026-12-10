@@ -116,7 +116,7 @@ test('the CI workflow runs the site-consistency check on pull requests', () => {
   const yml = read('.github/workflows/site.yml');
   assert.match(yml, /node tools\/check-site\.mjs/);
   assert.match(yml, /timeout-minutes: 10/);
-  assert.match(yml, /'docs\/\*\*'/);
+  assert.doesNotMatch(yml, /^\s*paths:/m); // required check: runs on every PR (WQ-10)
 });
 
 // ---------------------------------------------------------------- Sprint 2 fix loop 1
