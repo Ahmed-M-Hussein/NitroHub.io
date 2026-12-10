@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { read } from './helpers.mjs';
 import { makeSite, repo } from './integration/site-copy.mjs';
 
@@ -230,7 +231,7 @@ function pushScript() {
 }
 
 /** Bare "origin" with main, plus a runner clone checked out at the tip (as actions/checkout ref: main). */
-function raceFixture() {
+function raceFixture({ shallow = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'nh-wq-'));
   cleanup.push(() => rmSync(dir, { recursive: true, force: true }));
   const git = (cwd, ...args) => {
@@ -247,7 +248,9 @@ function raceFixture() {
   mkdirSync(join(seed, 'tools'));
   writeFileSync(join(seed, 'tools', 'build-catalog.mjs'), "import { writeFileSync } from 'node:fs';\nwriteFileSync('catalog.json', '{\"packs\":[\"rebuilt\"]}\\n');\n");
   git(seed, 'add', '-A'); git(seed, 'commit', '-q', '-m', 'base'); git(seed, 'push', '-q', 'origin', 'HEAD:main');
-  git(dir, 'clone', '-q', origin, runner);
+  // actions/checkout fetches with depth 1 by default; { shallow: true } reproduces that (re-test, fix loop 2).
+  if (shallow) git(dir, 'clone', '-q', '--depth', '1', pathToFileURL(origin).href, runner);
+  else git(dir, 'clone', '-q', origin, runner);
   git(dir, 'clone', '-q', origin, other);
   return { dir, origin, runner, other, git };
 }
@@ -379,4 +382,80 @@ test('WQ-7: the guide pack-list check only requires official packs (a merged com
   const community = { ...catalog.packs[0], id: 'community-x', name: 'Community X', official: false };
   const errors = checkGuidePackList(read('docs/feature-guide.md'), { ...catalog, packs: [...catalog.packs, community] });
   assert.deepEqual(errors, []);
+});
+
+// ---------- Re-test after fix loop 2 (regression checks and new defects WQ-8, WQ-9) ----------
+
+const runStepWith = (script, cwd, token) => spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script], { cwd, encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: token } });
+const rejectAll = (origin) => { const hook = join(origin, 'hooks', 'pre-receive'); writeFileSync(hook, '#!/bin/sh\necho "protected branch" >&2\nexit 1\n'); spawnSync('chmod', ['+x', hook]); };
+
+test('WQ-1 re-test: the retry works from a shallow (depth 1) checkout, as actions/checkout makes', () => {
+  const { runner, other, origin, git } = raceFixture({ shallow: true });
+  writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
+  for (const n of [1, 2]) { writeFileSync(join(other, 'README.md'), `docs ${n}\n`); git(other, 'commit', '-q', '-am', `docs${n}`); }
+  git(other, 'push', '-q', 'origin', 'HEAD:main');
+  const r = runStep(pushScript(), runner);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(git(origin, 'log', '--format=%s', '-3', 'main'), 'Rebuild catalog.json\ndocs2\ndocs1');
+});
+
+test('WQ-1 re-test: a push that is always refused stops after 5 attempts, exits 1, and never prints the raw token or stores it', () => {
+  const { runner, origin, git } = raceFixture();
+  rejectAll(origin);
+  writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
+  const token = 'ghs_QAreTestToken0123456789';
+  const r = runStepWith(pushScript(), runner, token);
+  assert.equal(r.status, 1);
+  assert.equal((r.stdout.match(/Push rejected \(attempt \d of 5\)/g) ?? []).length, 5);
+  assert.match(r.stdout, /::error::Could not push the catalog\.json rebuild after 5 attempts/);
+  assert.equal((r.stdout + r.stderr).includes(token), false, 'raw token printed');
+  // The base64 header value appears only in the ::add-mask:: command, which the runner hides.
+  const b64 = Buffer.from(`x-access-token:${token}`).toString('base64');
+  assert.deepEqual((r.stdout + r.stderr).split('\n').filter((l) => l.includes(b64)), [`::add-mask::${b64}`]);
+  assert.equal(spawnSync('git', ['config', '--local', '--list'], { cwd: runner, encoding: 'utf8' }).stdout.includes(b64), false, 'token in .git/config');
+  assert.equal(git(origin, 'log', '-1', '--format=%s', 'main'), 'base', 'origin unchanged');
+});
+
+test('WQ-9: a permanent push refusal (protected branch, auth) is not reported as "main moved" and is not retried with a "re-run" hint', { todo: 'WQ-9' }, () => {
+  const { runner, origin } = raceFixture();
+  rejectAll(origin);
+  writeFileSync(join(runner, 'catalog.json'), '{"packs":[1]}\n');
+  const r = runStep(pushScript(), runner);
+  assert.equal(r.status, 1);
+  assert.doesNotMatch(r.stdout, /main moved/);
+  assert.doesNotMatch(r.stdout, /re-run this workflow/);
+});
+
+test('WQ-5 re-test: renaming an official pack or changing its platforms in packs/ fails check-site on the PR, and the checks write nothing', () => {
+  const site = makeSite({ packs: true });
+  cpSync(join(repo, 'assets'), join(site.dir, 'assets'), { recursive: true });
+  cleanup.push(() => site.remove());
+  const snapshot = () => ['catalog.json', 'docs/feature-guide.md', 'index.html', 'packs/keynote.meta.json'].map((f) => site.read(f)).join('\0');
+  assert.equal(site.run('check-site.mjs').code, 0);
+  const meta = JSON.parse(site.read('packs/keynote.meta.json'));
+  site.write('packs/keynote.meta.json', JSON.stringify({ ...meta, name: 'Apple Keynote' }, null, 2) + '\n');
+  const before = snapshot();
+  let r = site.run('check-site.mjs');
+  assert.equal(r.code, 1);
+  assert.match(r.err, /pack list names "Keynote", which is not an official pack in packs\//);
+  assert.match(r.err, /pack list is missing "Apple Keynote" \(keynote\) from packs\/; add the row: \| Apple Keynote \| Mac \|/);
+  assert.equal(site.run('sync-facts.mjs', '--check').code, 0);
+  assert.equal(snapshot(), before, 'check-site and sync-facts --check wrote nothing');
+  site.write('packs/keynote.meta.json', JSON.stringify({ ...meta, platforms: ['mac', 'windows'] }, null, 2) + '\n');
+  r = site.run('check-site.mjs');
+  assert.equal(r.code, 1);
+  assert.match(r.err, /pack list shows "Keynote" on Mac, packs\/ has Windows, Mac/);
+});
+
+test('WQ-8: a community pack PR that follows CONTRIBUTING ("Community packs need neither") passes check-site, and the guide\'s "official packs" count matches its table', { todo: 'WQ-8' }, () => {
+  const { site } = packPr({ official: false });
+  // No guide row and no sync-facts run, as CONTRIBUTING.md:180 says.
+  const r = site.run('check-site.mjs');
+  assert.equal(r.code, 0, r.all);
+  // And once the counts are synced, "<n> official packs" in the guide equals the table's official rows.
+  site.run('sync-facts.mjs');
+  const g = site.read('docs/feature-guide.md');
+  const stated = Number(g.match(/<span data-fact="packCount">(\d+)<\/span> official packs/)[1]);
+  const rows = g.split('<!-- pack-list:start -->')[1].split('<!-- pack-list:end -->')[0].split('\n').filter((l) => /^\| (?!Pack \||---)/.test(l)).length;
+  assert.equal(stated, rows);
 });

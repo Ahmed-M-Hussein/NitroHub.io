@@ -101,3 +101,69 @@
 **FAIL.** Area A (workflow/queue content) has no defects except WQ-6 (Low): anchors resolve, terms match, and every workflow/queue string is translated in FR and AR. Area B: catalog.yml does serialize catalog runs correctly (`group: catalog`, `cancel-in-progress: false`, checkout of the tip of main). But the push does not survive other commits landing on main (WQ-1). And the catalog bot conflicts with the site.yml guide check, which breaks the documented contributor flow (WQ-5, High).
 
 Back to sprint-developer: WQ-5 (must fix), WQ-1 and WQ-7 (should fix), WQ-4 (confirm the branch-protection setup and document a bypass or switch to a bot PR). WQ-2, WQ-3 and WQ-6 are Low and can ride along.
+
+## Re-test (fix loop 2)
+
+- Branch: `sprint/4`, HEAD `349e3ab` (fix commits `9500682`, `30f153f`, `deedabc`, `375efc8`, `39c1d87`; reviewed as `git diff 2549137..349e3ab`). Date: 2026-12-05.
+- Method: read every diff, re-ran the original repros, and ran new repros against the real push step (extracted from `catalog.yml`, run with `bash -eo pipefail` like GitHub's run shell) and against site copies with `packs/`. No production code changed. Nothing committed.
+- New tests (in `tests/sprint4-workflow-queue-qa.test.mjs`): `raceFixture({ shallow })` option, plus 5 tests: `WQ-1 re-test` (shallow clone; permanent refusal), `WQ-5 re-test` (rename, platform change, no writes), `WQ-8` (todo), `WQ-9` (todo).
+
+### Per-defect status
+
+| Defect | Status | Evidence |
+|---|---|---|
+| WQ-1 (Medium) push has no fetch/rebase/retry | **Resolved** | Original repro passes. Also checked: (a) from a depth-1 clone (what `actions/checkout` makes) with two commits landing on main, the step fetches, rebases and pushes on top (new test); (b) rebase conflict on catalog.json: rebase is aborted, reset to `origin/main`, rebuilt, committed and pushed (existing test), and when the rebuild on the new tip is already current it exits 0 without an empty commit (manual repro); no rebase is left in progress; (c) a push refused twice then accepted succeeds on attempt 3; (d) a push that is always refused stops after exactly 5 attempts with `::error::` and exit 1, origin unchanged (new test). Token: `persist-credentials: false`; the token is only in the `-c http.https://github.com/.extraheader` argument of `push` and `fetch` (both use `$header`); `git config --local` holds no credential; the raw token never appears in stdout/stderr, and the base64 header value appears only in the `::add-mask::` command (new test). The loop is bounded (5 attempts, at most 15 s of sleeps, well inside the 10 min timeout). See WQ-9 for a Low issue with how it handles a permanent refusal. |
+| WQ-2 (Low) header comment | **Resolved** | `catalog.yml:6-13` now describes one pending run per group, superseded pending runs, and the push retry. Matches GitHub's documented behaviour. |
+| WQ-3 (Low) trigger paths | **Resolved** | `paths` now has `tools/lib/**`; the test walks build-catalog's imports transitively and every one is covered. `docs/` is still not a trigger. |
+| WQ-4 (Medium) bot push vs branch protection | **Needs maintainer** | Documented in `CONTRIBUTING.md:98-109` and `catalog.yml:19-22`. Cannot be verified locally: GitHub repository settings (rulesets, bypass list, plan) are not visible from the working tree. The documentation is reasonable and includes a fallback (GitHub App / deploy key / bot PR) for when the Actions app cannot be added to a bypass list. One inaccuracy in the setup steps is raised as WQ-10. |
+| WQ-5 (High) CONTRIBUTING flow breaks site.yml | **Resolved** | check-site and sync-facts now read `packs/` through `sourceCatalog()` (built in memory). Verified: added pack (row + counts needed, named in the message), removed pack (stale row named), renamed pack (old row "not an official pack in packs/", new row "missing ... add the row"), platform change ("shows ... on Mac, packs/ has Windows, Mac"); a stale `catalog.json` does not matter; after the bot rebuild the next PR stays green; `sourceCatalog()` output equals the committed `catalog.json`. No writes: a hash of the whole site copy is unchanged after `check-site` and `sync-facts --check`; on the real repo `git status` shows no tracked change after all tool checks. Failure mode: unreadable pack sources (`packs/tags.json` invalid) fail both check-site (`packs/: cannot read the pack sources ...`) and sync-facts, with no silent fallback to `catalog.json`. site.yml's path filter (`**.json`) does run on pack PRs. CONTRIBUTING:92 and :178/:180 now agree for official packs. Community packs are excluded from the table, but not from the stamped counts: see WQ-8. |
+| WQ-6 (Low) feature map link | **Resolved** | `docs/feature-guide.md:5` links `../index.html#map`; `index.html` has `id="map"`. |
+| WQ-7 (Medium) community packs required in the table | **Resolved** | `officialPacks()` filters `official !== false`; build-catalog writes `official: m.official === true`, so a meta without `official: true` is a community pack in both paths. A community pack is neither required nor accepted in the table. Side effect raised as WQ-8. |
+
+### Exploratory notes (no defect)
+
+- A pack file with invalid JSON is still listed by `sourceCatalog()` (its entry comes from the meta file), so check-site does not report it; validate.yml's gate does. Acceptable: check-site is not the pack gate.
+- If `packs` exists but is a regular file, `sourceCatalog()` returns null and check-site silently checks against `catalog.json`. The pack gate rejects that tree (`packsFolderProblems`), so this is not raised.
+- check-site now builds the catalogue twice (pack list and sync-facts). Each build is well under a second on 61 packs.
+- On Windows the conflict path leaves catalog.json shown as modified in `git status` because of the machine's `core.autocrlf`; on the Linux runner this does not occur. Not a defect.
+
+### New defects
+
+#### WQ-8: community packs count toward the stamped "official packs" counts, so CONTRIBUTING's "Community packs need neither" is wrong and the guide's count disagrees with its table
+- Severity: Medium
+- Story: US-46 (with US-2 facts); introduced by the WQ-5/WQ-7 fixes together.
+- Files: `CONTRIBUTING.md:180` ("Community packs need neither"); `tools/lib/facts.mjs:44-46` (`packCount`, `macPackCount`, `windowsPackCount` count every pack); `docs/feature-guide.md:246` ("`packCount` official packs ..., `macPackCount` of them with Mac support"); `tools/lib/guide-packs.mjs:53` (table is official-only).
+- Steps to reproduce: `node --test --test-name-pattern=WQ-8 tests/sprint4-workflow-queue-qa.test.mjs`. Or in a site copy with `packs/`: add a valid pack whose meta has `official: false` (it passes `build-catalog --validate`, 62 packs), add no guide row, do not run sync-facts, run `node tools/check-site.mjs`.
+- Expected: as CONTRIBUTING says, a community pack PR needs neither a guide row nor a counts update, and the guide's "N official packs, M of them with Mac support" equals the official rows of its table.
+- Actual: check-site exits 1: `index.html:270: data-fact "packCount" (text) shows "61", expected "62"`, `docs/feature-guide.md:246: ... "packCount" ... expected "62"` and `"macPackCount" ... "37", expected "38"`. After running sync-facts the guide says "62 official packs, 38 of them with Mac support" while the table lists 61 official packs (37 Mac). Before WQ-7 the table and the counts used the same set; now they differ. Latent today (all 61 packs are official), but the first community pack makes either CI red for a contributor following CONTRIBUTING, or the guide's claim false.
+- Fix direction (for the developer): either derive separate official counts for the guide sentence (or count official packs only where the text says "official"), or change CONTRIBUTING:180 to say community packs need `sync-facts` too and reword guide:246.
+
+#### WQ-9: the push retry treats every refusal as "main moved" and tells the user to re-run
+- Severity: Low
+- Story: CI (catalog.yml, WQ-1 fix)
+- File: `.github/workflows/catalog.yml:66-84`
+- Steps to reproduce: `node --test --test-name-pattern=WQ-9 tests/sprint4-workflow-queue-qa.test.mjs` (origin with a pre-receive hook that always refuses, standing in for a protected branch without bypass, the WQ-4 case).
+- Expected: a refusal that is not a non-fast-forward (protected branch, missing permission) fails at once with a message naming the cause, and the final attempt does not sleep/fetch/rebase before giving up.
+- Actual: five attempts, each logged as `Push rejected (attempt n of 5): main moved. Rebasing onto origin/main.`, about 15 s of sleeps, a fetch and rebase after the last attempt too, then `Could not push ... re-run this workflow`, which cannot help when protection refuses the push. The git error lines above each message do show the real cause, so the impact is a misleading log, not a wrong outcome.
+
+#### WQ-10: the WQ-4 setup steps name the required status checks by workflow name and require path-filtered checks
+- Severity: Low (maintainer guidance; cannot be verified locally)
+- Story: CI (WQ-4 documentation)
+- File: `CONTRIBUTING.md:104`; `.github/workflows/validate.yml:20-21,28`; `.github/workflows/site.yml:9-10,16`
+- Steps to reproduce: follow step 1 of "Catalogue rebuild and branch protection": require status checks "Validate packs" and "Site checks" on `main`.
+- Expected: the steps name the check contexts GitHub lists for a required check, and do not block pull requests that never trigger those workflows.
+- Actual: the jobs have no `name:`, so the check contexts are the job ids `validate` and `site` ("Validate packs" and "Site checks" are the workflow names). Both workflows are path-filtered (`validate.yml` only for `packs/**`, `tools/**`, `pack-schema.js`, `.github/**`); GitHub documents that a required check whose workflow is skipped by a path filter stays "Expected / Pending" and blocks the merge. Requiring `validate` as written would block every docs-only or site-only pull request.
+
+### Test counts and tool checks
+
+- Full suite (`node --test "tests/**/*.test.mjs"`), before my tests: 416 tests, 413 pass, 0 fail, 3 skipped (SEC-9/SEC-10 file symlinks on Windows), 0 todo. Exit 0.
+- Full suite with my tests: 421 tests, 416 pass, 0 fail, 3 skipped, 2 todo (WQ-8, WQ-9). Exit 0.
+- `tests/sprint4-workflow-queue-qa.test.mjs`: 29 tests, 27 pass, 0 fail, 2 todo (WQ-8, WQ-9).
+- Coverage (`--experimental-test-coverage`, tests excluded): 98.51% lines, 93.18% branches, 98.56% functions (Sprint 4 DoD baseline 98.6% lines). Changed files: build-catalog.mjs 100% lines, guide-packs.mjs 100%, check-site.mjs 93.3%, sync-facts.mjs 90.0% (uncovered lines are not in the fix-loop changes).
+- Tool checks, all exit 0: `check-site` (15 accepted release-blocker warnings), `sync-facts --check`, `sync-layout --check`, `build-catalog --check` and `--validate` (61 packs), `icon-coverage` (rewrote `docs/control-icon-coverage.json` with no change), `check-pack-changes --base main`. No tracked file changed.
+
+### Verdict (fix loop 2)
+
+**PASS.** WQ-1, WQ-2, WQ-3, WQ-5, WQ-6 and WQ-7 are resolved; WQ-5 (the only High) is fixed at the source, and the fix holds for added, removed and renamed packs and for platform changes. WQ-4 needs the maintainer: GitHub settings cannot be checked locally. No Critical or High defects are open. New: WQ-8 (Medium, a regression from the WQ-5/WQ-7 fixes that is latent until the first community pack), WQ-9 (Low) and WQ-10 (Low).
+
+Back to sprint-developer (should fix, not release-blocking): WQ-8 before the first community pack is merged; WQ-9 and WQ-10 can ride along. Maintainer: confirm WQ-4 (bypass list) and set the required checks as WQ-10 describes.

@@ -1,1 +1,5 @@
 __pycache__/
+
+# Local video tooling and renders (too large for the repository)
+.video-tools/
+output/
