@@ -3,7 +3,7 @@ NDI18N.extend({
   fr: {
     "x.sections": "Sections", "x.menu": "Menu", "x.top": "Retour en haut",
     "x.nav.home": "Accueil", "x.nav.features": "Fonctionnalités", "x.nav.work": "Pour votre travail", "x.nav.devices": "Vos appareils", "x.nav.start": "Commencer", "x.nav.packs": "Packs", "x.nav.faq": "FAQ",
-    "x.eyebrow": "Tapez. Boostez. Terminé.", "x.h1a": "Moins de corvées.", "x.h1b": "Plus", "x.h1c": "d'élan.",
+    "x.eyebrow": "Guide des fonctionnalités", "x.h1a": "Composez votre pupitre", "x.h1b": "selon", "x.h1c": "vos habitudes.",
     "x.lede": "Gardez vos outils du quotidien à portée de main. NitroHub transforme votre iPhone, iPad, téléphone ou tablette Android en console de contrôle personnelle pour Mac et Windows : lancez des applis, exécutez des routines, pilotez votre espace de travail et partagez des fichiers depuis un seul endroit.",
     "x.find": "Trouver votre configuration →", "x.explore": "Découvrir les fonctions",
     "x.s1b": "Un tap", "x.s1s": "pour les actions du quotidien", "x.s2b": "À votre façon", "x.s2s": "dispositions personnelles", "x.s3b": "Mac + PC", "x.s3s": "un seul espace de travail",
@@ -71,7 +71,7 @@ NDI18N.extend({
   ar: {
     "x.sections": "الأقسام", "x.menu": "القائمة", "x.top": "العودة للأعلى",
     "x.nav.home": "الرئيسية", "x.nav.features": "المزايا", "x.nav.work": "لعملك", "x.nav.devices": "أجهزتك", "x.nav.start": "ابدأ", "x.nav.packs": "الحزم", "x.nav.faq": "الأسئلة الشائعة",
-    "x.eyebrow": "المس. عزّز. انتهى.", "x.h1a": "عمل أقل.", "x.h1b": "زخم", "x.h1c": "أكبر.",
+    "x.eyebrow": "دليل الميزات", "x.h1a": "صمّم لوحة تحكمك", "x.h1b": "بما يناسب", "x.h1c": "طريقة عملك.",
     "x.lede": "اجعل أدواتك اليومية في متناول يدك. يحوّل NitroHub جهاز iPhone أو iPad أو هاتف Android أو جهاز Android اللوحي إلى لوحة تحكم شخصية لـ Mac وWindows: شغّل التطبيقات ونفّذ الروتين وتحكّم بمساحة عملك وشارك الملفات من مكان واحد.",
     "x.find": "اعثر على إعدادك ←", "x.explore": "استكشف المزايا",
     "x.s1b": "لمسة واحدة", "x.s1s": "للإجراءات اليومية", "x.s2b": "على طريقتك", "x.s2s": "تخطيطات شخصية", "x.s3b": "Mac + PC", "x.s3s": "مساحة عمل واحدة",

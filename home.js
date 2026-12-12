@@ -68,13 +68,9 @@
     if (sel) img.alt = window.NDI18N.t(sel.dataset.altkey);
   });
 
-  // Packs from the generated catalog. Falls back silently to the static marquee.
+  // Packs from the generated catalog.
   fetch("catalog.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((c) => {
     const packs = c.packs;
-    const track = $("#marqueeTrack");
-    const names = packs.map((p) => p.name);
-    track.replaceChildren(...names.concat(names).map((n) => { const s = document.createElement("span"); s.textContent = n; return s; }));
-
     const pick = ["vscode", "figma", "photoshop", "obs", "slack", "notion", "blender", "spotify"];
     const chosen = pick.map((id) => packs.find((p) => p.id === id)).filter(Boolean);
     for (const p of packs) if (chosen.length < 8 && !chosen.includes(p)) chosen.push(p);
