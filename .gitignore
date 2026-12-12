@@ -1,4 +1,5 @@
 __pycache__/
+docs/
 
 # Local video tooling and renders (too large for the repository)
 .video-tools/
