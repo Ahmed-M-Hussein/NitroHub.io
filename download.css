@@ -1,12 +1,21 @@
 /* Download page (US-6). Builds on the tokens, nav, buttons and cards in styles.css. */
-.dl-hero { padding: 120px 0 12px; background: radial-gradient(900px 360px at 85% -10%, var(--accent-soft), transparent 70%); }
-.dl-hero h1 { margin: 12px 0; }
+.dl-hero { padding: 108px 0 8px; background: radial-gradient(900px 360px at 85% -10%, var(--accent-soft), transparent 70%); }
+.dl-hero h1 { margin: 12px 0; font-size: clamp(32px, 4vw, 54px); text-wrap: balance; }
+.dl-hero .lede { max-width: 58ch; margin-bottom: 12px; }
 .dl-body { padding: 24px 0 72px; }
 .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 .dl-card { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 84px; }
 .dl-card h3 { margin: 0; }
 .dl-card p { margin: 0; color: var(--muted); }
 .dl-card .btn { margin-top: auto; align-self: flex-start; }
+.dl-card .dl-status { align-self: flex-start; margin-top: auto; padding: 6px 12px; border-radius: 8px; background: var(--surface2); font-size: 14px; font-weight: 600; }
+.dl-card .btn:not([hidden]) + .dl-status { display: none; }
+.dl-grid:has(#ios:not([hidden]), #android:not([hidden])) ~ .dl-mobile-status { display: none; }
+.dl-guide { display: inline-block; margin-top: 20px; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .dl-card { animation: dl-appear .2s ease-out; }
+  @keyframes dl-appear { from { opacity: .65; transform: translateY(4px); } }
+}
 .dl-card:target { border-color: var(--accent); }
 .dl-version { font-size: 14px; }
 .dl-body .hint { margin-top: 18px; }

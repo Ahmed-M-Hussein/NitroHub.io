@@ -62,10 +62,9 @@
     $("#count").textContent = `${list.length} ${list.length === 1 ? "pack" : "packs"}`;
     $("#empty").hidden = list.length > 0;
     const grid = $("#grid");
-    grid.replaceChildren(...list.map((pack, n) => {
+    grid.replaceChildren(...list.map((pack) => {
       const card = el("button", "mp-card");
       card.type = "button";
-      card.style.animationDelay = `${Math.min(n, 12) * 25}ms`;
       card.setAttribute("aria-label", `${pack.name}, ${pack.items} controls. Open details`);
       const top = el("div", "mp-top");
       const b = el("div", "mp-badge"); badge(b, pack);
@@ -133,7 +132,7 @@
     const dl = $("#dDownload");
     dl.href = pack.file;
     dl.download = `${pack.id}.nitrohub-pack.json`;
-    $("#dNote").textContent = "Install opens the NitroHub app on this computer and asks you to confirm before anything is created. Version 2 packs require an updated NitroHub agent. Otherwise download the file and use Import pack in the app.";
+    $("#dNote").textContent = "Confirm the install in NitroHub on your computer. For a manual install, download the file and choose Import pack in the app. Version 2 packs require an updated NitroHub agent.";
     if (!d.open) d.showModal();
     try {
       const res = await fetch(pack.file);
@@ -154,7 +153,11 @@
       const b = el("button", "", c);
       b.type = "button";
       b.setAttribute("aria-pressed", String(c === state.category));
-      b.addEventListener("click", () => { state.category = c; chips(); render(); });
+      b.addEventListener("click", () => {
+        state.category = c;
+        for (const chip of host.children) chip.setAttribute("aria-pressed", String(chip === b));
+        render();
+      });
       return b;
     }));
   }

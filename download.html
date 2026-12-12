@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download NitroHub — mobile app and Mac and Windows companions</title>
-  <meta name="description" content="Download NitroHub: the mobile app for your phone or tablet, and the companion app for each Mac or Windows PC you want to control.">
+  <meta name="description" content="Check installer availability for NitroHub on mobile, Mac and Windows, and find the guide to pairing your devices.">
   <meta name="theme-color" content="#0b0e14">
   <link rel="icon" href="assets/appIcon.png">
   <link rel="stylesheet" href="styles.css">
@@ -38,8 +38,8 @@
   <section class="dl-hero">
     <div class="wrap">
       <span class="eyebrow" data-i18n="dl.eyebrow">Download</span>
-      <h1 data-i18n="dl.h1">Get NitroHub for your devices.</h1>
-      <p class="lede" data-i18n="dl.lede">NitroHub has two parts: the mobile app on your phone or tablet, and the companion app on each computer you want to control. Choose your device below; each button opens the official download.</p>
+      <h1 data-i18n="dl.h1">Set up NitroHub on your devices</h1>
+      <p class="lede" data-i18n="dl.lede">Use your phone or tablet as the control deck. Install the companion on each Mac or Windows PC you want to pair.</p>
     </div>
   </section>
 
@@ -64,20 +64,24 @@
         <article class="card dl-card" id="mac">
           <span class="eyebrow" data-i18n="dl.desktop">Companion app</span>
           <h3 data-i18n="dl.mac.t">Mac</h3>
-          <p data-i18n="dl.mac.p">The menu bar companion for macOS. Install it on each Mac you want to control.</p>
+          <p data-i18n="dl.mac.p">Open the companion from the menu bar to pair your Mac.</p>
           <p class="dl-version" data-fact-require="macVersion macReleaseDate" hidden><span data-i18n="dl.version">Version</span> <span data-fact="macVersion" hidden></span> · <span data-i18n="dl.released">released</span> <span data-fact="macReleaseDate" hidden></span></p>
-          <a class="btn primary" href="https://github.com/Ahmed-M-Hussein/NitroDeck/releases" data-fact-href="releasesUrl" rel="noopener" data-i18n="dl.mac.cta">Download for Mac from GitHub Releases</a>
+          <a class="btn primary" data-fact-require="releasesUrlConfirmed" href="https://github.com/Ahmed-M-Hussein/NitroDeck/releases" data-fact-href="releasesUrl" rel="noopener" data-i18n="dl.mac.cta" hidden>Get the Mac installer</a>
+          <p class="dl-status">Public Mac installer unavailable</p>
         </article>
 
         <article class="card dl-card" id="windows">
           <span class="eyebrow" data-i18n="dl.desktop">Companion app</span>
           <h3 data-i18n="dl.win.t">Windows</h3>
-          <p data-i18n="dl.win.p">The tray companion for Windows. Install it on each Windows PC you want to control.</p>
+          <p data-i18n="dl.win.p">Open the companion from the system tray to pair your PC.</p>
           <p class="dl-version" data-fact-require="windowsVersion windowsReleaseDate" hidden><span data-i18n="dl.version">Version</span> <span data-fact="windowsVersion" hidden></span> · <span data-i18n="dl.released">released</span> <span data-fact="windowsReleaseDate" hidden></span></p>
-          <a class="btn primary" href="https://github.com/Ahmed-M-Hussein/NitroDeck/releases" data-fact-href="releasesUrl" rel="noopener" data-i18n="dl.win.cta">Download for Windows from GitHub Releases</a>
+          <a class="btn primary" data-fact-require="releasesUrlConfirmed" href="https://github.com/Ahmed-M-Hussein/NitroDeck/releases" data-fact-href="releasesUrl" rel="noopener" data-i18n="dl.win.cta" hidden>Get the Windows installer</a>
+          <p class="dl-status">Public Windows installer unavailable</p>
         </article>
       </div>
-      <p class="hint" data-i18n="dl.hint">On GitHub Releases, open the latest release and download the file for your computer from its Assets list.</p>
+      <p class="hint" data-fact-require="releasesUrlConfirmed releasesUrl" data-i18n="dl.hint" hidden>On GitHub Releases, open the latest release and download the file for your computer from its Assets list.</p>
+      <p class="dl-mobile-status hint">Mobile download links are unavailable.</p>
+      <a class="dl-guide" href="features.html#start">Read the setup guide →</a>
     </div>
   </section>
 </main>

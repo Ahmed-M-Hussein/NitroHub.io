@@ -155,6 +155,7 @@
         if (!item.items.length) problems.push(`${where} is empty. Add a shortcut or remove it.`);
         return { type: "group", icon: item.icon, label, items: item.items.map((c, n) => convert(c, `${label || "Group"}, shortcut ${n + 1}`)) };
       }
+      if (item.type !== "shortcut") return { ...item, label };
       if (!item.keys.key) problems.push(`${where} needs a key.`);
       return { ...item, type: "shortcut", icon: item.icon, label, keys: { mods: [...item.keys.mods], key: item.keys.key } };
     };
@@ -184,18 +185,18 @@
       host.append(t);
     });
     if (!out.pack.items.length) host.append(el("span", "mp-sub", "Your tiles appear here."));
-    $("#count").textContent = `${primaryCount(out.pack.items)} controls`;
+    const count = primaryCount(out.pack.items);
+    $("#count").textContent = `${count} ${count === 1 ? "control" : "controls"}`;
     const list = $("#problems");
-    list.replaceChildren(...(out.problems.length ? out.problems.map((p) => el("li", "", p)) : [Object.assign(el("li", "ok", "Everything checks out. Ready to submit."))]));
+    list.replaceChildren(...(out.problems.length ? out.problems.map((p) => el("li", "", p)) : [Object.assign(el("li", "ok", "Your pack is ready to download."))]));
     const ok = out.problems.length === 0;
     for (const b of [$("#dlPack"), $("#dlMeta"), $("#copy")]) b.disabled = !ok;
     const pr = $("#pr");
     pr.setAttribute("aria-disabled", String(!ok));
     pr.href = ok ? `${REPO}/upload/main/packs` : "#";
-    pr.textContent = "Upload both files on GitHub";
     $("#prNote").textContent = ok
       ? "1. Download both files. 2. Click the GitHub button and drop them in. 3. Choose “Create a new branch and start a pull request”. The catalog updates after it is merged."
-      : "Fix the items above to enable submitting.";
+      : "Resolve the items above to download or share your pack.";
     $("#packName").textContent = `packs/${out.id || "your-id"}.nitrohub-pack.json`;
     $("#metaName").textContent = `packs/${out.id || "your-id"}.meta.json`;
     $("#packJson").textContent = out.json;

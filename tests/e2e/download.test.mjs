@@ -8,6 +8,7 @@ import { launch, serve, skipE2E } from './cdp.mjs';
 import { makeSite, repo } from '../integration/site-copy.mjs';
 
 const CONFIGURED = {
+  releasesUrlConfirmed: true,
   appStoreUrl: 'https://apps.apple.com/app/nitrohub/id1234567890',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=io.nitrohub.app',
   macVersion: '1.8.0', macReleaseDate: '2026-11-20',
@@ -73,12 +74,14 @@ test('US-6 Scenario: Store URL not yet configured (committed site: no App Store 
   await p.goto(live.url + 'download.html');
   const s = await p.run(() => ({
     shown: [...document.querySelectorAll('.dl-card')].filter((c) => c.offsetParent !== null).map((c) => c.id),
+    unavailable: [...document.querySelectorAll('.dl-status')].filter((el) => el.offsetParent).length,
+    publicDesktopLinks: [...document.querySelectorAll('#mac a, #windows a')].filter((el) => el.offsetParent).length,
     storeLinks: [...document.querySelectorAll('a')].filter((a) => /apps\.apple\.com|play\.google\.com/.test(a.href)).length,
     storeText: /App Store|Google Play/.test(document.body.innerText),
     versionText: /Version/.test(document.body.innerText),
     deadLinks: [...document.querySelectorAll('a')].filter((a) => a.offsetParent !== null && !a.getAttribute('href')).length,
   }));
-  assert.deepEqual(s, { shown: ['mac', 'windows'], storeLinks: 0, storeText: false, versionText: false, deadLinks: 0 });
+  assert.deepEqual(s, { shown: ['mac', 'windows'], unavailable: 2, publicDesktopLinks: 0, storeLinks: 0, storeText: false, versionText: false, deadLinks: 0 });
   await p.close();
   const r = makeSite();
   try { assert.match(r.run('sync-facts.mjs', '--check').err, /Release blocker: App Store URL missing/); } finally { r.remove(); }

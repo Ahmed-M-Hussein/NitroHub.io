@@ -39,8 +39,8 @@
   <section class="mp-hero">
     <div class="wrap">
       <span class="eyebrow">Pack generator</span>
-      <h1>Build a pack for <span class="grad">any app.</span></h1>
-      <p class="lede">Add shortcuts and groups, watch the deck take shape, then download the files or open a pull request. Everything runs in your browser. Nothing is uploaded until you choose to submit.</p>
+      <h1>Build your own <span class="grad">control pack</span></h1>
+      <p class="lede">Name your pack, add controls and preview the tiles as you go. Download the files when you’re ready. Your edits stay in this browser until you share them.</p>
     </div>
   </section>
 
@@ -51,12 +51,12 @@
           <h2>1. About the pack</h2>
           <div class="gen-fields">
             <label>App or pack name<input id="name" maxlength="60" placeholder="Affinity Photo" autocomplete="off"></label>
-            <label>Pack id<input id="id" maxlength="48" placeholder="affinity-photo" autocomplete="off" spellcheck="false"></label>
+            <label>Pack ID<input id="id" maxlength="48" placeholder="affinity-photo" autocomplete="off" spellcheck="false"></label>
             <label class="wide">Short description<input id="desc" maxlength="200" placeholder="Layers, selections and view shortcuts." autocomplete="off"></label>
             <label>Category<select id="cat"></select></label>
             <label>Colour<input id="color" type="color" value="#365f9a"></label>
-            <label>Your GitHub name<input id="author" maxlength="60" placeholder="your-github-name" autocomplete="off"></label>
-            <label>Name of the app to launch<input id="appName" maxlength="120" placeholder="Same as above, or leave empty" autocomplete="off"></label>
+            <label>GitHub username<input id="author" maxlength="60" placeholder="your-github-name" autocomplete="off"></label>
+            <label>App to launch (optional)<input id="appName" maxlength="120" placeholder="e.g. Affinity Photo" autocomplete="off"></label>
             <fieldset class="wide"><legend>Works on</legend>
               <label class="inline"><input type="checkbox" id="pMac" checked> Mac</label>
               <label class="inline"><input type="checkbox" id="pWin" checked> Windows</label>
@@ -83,17 +83,17 @@
           <p class="gen-count" id="count" role="status" aria-live="polite"></p>
         </div>
         <div class="gen-card">
-          <h2>3. Check and submit</h2>
+          <h2>3. Review and export</h2>
           <ul class="gen-problems" id="problems" aria-live="polite"></ul>
           <div class="mp-actions">
             <button type="button" class="btn primary" id="dlPack">Download pack file</button>
             <button type="button" class="btn" id="dlMeta">Download details file</button>
           </div>
           <div class="mp-actions">
-            <a class="btn" id="pr" href="#" target="_blank" rel="noopener">Open pull request on GitHub</a>
+            <a class="btn" id="pr" href="#" target="_blank" rel="noopener">Upload both files on GitHub</a>
             <button type="button" class="btn" id="copy">Copy pack JSON</button>
           </div>
-          <p class="mp-note" id="prNote">Complete the form to enable submitting.</p>
+          <p class="mp-note" id="prNote">Complete the required fields to export your pack.</p>
           <details class="gen-details"><summary>Show the files</summary>
             <h3 class="mp-h3"><code id="packName">pack</code></h3>
             <pre id="packJson" class="gen-code"></pre>
