@@ -1,10 +1,22 @@
 // US-22: Terms and Conditions page and trademark notice.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
 import { read, pages, textOf } from './helpers.mjs';
 
 const text = textOf(read('terms.html'));
 const config = JSON.parse(read('tools/layout.json'));
+
+test('Terms have French and Arabic text for every marked passage', () => {
+  let translations;
+  runInNewContext(read('i18n-terms.js'), { NDI18N: { extend: (dicts) => { translations = dicts; } } });
+  const keys = [...read('terms.html').matchAll(/data-i18n="(terms\.[^"]+)"/g)].map((match) => match[1]);
+  keys.push('termsMeta.title', 'termsMeta.desc');
+  for (const lang of ['fr', 'ar']) {
+    for (const key of keys) assert.ok(translations[lang][key], `${lang}: ${key}`);
+  }
+  assert.match(read('terms.html'), /<script src="i18n\.js"><\/script><script src="i18n-terms\.js"><\/script>/);
+});
 
 test('Scenario: Terms state free and closed source', () => {
   assert.match(text, /NitroHub is free to use\. It is closed-source software\./);
