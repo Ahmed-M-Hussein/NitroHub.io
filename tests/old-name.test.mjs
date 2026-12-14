@@ -27,9 +27,14 @@ test('Scenario: Release link pending OI-1', () => {
   const entry = allowedBy(facts.releasesUrl, 'site-facts.json', allowlist);
   assert.ok(entry, 'the releases URL is on the allowlist');
   if (facts.releasesUrlConfirmed !== true) assert.equal(entry.status, 'pending OI-1');
-  // Every link that targets a releases page is bound to the one configured URL.
+  // Every link that targets a releases page is bound to the one configured URL. The Mac installer
+  // is the exception: it links straight to its file through the macDownloadUrl fact.
   for (const page of pages()) {
     for (const m of read(page).matchAll(/<a\b[^>]*>/g)) {
+      if (/data-fact-href="macDownloadUrl"/.test(m[0])) {
+        if (!/\shidden\b/.test(m[0])) assert.ok(m[0].includes(`href="${facts.macDownloadUrl}"`), `${page}: Mac installer link uses the configured URL`);
+        continue;
+      }
       if (/\/releases\b/.test(m[0])) {
         assert.match(m[0], /data-fact-href="releasesUrl"/, `${page}: releases link must be bound to the releasesUrl fact`);
         if (!/\shidden\b/.test(m[0])) assert.ok(m[0].includes(`href="${facts.releasesUrl}"`), `${page}: link uses the configured URL`);

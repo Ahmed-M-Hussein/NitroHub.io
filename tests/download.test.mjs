@@ -13,7 +13,7 @@ const ctaOf = (html) => html.match(/<a\b[^>]*class="btn primary"[^>]*>/)[0];
 const TARGETS = [
   { target: 'iPhone/iPad', id: 'ios', fact: 'appStoreUrl' },
   { target: 'Android', id: 'android', fact: 'googlePlayUrl' },
-  { target: 'Mac', id: 'mac', fact: 'releasesUrl' },
+  { target: 'Mac', id: 'mac', fact: 'macDownloadUrl' },
   { target: 'Windows', id: 'windows', fact: 'releasesUrl' },
 ];
 
