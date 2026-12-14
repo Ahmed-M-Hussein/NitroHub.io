@@ -66,13 +66,15 @@ test('US-1 Scenario: Release link pending OI-1 (every Download / releases link l
       .map((a) => ({ text: a.textContent.trim(), href: a.href })));
     await p.close();
     for (const l of links) {
-      const ok = l.href === new URL('download.html', server.url).href || l.href === facts.releasesUrl;
-      assert.ok(ok, `${page}: "${l.text}" goes to ${l.href}, not the download page or the configured releases URL`);
+      const ok = l.href === new URL('download.html', server.url).href || l.href === facts.releasesUrl || (facts.macDownloadUrl && l.href === facts.macDownloadUrl);
+      assert.ok(ok, `${page}: "${l.text}" goes to ${l.href}, not the download page, the configured releases URL or the Mac installer URL`);
       seen.add(l.href);
     }
   }
-  // The download page itself sends Mac and Windows visitors to the configured releases URL.
-  assert.ok(seen.has(facts.releasesUrl), 'the releases URL is reachable');
+  // The download page sends Windows visitors to the configured releases URL once it is confirmed,
+  // and Mac visitors straight to the Mac installer once its URL is set.
+  if (facts.releasesUrlConfirmed === true) assert.ok(seen.has(facts.releasesUrl), 'the releases URL is reachable');
+  if (facts.macDownloadUrl) assert.ok(seen.has(facts.macDownloadUrl), 'the Mac installer URL is reachable');
   assert.ok(seen.has(new URL('download.html', server.url).href), 'Download links reach the download page');
 });
 
