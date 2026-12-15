@@ -25,6 +25,11 @@ test('Scenario: Support buttons open GitHub Issues in the site repository', () =
   assert.ok(html.includes(`<a class="btn" href="${repo}/issues" rel="noopener" data-i18n="support.browse">`));
 });
 
+test('Support page loads the theme script so the theme button works', () => {
+  assert.match(html, /<script src="download\.js"><\/script>/);
+  assert.match(read('download.js'), /getElementById\("themeBtn"\)/);
+});
+
 test('Support page warns that issues are public', () => {
   assert.match(textOf(html), /Issues are public\. Do not include passwords, keys, personal information/);
 });
