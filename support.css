@@ -1,0 +1,10 @@
+/* Support page (US-23). Builds on the tokens and nav in styles.css. */
+.support { max-width: 760px; padding: 120px 0 72px; }
+.support h1 { margin: 12px 0; }
+.support h2 { margin: 36px 0 10px; font-size: 1.35rem; }
+.support p, .support li { color: var(--muted); }
+.support ul { padding-inline-start: 22px; }
+.support li a { color: var(--accent); text-decoration: underline; }
+.support-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; }
+.support .support-note { margin-top: 32px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); }
+@media (max-width: 520px) { .support { padding-top: 96px; } .support-actions .btn { flex: 1 1 100%; justify-content: center; } }

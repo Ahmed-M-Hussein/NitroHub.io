@@ -19,7 +19,7 @@ test('baseline: the committed site passes sync-layout --check (exit 0)', () => {
 test('US-5 Scenario: Identical navigation and footer (independent comparison of every page)', () => {
   const s = site();
   const pages = s.pages();
-  assert.deepEqual(pages, ['download.html', 'features.html', 'generator.html', 'index.html', 'marketplace.html', 'terms.html']);
+  assert.deepEqual(pages, ['download.html', 'features.html', 'generator.html', 'index.html', 'marketplace.html', 'support.html', 'terms.html']);
   const norm = (b) => b.replace(/ aria-current="page"/g, '');
   const ref = s.read('index.html');
   for (const p of pages) {

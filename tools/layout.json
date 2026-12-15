@@ -8,7 +8,7 @@
     { "id": "packs", "label": "Packs", "i18n": "gnav.packs", "href": "marketplace.html", "enabled": true },
     { "id": "generator", "label": "Generator", "i18n": "gnav.generator", "href": "generator.html", "enabled": true },
     { "id": "changelog", "label": "Changelog", "i18n": "gnav.changelog", "href": "", "enabled": false, "story": "US-56 (BR-8, planned for Sprint 13; see sprint plan question 7)" },
-    { "id": "support", "label": "Support", "i18n": "gnav.support", "href": "", "enabled": false, "story": "US-23" },
+    { "id": "support", "label": "Support", "i18n": "gnav.support", "href": "support.html", "enabled": true, "note": "US-23; points visitors to GitHub Issues in the site repository (chosen by the stakeholder on 2026-12-15)." },
     { "id": "faq", "label": "FAQ", "i18n": "gnav.faq", "href": "features.html#faq-section", "enabled": true, "note": "Points at the existing FAQ section until US-19 publishes the FAQ page." }
   ],
   "footer": [
@@ -16,7 +16,7 @@
     { "id": "terms", "label": "Terms of Use", "i18n": "gfoot.terms", "href": "terms.html", "enabled": true, "note": "US-22; publication approved by the stakeholder on 2026-12-10." },
     { "id": "trademark", "label": "Trademark notice", "i18n": "gfoot.trademark", "href": "terms.html#trademarks", "enabled": true, "note": "US-22; section of the terms page." },
     { "id": "cookies", "label": "Cookie settings", "i18n": "gfoot.cookies", "href": "", "enabled": false, "story": "US-24" },
-    { "id": "help", "label": "Get help", "i18n": "gfoot.help", "href": "", "enabled": false, "story": "US-23 (GitHub Issues; target repository is an open question)" },
+    { "id": "help", "label": "Get help", "i18n": "gfoot.help", "href": "support.html", "enabled": true, "note": "US-23; same page as the Support navigation entry." },
     { "id": "developers", "label": "For developers", "i18n": "gfoot.developers", "href": "", "enabled": false, "story": "US-15" },
     { "id": "repo", "label": "GitHub", "i18n": "gfoot.repo", "factHref": "siteRepoUrl", "external": true, "enabled": true, "note": "Site repository; intentional old-name URL on the allowlist." }
   ]

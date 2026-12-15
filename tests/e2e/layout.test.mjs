@@ -4,7 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { launch, serve, skipE2E } from './cdp.mjs';
 
-const PAGES = ['index.html', 'features.html', 'marketplace.html', 'generator.html', 'download.html'];
+const PAGES = ['index.html', 'features.html', 'marketplace.html', 'generator.html', 'download.html', 'support.html'];
 let browser, server;
 before(async () => { if (skipE2E) return; server = await serve(); browser = await launch(); });
 after(async () => { await browser?.close(); await server?.close(); });
@@ -28,7 +28,7 @@ test('US-5 Scenario: Identical navigation and footer, with aria-current on the c
     const current = [...l.brand, ...l.nav].find((x) => x.current === 'page');
     assert.equal(current.href, page === 'index.html' ? './' : page, `${page} marks itself`);
   }
-  assert.deepEqual(ref.nav.map((x) => x.text), ['Features', 'Download', 'Packs', 'Generator', 'FAQ']);
+  assert.deepEqual(ref.nav.map((x) => x.text), ['Features', 'Download', 'Packs', 'Generator', 'Support', 'FAQ']);
   for (const f of ref.footer.filter((x) => /^https?:/.test(x.href))) assert.equal(f.rel, 'noopener', `${f.href} has rel=noopener`);
   await p.close();
 });
