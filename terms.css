@@ -1,4 +1,4 @@
-/* Terms page (US-22). Builds on the tokens and nav in styles.css. */
+/* Terms (US-22) and privacy (US-21) pages. Builds on the tokens and nav in styles.css. */
 .terms { max-width: 760px; padding: 120px 0 72px; }
 .terms h1 { margin: 12px 0; }
 .terms h2 { margin: 36px 0 10px; font-size: 1.35rem; scroll-margin-top: 84px; }
