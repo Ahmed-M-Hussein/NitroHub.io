@@ -19,7 +19,7 @@ test('baseline: the committed site passes sync-layout --check (exit 0)', () => {
 test('US-5 Scenario: Identical navigation and footer (independent comparison of every page)', () => {
   const s = site();
   const pages = s.pages();
-  assert.deepEqual(pages, ['download.html', 'features.html', 'generator.html', 'index.html', 'marketplace.html', 'support.html', 'terms.html']);
+  assert.deepEqual(pages, ['download.html', 'features.html', 'generator.html', 'index.html', 'marketplace.html', 'privacy.html', 'support.html', 'terms.html']);
   const norm = (b) => b.replace(/ aria-current="page"/g, '');
   const ref = s.read('index.html');
   for (const p of pages) {
@@ -29,7 +29,7 @@ test('US-5 Scenario: Identical navigation and footer (independent comparison of 
       assert.equal(norm(block(html, name)), norm(block(ref, name)), `${p} ${name} matches index.html`);
     }
     const current = [...block(html, 'header').matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)];
-    if (p === 'terms.html') { assert.equal(current.length, 0, 'terms.html is a footer page'); continue; }
+    if (p === 'terms.html' || p === 'privacy.html') { assert.equal(current.length, 0, `${p} is a footer page`); continue; }
     assert.equal(current.length, 1, `${p} has exactly one aria-current link`);
     const expectedHref = p === 'index.html' ? './' : p;
     assert.match(current[0][0], new RegExp(`href="${expectedHref.replace('.', '\\.')}"`), `${p} marks its own link`);

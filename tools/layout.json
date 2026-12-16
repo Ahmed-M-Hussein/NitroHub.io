@@ -12,7 +12,7 @@
     { "id": "faq", "label": "FAQ", "i18n": "gnav.faq", "href": "features.html#faq-section", "enabled": true, "note": "Points at the existing FAQ section until US-19 publishes the FAQ page." }
   ],
   "footer": [
-    { "id": "privacy", "label": "Privacy Policy", "i18n": "gfoot.privacy", "href": "", "enabled": false, "story": "US-21 (legal approval)" },
+    { "id": "privacy", "label": "Privacy Policy", "i18n": "gfoot.privacy", "href": "privacy.html", "enabled": true, "note": "US-21; app privacy policy page." },
     { "id": "terms", "label": "Terms of Use", "i18n": "gfoot.terms", "href": "terms.html", "enabled": true, "note": "US-22; publication approved by the stakeholder on 2026-12-10." },
     { "id": "trademark", "label": "Trademark notice", "i18n": "gfoot.trademark", "href": "terms.html#trademarks", "enabled": true, "note": "US-22; section of the terms page." },
     { "id": "cookies", "label": "Cookie settings", "i18n": "gfoot.cookies", "href": "", "enabled": false, "story": "US-24" },
