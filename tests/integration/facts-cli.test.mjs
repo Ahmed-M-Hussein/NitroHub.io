@@ -86,14 +86,14 @@ test('US-2 Scenario: Unset URL fact never renders a broken link (set, then clear
   s.facts({ googlePlayUrl: 'https://play.google.com/store/apps/details?id=hub&x=1' });
   assert.equal(s.run('sync-facts.mjs').code, 0);
   const shown = s.read('download.html').match(/<article[^>]*id="android"[\s\S]*?<\/article>/)[0];
-  assert.doesNotMatch(shown.match(/^<[^>]*>/)[0], /\shidden/);
+  assert.doesNotMatch(shown.match(/<a\b[^>]*data-fact-href="googlePlayUrl"[^>]*>/)[0], /\shidden/);
   assert.match(shown, /href="https:\/\/play\.google\.com\/store\/apps\/details\?id=hub&amp;x=1"/);
   s.facts({ googlePlayUrl: '' });
   const r = s.run('sync-facts.mjs');
   assert.equal(r.code, 0, r.all);
   assert.match(r.err, /Release blocker: Google Play URL missing/);
   const hidden = s.read('download.html').match(/<article[^>]*id="android"[\s\S]*?<\/article>/)[0];
-  assert.match(hidden.match(/^<[^>]*>/)[0], /\shidden/);
+  assert.match(hidden.match(/<a\b[^>]*data-fact-href="googlePlayUrl"[^>]*>/)[0], /\shidden/);
   assert.doesNotMatch(hidden, /play\.google\.com/);
   for (const p of s.pages()) assert.doesNotMatch(s.read(p), /<a\b[^>]*data-fact-href="googlePlayUrl"[^>]*\shref=/, p);
 });
