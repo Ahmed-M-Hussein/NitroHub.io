@@ -22,17 +22,18 @@ test('Scenario: No unintended old-name references remain', () => {
   for (const page of pages()) assert.deepEqual(visibleOldName(read(page)), [], `${page} shows the old name in a link or heading`);
 });
 
-test('Scenario: Release link pending OI-1', () => {
+test('Release links use the public repository and configured installers', () => {
   const facts = loadFacts();
-  const entry = allowedBy(facts.releasesUrl, 'site-facts.json', allowlist);
-  assert.ok(entry, 'the releases URL is on the allowlist');
-  if (facts.releasesUrlConfirmed !== true) assert.equal(entry.status, 'pending OI-1');
-  // Every link that targets a releases page is bound to the one configured URL. The Mac installer
-  // is the exception: it links straight to its file through the macDownloadUrl fact.
+  assert.equal(facts.releasesUrl, facts.siteRepoUrl + '/releases');
   for (const page of pages()) {
     for (const m of read(page).matchAll(/<a\b[^>]*>/g)) {
-      if (/data-fact-href="macDownloadUrl"/.test(m[0])) {
-        if (!/\shidden\b/.test(m[0])) assert.ok(m[0].includes(`href="${facts.macDownloadUrl}"`), `${page}: Mac installer link uses the configured URL`);
+      const installer = m[0].match(/data-fact-href="(macDownloadUrl|windowsDownloadUrl|windowsArm64DownloadUrl)"/);
+      if (installer) {
+        const url = facts[installer[1]];
+        if (url) {
+          assert.ok(url.startsWith(facts.releasesUrl + '/download/'));
+          assert.ok(m[0].includes('href="' + url + '"'));
+        } else assert.match(m[0], /\shidden\b/);
         continue;
       }
       if (/\/releases\b/.test(m[0])) {
@@ -72,12 +73,11 @@ test('visibleOldName finds link text and headings, not URLs in attributes', () =
   assert.deepEqual(visibleOldName(html), [{ tag: 'h2', text: 'About NitroDeck' }, { tag: 'a', text: 'NitroDeck.io' }]);
 });
 
-test('Site repository renamed to NitroHub.io; the app releases URL stays a release blocker (OI-1)', () => {
+test('The public site hosts the app releases', () => {
   const facts = loadFacts();
   assert.equal(facts.siteRepoUrl, 'https://github.com/Ahmed-M-Hussein/NitroHub.io');
   for (const page of pages()) assert.doesNotMatch(read(page), /NitroDeck\.io/i, `${page} still links to the old site repository`);
-  assert.equal(facts.releasesUrl, 'https://github.com/Ahmed-M-Hussein/NitroDeck/releases', 'the app releases URL is unchanged until OI-1');
-  assert.notEqual(facts.releasesUrlConfirmed, true);
+  assert.equal(facts.releasesUrlConfirmed, true);
   assert.ok(allowlist.entries.every((e) => !/NitroDeck\.io/i.test(e.match)), 'no allowlist entry for the old site repository or Pages address');
 });
 

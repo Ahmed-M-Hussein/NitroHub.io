@@ -14,7 +14,7 @@
 .dl-card p { margin: 0; color: var(--muted); }
 .dl-card .btn { margin-top: auto; align-self: flex-start; }
 .dl-card .dl-status { align-self: flex-start; margin-top: auto; padding: 6px 12px; border-radius: 8px; background: var(--surface2); font-size: 14px; font-weight: 600; }
-.dl-card .btn:not([hidden]) + .dl-status { display: none; }
+.dl-card .btn:not([hidden]) ~ .dl-status { display: none; }
 .dl-grid:has(#ios:not([hidden]), #android:not([hidden])) ~ .dl-mobile-status { display: none; }
 .store-badge { display: inline-flex; align-self: flex-start; margin-top: 6px; border-radius: 7px; line-height: 0; transition: transform .15s ease, box-shadow .15s ease; }
 .store-badge img { display: block; width: 150px; height: auto; }
