@@ -66,8 +66,9 @@ test('US-1 Scenario: Release link pending OI-1 (every Download / releases link l
       .map((a) => ({ text: a.textContent.trim(), href: a.href })));
     await p.close();
     for (const l of links) {
-      const ok = l.href === new URL('download.html', server.url).href || l.href === facts.releasesUrl || (facts.macDownloadUrl && l.href === facts.macDownloadUrl);
-      assert.ok(ok, `${page}: "${l.text}" goes to ${l.href}, not the download page, the configured releases URL or the Mac installer URL`);
+      const ok = l.href === new URL('download.html', server.url).href || l.href === facts.releasesUrl || (facts.macDownloadUrl && l.href === facts.macDownloadUrl)
+        || [facts.appStoreUrl, facts.googlePlayUrl].some((u) => u && l.href === u);
+      assert.ok(ok, `${page}: "${l.text}" goes to ${l.href}, not the download page, the configured releases URL, the Mac installer URL or a store URL`);
       seen.add(l.href);
     }
   }
