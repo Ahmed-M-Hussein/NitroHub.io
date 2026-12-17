@@ -47,42 +47,51 @@
   <section class="dl-body" aria-labelledby="dlChoose">
     <div class="wrap">
       <h2 class="sr" id="dlChoose" data-i18n="dl.choose">Choose your device</h2>
-      <div class="dl-grid">
-        <article class="card dl-card" id="ios" data-fact-require="appStoreUrl">
-          <span class="eyebrow" data-i18n="dl.mobile">Mobile app</span>
-          <h3 data-i18n="dl.ios.t">iPhone and iPad</h3>
-          <p data-i18n="dl.ios.p">Install the NitroHub app from the Apple App Store.</p>
-          <a class="store-badge" href="https://apps.apple.com/sa/app/nitrohub/id6846505032" data-fact-href="appStoreUrl" rel="noopener"><img src="assets/badges/app-store.svg" width="135" height="40" alt="Download on the App Store" data-i18n-attr="alt=dl.ios.cta"></a>
-        </article>
+      <section class="dl-group" id="mobile" aria-labelledby="dlMobile">
+        <div class="dl-group-head">
+          <h2 id="dlMobile" data-i18n="dl.mobile.h">Mobile app</h2>
+          <p data-i18n="dl.mobile.p">Your phone or tablet is the control deck.</p>
+        </div>
+        <div class="dl-grid">
+          <article class="card dl-card" id="ios" data-fact-require="appStoreUrl">
+            <h3 data-i18n="dl.ios.t">iPhone and iPad</h3>
+            <p data-i18n="dl.ios.p">Install the NitroHub app from the Apple App Store.</p>
+            <a class="store-badge" href="https://apps.apple.com/sa/app/nitrohub/id6846505032" data-fact-href="appStoreUrl" rel="noopener"><img src="assets/badges/app-store.svg" width="135" height="40" alt="Download on the App Store" data-i18n-attr="alt=dl.ios.cta"></a>
+          </article>
 
-        <article class="card dl-card" id="android">
-          <span class="eyebrow" data-i18n="dl.mobile">Mobile app</span>
-          <h3 data-i18n="dl.android.t">Android phone and tablet</h3>
-          <p data-i18n="dl.android.p">Install the NitroHub app from Google Play.</p>
-          <a class="store-badge" data-fact-href="googlePlayUrl" rel="noopener" hidden><img src="assets/badges/google-play.svg" width="135" height="40" alt="Get it on Google Play" data-i18n-attr="alt=dl.android.cta"></a>
-          <p class="store-badge is-off"><img src="assets/badges/google-play.svg" width="135" height="40" alt=""><span class="dl-status" data-i18n="dl.android.off">Not on Google Play yet</span></p>
-        </article>
+          <article class="card dl-card" id="android">
+            <h3 data-i18n="dl.android.t">Android phone and tablet</h3>
+            <p data-i18n="dl.android.p">Install the NitroHub app from Google Play.</p>
+            <a class="store-badge" data-fact-href="googlePlayUrl" rel="noopener" hidden><img src="assets/badges/google-play.svg" width="135" height="40" alt="Get it on Google Play" data-i18n-attr="alt=dl.android.cta"></a>
+            <p class="store-badge is-off"><img src="assets/badges/google-play.svg" width="135" height="40" alt=""><span class="dl-status" data-i18n="dl.android.off">Not on Google Play yet</span></p>
+          </article>
+        </div>
+        <p class="dl-mobile-status hint">Mobile download links are unavailable.</p>
+      </section>
+      <section class="dl-group" id="computer" aria-labelledby="dlComputer">
+        <div class="dl-group-head">
+          <h2 id="dlComputer" data-i18n="dl.desktop.h">Computer companion</h2>
+          <p data-i18n="dl.desktop.p">Install it on each Mac or Windows PC you want to control.</p>
+        </div>
+        <div class="dl-grid">
+          <article class="card dl-card" id="mac">
+            <h3 data-i18n="dl.mac.t">Mac</h3>
+            <p data-i18n="dl.mac.p">Open the companion from the menu bar to pair your Mac.</p>
+            <p class="dl-version" data-fact-require="macVersion macReleaseDate"><span data-i18n="dl.version">Version</span> <span data-fact="macVersion">1.0.0</span> · <span data-i18n="dl.released">released</span> <span data-fact="macReleaseDate">2026-12-15</span></p>
+            <a class="btn primary" href="https://github.com/Ahmed-M-Hussein/NitroHub.io/releases/latest/download/NitroHub-Agent.dmg" data-fact-href="macDownloadUrl" rel="noopener" data-i18n="dl.mac.cta">Get the Mac installer</a>
+            <p class="dl-status">Public Mac installer unavailable</p>
+          </article>
 
-        <article class="card dl-card" id="mac">
-          <span class="eyebrow" data-i18n="dl.desktop">Companion app</span>
-          <h3 data-i18n="dl.mac.t">Mac</h3>
-          <p data-i18n="dl.mac.p">Open the companion from the menu bar to pair your Mac.</p>
-          <p class="dl-version" data-fact-require="macVersion macReleaseDate"><span data-i18n="dl.version">Version</span> <span data-fact="macVersion">1.0.0</span> · <span data-i18n="dl.released">released</span> <span data-fact="macReleaseDate">2026-12-15</span></p>
-          <a class="btn primary" href="https://github.com/Ahmed-M-Hussein/NitroHub.io/releases/latest/download/NitroHub-Agent.dmg" data-fact-href="macDownloadUrl" rel="noopener" data-i18n="dl.mac.cta">Get the Mac installer</a>
-          <p class="dl-status">Public Mac installer unavailable</p>
-        </article>
-
-        <article class="card dl-card" id="windows">
-          <span class="eyebrow" data-i18n="dl.desktop">Companion app</span>
-          <h3 data-i18n="dl.win.t">Windows</h3>
-          <p data-i18n="dl.win.p">Open the companion from the system tray to pair your PC.</p>
-          <p class="dl-version" data-fact-require="windowsVersion windowsReleaseDate" hidden><span data-i18n="dl.version">Version</span> <span data-fact="windowsVersion" hidden></span> · <span data-i18n="dl.released">released</span> <span data-fact="windowsReleaseDate" hidden></span></p>
-          <a class="btn primary" data-fact-require="releasesUrlConfirmed" href="https://github.com/Ahmed-M-Hussein/NitroDeck/releases" data-fact-href="releasesUrl" rel="noopener" data-i18n="dl.win.cta" hidden>Get the Windows installer</a>
-          <p class="dl-status">Public Windows installer unavailable</p>
-        </article>
-      </div>
+          <article class="card dl-card" id="windows">
+            <h3 data-i18n="dl.win.t">Windows</h3>
+            <p data-i18n="dl.win.p">Open the companion from the system tray to pair your PC.</p>
+            <p class="dl-version" data-fact-require="windowsVersion windowsReleaseDate" hidden><span data-i18n="dl.version">Version</span> <span data-fact="windowsVersion" hidden></span> · <span data-i18n="dl.released">released</span> <span data-fact="windowsReleaseDate" hidden></span></p>
+            <a class="btn primary" data-fact-require="releasesUrlConfirmed" href="https://github.com/Ahmed-M-Hussein/NitroDeck/releases" data-fact-href="releasesUrl" rel="noopener" data-i18n="dl.win.cta" hidden>Get the Windows installer</a>
+            <p class="dl-status">Public Windows installer unavailable</p>
+          </article>
+        </div>
+      </section>
       <p class="hint" data-fact-require="releasesUrlConfirmed releasesUrl" data-i18n="dl.hint" hidden>On GitHub Releases, open the latest release and download the file for your computer from its Assets list.</p>
-      <p class="dl-mobile-status hint">Mobile download links are unavailable.</p>
       <a class="dl-guide" href="features.html#start">Read the setup guide →</a>
     </div>
   </section>
