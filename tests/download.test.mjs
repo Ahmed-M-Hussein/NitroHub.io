@@ -9,7 +9,8 @@ const facts = loadFacts();
 const page = read('download.html');
 const card = (html, id) => html.match(new RegExp(`<article\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?</article>`))[0];
 const openTag = (html) => html.match(/^<[^>]*>/)[0];
-const ctaOf = (html) => html.match(/<a\b[^>]*class="btn primary"[^>]*>/)[0];
+const ctaOf = (html) => html.match(/<a\b[^>]*class="(?:btn primary|store-badge)"[^>]*>/)[0];
+const STORES = new Set(['ios', 'android']);
 const TARGETS = [
   { target: 'iPhone/iPad', id: 'ios', fact: 'appStoreUrl' },
   { target: 'Android', id: 'android', fact: 'googlePlayUrl' },
@@ -37,7 +38,11 @@ for (const { target, id, fact } of TARGETS) {
     // And the committed page matches the current facts.
     const live = card(page, id);
     if (facts[fact]) assert.ok(ctaOf(live).includes(`href="${facts[fact]}"`), `${target} committed link`);
-    else assert.match(openTag(live), /\shidden\b/, `${target} is hidden while its URL is unset`);
+    else if (STORES.has(id)) {
+      // A store not yet configured keeps its card, with the badge link hidden and a dimmed badge shown.
+      assert.match(ctaOf(live), /\shidden\b/, `${target} badge link is hidden while its URL is unset`);
+      assert.match(live, /class="store-badge is-off"/, `${target} shows a dimmed badge`);
+    } else assert.match(openTag(live), /\shidden\b/, `${target} is hidden while its URL is unset`);
   });
 }
 

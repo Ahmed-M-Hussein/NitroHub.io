@@ -11,6 +11,14 @@
 .dl-card .dl-status { align-self: flex-start; margin-top: auto; padding: 6px 12px; border-radius: 8px; background: var(--surface2); font-size: 14px; font-weight: 600; }
 .dl-card .btn:not([hidden]) + .dl-status { display: none; }
 .dl-grid:has(#ios:not([hidden]), #android:not([hidden])) ~ .dl-mobile-status { display: none; }
+.store-badge { display: inline-flex; align-self: flex-start; margin-top: auto; border-radius: 7px; line-height: 0; transition: transform .15s ease, box-shadow .15s ease; }
+.store-badge img { display: block; width: 150px; height: auto; }
+a.store-badge:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+a.store-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.store-badge.is-off { flex-direction: column; align-items: flex-start; gap: 8px; line-height: normal; margin-bottom: 0; }
+.store-badge.is-off img { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
+.store-badge.is-off .dl-status { margin-top: 0; }
+a.store-badge:not([hidden]) + .store-badge.is-off { display: none; }
 .dl-guide { display: inline-block; margin-top: 20px; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
   .dl-card { animation: dl-appear .2s ease-out; }
@@ -20,4 +28,4 @@
 .dl-version { font-size: 14px; }
 .dl-body .hint { margin-top: 18px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 520px) { .dl-hero { padding-top: 96px; } .dl-card .btn { align-self: stretch; justify-content: center; } }
+@media (max-width: 520px) { .dl-hero { padding-top: 96px; } .dl-card .btn { align-self: stretch; justify-content: center; } .store-badge img { width: 160px; } }
