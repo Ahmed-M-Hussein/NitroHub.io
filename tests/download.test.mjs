@@ -15,7 +15,7 @@ const TARGETS = [
   { target: 'iPhone/iPad', id: 'ios', fact: 'appStoreUrl' },
   { target: 'Android', id: 'android', fact: 'googlePlayUrl' },
   { target: 'Mac', id: 'mac', fact: 'macDownloadUrl' },
-  { target: 'Windows', id: 'windows', fact: 'releasesUrl' },
+  { target: 'Windows', id: 'windows', fact: 'windowsDownloadUrl' },
 ];
 
 test('click 1: every page, including the homepage, links to the download page from the shared navigation', () => {
@@ -29,7 +29,7 @@ test('click 1: every page, including the homepage, links to the download page fr
 for (const { target, id, fact } of TARGETS) {
   test(`Scenario Outline: ${target} is within two clicks of the homepage (configured destination)`, () => {
     // With every destination configured, the option on the download page opens it directly.
-    const configured = { ...facts, appStoreUrl: 'https://apps.apple.com/app/id000', googlePlayUrl: 'https://play.google.com/store/apps/details?id=x' };
+    const configured = { ...facts, windowsDownloadUrl: facts.releasesUrl + '/download/windows-agent-v1.0.0/NitroHub-Setup-win-x64.exe', appStoreUrl: 'https://apps.apple.com/app/id000', googlePlayUrl: 'https://play.google.com/store/apps/details?id=x' };
     const html = card(applyFacts(page, configured).text, id);
     assert.doesNotMatch(openTag(html), /\shidden\b/);
     const cta = ctaOf(html);
@@ -42,7 +42,7 @@ for (const { target, id, fact } of TARGETS) {
       // A store not yet configured keeps its card, with the badge link hidden and a dimmed badge shown.
       assert.match(ctaOf(live), /\shidden\b/, `${target} badge link is hidden while its URL is unset`);
       assert.match(live, /class="store-badge is-off"/, `${target} shows a dimmed badge`);
-    } else assert.match(openTag(live), /\shidden\b/, `${target} is hidden while its URL is unset`);
+    } else assert.match(ctaOf(live), /\shidden\b/, `${target} is hidden while its URL is unset`);
   });
 }
 

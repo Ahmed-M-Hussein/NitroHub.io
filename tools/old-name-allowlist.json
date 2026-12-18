@@ -2,11 +2,6 @@
   "about": "Visitor-facing \"NitroDeck\" references that are allowed, with the reason (US-1, BR-13). Matching is case-insensitive on the URL or word that contains the old name. Anything not listed here fails tests/old-name.test.mjs (and the US-4 site-consistency check).",
   "entries": [
     {
-      "match": "github.com/Ahmed-M-Hussein/NitroDeck/releases",
-      "status": "pending OI-1",
-      "reason": "The single configured app releases URL (site-facts.json releasesUrl). The app repository is not public, so this URL is not reachable by visitors. It stays on the old path until OI-1 decides where installers are hosted. Release blocker until then."
-    },
-    {
       "match": "github.com/Ahmed-M-Hussein/NitroDeck.git",
       "file": "docs/feature-guide.md",
       "status": "pending US-15",

@@ -54,9 +54,7 @@ test('US-1 Scenario: No unintended old-name references remain (rendered pages, a
   }
 });
 
-test('US-1 Scenario: Release link pending OI-1 (every Download / releases link leads to the one configured URL)', { skip: skipE2E }, async () => {
-  const entry = allowlist.entries.find((e) => facts.releasesUrl.toLowerCase().includes(e.match.toLowerCase()));
-  assert.equal(entry?.status, 'pending OI-1');
+test('Download links use the configured releases, installers and stores', { skip: skipE2E }, async () => {
   const seen = new Set();
   for (const page of PAGES) {
     const p = await open(page);
@@ -67,13 +65,14 @@ test('US-1 Scenario: Release link pending OI-1 (every Download / releases link l
     await p.close();
     for (const l of links) {
       const ok = l.href === new URL('download.html', server.url).href || l.href === facts.releasesUrl || (facts.macDownloadUrl && l.href === facts.macDownloadUrl)
-        || [facts.appStoreUrl, facts.googlePlayUrl].some((u) => u && l.href === u);
+        || [facts.appStoreUrl, facts.googlePlayUrl, facts.windowsDownloadUrl, facts.windowsArm64DownloadUrl].some((u) => u && l.href === u);
       assert.ok(ok, `${page}: "${l.text}" goes to ${l.href}, not the download page, the configured releases URL, the Mac installer URL or a store URL`);
       seen.add(l.href);
     }
   }
-  // The download page sends Windows visitors to the configured releases URL once it is confirmed,
-  // and Mac visitors straight to the Mac installer once its URL is set.
+  for (const url of [facts.windowsDownloadUrl, facts.windowsArm64DownloadUrl]) {
+    if (url) assert.ok(seen.has(url), 'Windows installer is reachable');
+  }
   if (facts.releasesUrlConfirmed === true) assert.ok(seen.has(facts.releasesUrl), 'the releases URL is reachable');
   if (facts.macDownloadUrl) assert.ok(seen.has(facts.macDownloadUrl), 'the Mac installer URL is reachable');
   assert.ok(seen.has(new URL('download.html', server.url).href), 'Download links reach the download page');

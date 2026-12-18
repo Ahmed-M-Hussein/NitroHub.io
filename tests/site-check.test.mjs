@@ -38,7 +38,8 @@ test('Scenario: External link without noopener fails and names the file and line
 
 test('Scenario: Release blockers only fail in release mode', () => {
   const s = site();
-  assert.equal(JSON.parse(s.read('site-facts.json')).appStoreUrl, '', 'the App Store URL fact is empty');
+  s.facts({ appStoreUrl: '' });
+  assert.equal(s.run('sync-facts.mjs').code, 0);
   const normal = s.run('check-site.mjs');
   assert.equal(normal.code, 0, normal.all);
   assert.match(normal.err, /Warning: release blocker: App Store URL missing \(OI-1\)/);
