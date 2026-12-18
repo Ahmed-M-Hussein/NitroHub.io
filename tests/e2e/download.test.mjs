@@ -33,7 +33,8 @@ const TARGETS = [
   { target: 'iPhone/iPad', id: 'ios', destination: CONFIGURED.appStoreUrl },
   { target: 'Android', id: 'android', destination: CONFIGURED.googlePlayUrl },
   { target: 'Mac', id: 'mac', destination: committedFacts.macDownloadUrl },
-  { target: 'Windows', id: 'windows', destination: CONFIGURED.windowsDownloadUrl },
+  { target: 'Windows x64', id: 'windows', destination: CONFIGURED.windowsDownloadUrl },
+  { target: 'Windows ARM64', id: 'windows', destination: CONFIGURED.windowsArm64DownloadUrl },
 ];
 
 for (const { target, id, destination } of TARGETS) {
@@ -44,7 +45,7 @@ for (const { target, id, destination } of TARGETS) {
     await p.goto(configured.url + 'index.html');
     await p.clickAndWait('.nav-links a[href="download.html"]'); // click 1: "Download"
     assert.match(await p.run(() => location.pathname), /\/download\.html$/);
-    await p.clickAndWait(`#${id} a[data-fact-href]`); // click 2: the platform option
+    await p.clickAndWait(`#${id} a[href="${destination}"]`); // click 2: the platform option
     assert.equal(await p.run(() => location.href), destination, `${target} arrives at the configured destination`);
     assert.ok(p.external.includes(destination));
     await p.close();
