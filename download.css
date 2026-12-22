@@ -24,6 +24,7 @@ a.store-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 .store-badge.is-off img { opacity: .4; filter: grayscale(1); cursor: not-allowed; }
 .store-badge.is-off .dl-status { margin-top: 0; }
 a.store-badge:not([hidden]) + .store-badge.is-off { display: none; }
+a.store-badge:not([hidden]) ~ .dl-test { display: none; }
 .dl-guide { display: inline-block; margin-top: 20px; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
   .dl-card { animation: dl-appear .2s ease-out; }
