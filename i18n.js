@@ -14,7 +14,7 @@
     "gfoot.terms": "Conditions d'utilisation", "gfoot.trademark": "Mention des marques", "gfoot.cookies": "Paramètres des cookies",
     "gfoot.help": "Obtenir de l'aide", "gfoot.developers": "Pour les développeurs", "gfoot.repo": "GitHub",
     "hero.eyebrow": "Pupitre de commande pour Mac et Windows", "hero.h1a": "Votre bureau,", "hero.h1b": "à portée d'un tap.",
-    "hero.lede": "Depuis votre iPhone, iPad, téléphone ou tablette Android, ouvrez une appli, coupez le micro ou lancez une compilation sur votre ordinateur.",
+    "hero.lede": "NitroHub transforme votre iPhone, iPad, téléphone ou tablette Android en pupitre de commande pour votre Mac ou PC Windows. Ouvrez une appli, coupez le micro ou lancez une compilation d'un seul tap.",
     "hero.watch": "Voir la démo", "hero.platforms": "iPhone · iPad · Téléphone Android · Tablette Android · Mac · PC Windows",
     "hero.deckalt": "Écran d'accueil NitroHub avec tuiles de build, de test et de déploiement, widgets système, curseurs et résumé Git",
     "chip.build": "Build et déploiement", "chip.running": "en cours", "chip.tests": "Lancer les tests", "chip.passed": "réussis", "chip.approval": "attend votre accord",
@@ -84,7 +84,7 @@
     "q2.q": "Qu'est-ce qui fonctionne avec quoi ?", "q2.a": "iPhone, iPad, téléphones et tablettes Android, avec compagnons Mac et Windows. Les liens USB et les réunions du calendrier sont pour l'instant réservés au Mac ; l'USB sous Windows n'existe pas encore.",
     "q3.q": "Puis-je partager un pack ?", "q3.a": "Oui. Créez-en un dans le générateur et ouvrez une pull request pour l'ajouter à la marketplace.",
     "close.h2": "Moins de corvées. Plus d'élan.", "foot.tag": "NitroHub · Votre bureau, à portée d'un tap.", "foot.gen": "Générateur",
-    "meta.title": "NitroHub — Votre bureau, à portée d'un tap", "meta.desc": "Transformez votre iPhone, iPad, téléphone ou tablette Android en centre de commande pour votre Mac et votre PC. Lancez, exécutez, coupez le son et livrez d'un seul tap.",
+    "meta.title": "NitroHub : pupitre de commande mobile pour Mac et Windows", "meta.desc": "Transformez votre iPhone, iPad, téléphone ou tablette Android en centre de commande pour votre Mac et votre PC. Lancez, exécutez, coupez le son et livrez d'un seul tap.",
     // Deck
     "deck.front": "Appli au premier plan : {app} · profil {profile}", "Connected · Local": "Connecté · Local",
     "Developer": "Développeur", "Creative": "Créatif", "Meetings": "Réunions",
@@ -108,7 +108,7 @@
     "gfoot.terms": "شروط الاستخدام", "gfoot.trademark": "إشعار العلامات التجارية", "gfoot.cookies": "إعدادات ملفات تعريف الارتباط",
     "gfoot.help": "الحصول على المساعدة", "gfoot.developers": "للمطوّرين", "gfoot.repo": "GitHub",
     "hero.eyebrow": "لوحة تحكم لأجهزة Mac وWindows", "hero.h1a": "مكتبك،", "hero.h1b": "على بُعد لمسة.",
-    "hero.lede": "استخدم iPhone أو iPad أو هاتف Android أو جهازًا لوحيًا بنظام Android لفتح تطبيق على حاسوبك أو كتم الميكروفون أو بدء بناء مشروع.",
+    "hero.lede": "يحوّل NitroHub جهاز iPhone أو iPad أو هاتف Android أو جهاز Android اللوحي إلى لوحة تحكم لجهاز Mac أو كمبيوتر Windows. افتح تطبيقًا أو اكتم الميكروفون أو ابدأ عملية بناء بلمسة واحدة.",
     "hero.watch": "شاهد العرض", "hero.platforms": "iPhone · iPad · هاتف Android · جهاز Android لوحي · Mac · كمبيوتر Windows",
     "hero.deckalt": "الشاشة الرئيسية في NitroHub مع بلاطات البناء والاختبار والنشر وعناصر النظام والمنزلقات وملخص Git",
     "chip.build": "البناء والنشر", "chip.running": "قيد التشغيل", "chip.tests": "تشغيل الاختبارات", "chip.passed": "نجحت", "chip.approval": "بانتظار موافقتك",
@@ -178,7 +178,7 @@
     "q2.q": "ما الذي يعمل مع ماذا؟", "q2.a": "أجهزة iPhone وiPad وهواتف Android وأجهزة Android اللوحية، مع تطبيقات Mac وWindows المرافقة. اتصال USB واجتماعات التقويم متاحان على Mac فقط حاليًا، ولم يُنجَز USB على Windows بعد.",
     "q3.q": "هل يمكنني مشاركة حزمة؟", "q3.a": "نعم. أنشئ حزمة في المولّد وافتح طلب سحب لإضافتها إلى المتجر.",
     "close.h2": "عمل أقل. زخم أكبر.", "foot.tag": "NitroHub · مكتبك، على بُعد لمسة.", "foot.gen": "المولّد",
-    "meta.title": "NitroHub — مكتبك، على بُعد لمسة", "meta.desc": "حوّل جهاز iPhone أو iPad أو هاتف Android أو جهاز Android اللوحي إلى مركز قيادة لجهاز Mac والكمبيوتر. شغّل وأطلق واكتم الصوت وأنجز بلمسة واحدة.",
+    "meta.title": "NitroHub: لوحة تحكم من هاتفك لأجهزة Mac وWindows", "meta.desc": "حوّل جهاز iPhone أو iPad أو هاتف Android أو جهاز Android اللوحي إلى مركز قيادة لجهاز Mac والكمبيوتر. شغّل وأطلق واكتم الصوت وأنجز بلمسة واحدة.",
     // Deck
     "deck.front": "التطبيق الأمامي: {app} · تم التبديل إلى {profile}", "Connected · Local": "متصل · محلي",
     "Developer": "المطوّر", "Creative": "الإبداع", "Meetings": "الاجتماعات",
@@ -193,8 +193,8 @@
   };
 
   const EN = {
-    "meta.title": "NitroHub — Your desk, one tap away",
-    "meta.desc": "Turn your iPhone, iPad, Android phone or tablet into a command center for your Mac and PC. Launch, run, mute and ship with one tap.",
+    "meta.title": "NitroHub: Phone & Tablet Control Deck for Mac and Windows",
+    "meta.desc": "Turn your iPhone, iPad or Android device into a control deck for Mac and Windows. Launch apps, trigger shortcuts, mute your mic and run workflows with one tap.",
     "packs.tiles": "{n} tiles",
     "deck.front": "Front app: {app} · switched to {profile}",
   };
