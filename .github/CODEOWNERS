@@ -1,0 +1,21 @@
+# Files that decide what the pull request gates trust (SEC-1). A change to any of them needs the
+# maintainer's review. This takes effect only when "Require review from Code Owners" is turned on
+# in the branch protection (or ruleset) for main, together with the "Validate packs" and
+# "Site checks" required status checks. That is a GitHub setting, not a file in this repository.
+# Later lines take precedence over earlier ones.
+
+# Workflows, Dependabot and this file.
+/.github/                    @Ahmed-M-Hussein
+
+# Gate tools, their rules and allowlists (quality-config.json, maintainers.json, baseline, ...).
+/tools/                      @Ahmed-M-Hussein
+
+# Pack schema shared with the released agents.
+/pack-schema.js              @Ahmed-M-Hussein
+
+# Pack vocabularies, the change log and the marketplace metadata (verification records,
+# minControlsJustification).
+/packs/tags.json             @Ahmed-M-Hussein
+/packs/source-domains.json   @Ahmed-M-Hussein
+/packs/changelog.json        @Ahmed-M-Hussein
+/packs/*.meta.json           @Ahmed-M-Hussein

@@ -1,0 +1,15 @@
+{
+  "about": "US-32 compatibility record for the Sprint 3 catalogue release (packs added since v0.2.0, the sprint/2 tip 95660b7). Results: pass, fail or pending. Every result is pending until the maintainer imports the packs in the released apps (docs/pack-release-checklist.md), so this release is held until then.",
+  "release": "catalogue-sprint-3",
+  "base": "95660b7",
+  "date": "",
+  "checkedBy": "",
+  "apps": { "mac": "", "windows": "", "ios": "", "android": "" },
+  "results": [
+    { "pack": "aftereffects", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "affinityphoto", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "finalcutpro", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "imovie", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" },
+    { "pack": "lightroomclassic", "version": "1.0.0", "mac": "pending", "windows": "pending", "ios": "pending", "android": "pending" }
+  ]
+}

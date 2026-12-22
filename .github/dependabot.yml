@@ -1,0 +1,8 @@
+# Keeps the SHA-pinned GitHub Actions current (SEC-3). Dependabot updates the SHA and the
+# version comment together in a pull request, which then goes through code-owner review.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
