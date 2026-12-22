@@ -19,9 +19,13 @@ test('Privacy page has French and Arabic text for every marked passage', () => {
   assert.match(html, /<script src="download\.js"><\/script>/, 'theme button works');
 });
 
-test('Privacy page states that there is no account and no tracking', () => {
+test('Privacy page states that there is no account, no ads and discloses app analytics and camera use', () => {
   assert.match(textOf(html), /There is no NitroHub account/);
-  assert.match(textOf(html), /no advertising, no analytics and no tracking/);
+  assert.match(textOf(html), /shows no advertising and does not track you for ads/);
+  assert.match(textOf(html), /Google Analytics for Firebase/);
+  assert.match(textOf(html), /Advertising identifiers and ad personalisation are turned off/);
+  assert.match(textOf(html), /camera access only to scan the QR code/);
+  assert.doesNotMatch(textOf(html), /no analytics and no tracking/);
 });
 
 test('Privacy Policy is linked from every page footer', () => {
